@@ -1,0 +1,221 @@
+# AGENTS.md — RPG-Scheduler
+
+This file documents what you need to know to work effectively in this repository.
+
+## Project Overview
+
+This is a **Discord bot** built on top of the **Constatic Base** framework (`@constatic/base`, version `1.5.9`). It is a TypeScript/ESM project using `discord.js` 14.26.2, Prisma with PostgreSQL, and Zod for environment validation.
+
+- **Runtime**: Node.js 20.12+ (required).
+- **Module system**: ESM only (`"type": "module"`).
+- **Entry point**: `src/index.ts` → calls `bootstrap({ meta: import.meta, env })` from `@constatic/base`.
+- **Build output**: `build/` (gitignored).
+
+## Essential Commands
+
+All commands are defined in `package.json`:
+
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Run the bot in development using `.env`. |
+| `npm run dev:dev` | Run the bot in development using `.env.dev`. |
+| `npm run watch` | Run the bot in watch mode using `.env`. |
+| `npm run watch:dev` | Run the bot in watch mode using `.env.dev`. |
+| `npm run build` | Compile the project to `build/` using `tsup`. |
+| `npm start` | Run the compiled bot from `build/` using `.env`; runs `prisma migrate deploy` first via `prestart`. |
+| `npm run start:dev` | Run the compiled bot using `.env.dev`. |
+| `npm run check` | Type-check the project with `tsc --noEmit`. |
+
+Additional lifecycle hooks:
+
+- `postinstall`: runs `prisma generate` after `npm install`.
+- `prestart`: runs `prisma migrate deploy` before `npm start`.
+
+### Picking the right environment file
+
+The project supports dual environments:
+
+- `.env` → production/default.
+- `.env.dev` → development.
+
+Scripts with the `:dev` suffix load `.env.dev`; scripts without it load `.env`.
+
+## Environment Variables
+
+Defined/validated in `src/env.ts`:
+
+| Variable | Required | Notes |
+|----------|----------|-------|
+| `BOT_TOKEN` | Yes | Discord bot token. |
+| `DATABASE_URL` | Yes | PostgreSQL connection URL. |
+| `WEBHOOK_LOGS_URL` | No | Optional webhook URL for logs. |
+| `GUILD_ID` | No | If set, guild-restricted commands are registered for this guild automatically by `setupCreators()`. |
+| `NODE_OPTIONS` | No | Optional Node.js flags. |
+
+The `.env.example` file only shows `BOT_TOKEN`, `NODE_OPTIONS`, and `DATABASE_URL`, but the codebase validates additional variables.
+
+## Project Structure
+
+```text
+src/
+  index.ts          # Entry point; bootstraps the bot.
+  env.ts            # Environment validation with Zod.
+  constants.ts      # Injects a global `constants` object from constants.json.
+  discord/
+    index.ts        # Exports createCommand/createEvent/createResponder creators.
+    commands/       # Slash/context-menu commands.
+      public/       # Public/global guild commands.
+    events/         # discord.js event listeners.
+    responders/     # Interaction responders (buttons, selects, modals).
+      buttons/      # Button responders.
+  database/
+    index.ts        # Exports the Prisma client instance.
+    prisma/         # Generated Prisma client output (do not edit).
+  functions/        # Shared business-logic helpers.
+
+prisma/
+  schema.prisma     # Prisma entry schema.
+  models/           # Per-model schema files (guild.prisma, member.prisma, ...).
+
+constants.json      # Bot-wide constants, injected as a global.
+```
+
+Note: `package.json` defines subpath imports for `#server`, `#menus`, `#tools`, `#lib/*`, `#shared/*`, `#types/*`, and `#emojis`, but the corresponding source directories/files do not currently exist. They are reserved for future expansion and are valid import targets.
+
+## Architecture and Control Flow
+
+1. **Bootstrap**: `src/index.ts` validates env vars and calls `bootstrap({ meta: import.meta, env })`.
+2. **Module auto-discovery**: `@constatic/base` dynamically imports every file matching `./discord/**/*.{js,ts,jsx,tsx}` (relative to `src/index.ts`), excluding `./discord/index.{js,ts,jsx,tsx}`.
+3. **Registration**: Commands, events, and responders are registered via side-effect calls to `createCommand`, `createEvent`, and `createResponder` exported from `src/discord/index.ts`.
+4. **Runtime**: The framework wires everything into a `discord.js` `Client`, registers global error handlers (`uncaughtException`, `unhandledRejection`), and logs in.
+
+Because modules are loaded for side effects, simply adding a file under `src/discord/commands/`, `src/discord/events/`, or `src/discord/responders/` is enough to register it. There is no manual import list.
+
+## Code Patterns
+
+### Commands
+
+```ts
+import { createCommand } from "#base";
+import { ApplicationCommandType } from "discord.js";
+
+createCommand({
+    name: "ping",
+    description: "Replies with pong",
+    type: ApplicationCommandType.ChatInput,
+    async run(interaction) {
+        await interaction.reply({ content: "Pong!" });
+    },
+});
+```
+
+- Commands live in `src/discord/commands/`.
+- `type` defaults to `ApplicationCommandType.ChatInput`.
+- Set `global: true` to register the command globally; otherwise Constatic treats it as guild-scoped and uses `GUILD_ID` from the environment.
+
+### Responders
+
+Responders match interaction `customId`s using router-style paths.
+
+```ts
+import { createResponder } from "#base";
+import { ResponderType } from "@constatic/base";
+
+createResponder({
+    customId: "counter/:current",
+    types: [ResponderType.Button],
+    parse: params => ({ current: Number.parseInt(params.current) }),
+    async run(interaction, { current }) {
+        await interaction.update(...);
+    },
+});
+```
+
+- `types` is an array of `ResponderType` values (Button, StringSelect, Modal, etc.).
+- `parse` can be a plain function or a Zod schema’s `.parse` method (see `src/discord/responders/buttons/remind.ts`).
+- `cache` controls the Discord.js cache type (e.g., `"cached"`).
+
+### Events
+
+```ts
+import { createEvent } from "#base";
+
+createEvent({
+    name: "messageCreate",
+    async run(message) {
+        // ...
+    },
+});
+```
+
+The framework ensures `clientReady` events run once.
+
+## Database / Prisma
+
+- Prisma schema is split: `prisma/schema.prisma` plus per-model files in `prisma/models/`.
+- Datasource: PostgreSQL.
+- Generator: `prisma-client` (custom generator), outputting to `src/database/prisma/`.
+- Import the client from `src/database/index.ts` (`import { prisma } from "#database"`) which re-exports the generated `PrismaClient`.
+- **Do not edit files under `src/database/prisma/`**; they are regenerated by `prisma generate`.
+
+### Prisma environment switching
+
+`prisma.config.ts` loads `.env` by default, or `.env.dev` when `--dev` is passed after `--` in Prisma CLI commands:
+
+```bash
+npx prisma migrate dev -- --dev   # uses .env.dev
+npx prisma migrate dev            # uses .env
+```
+
+## Path Aliases
+
+The project uses subpath imports defined in both `tsconfig.json` and `package.json`:
+
+| Alias | Target |
+|-------|--------|
+| `#env` | `src/env.ts` |
+| `#base` | `src/discord/index.ts` |
+| `#functions` | `src/functions/index.ts` |
+| `#database` | `src/database/index.ts` |
+| `#server` | `src/server/index.ts` (reserved) |
+| `#menus` | `src/menus/index.ts` (reserved) |
+| `#tools` | `src/tools/index.ts` (reserved) |
+| `#lib/*` | `src/lib/*` (reserved) |
+| `#shared/*` | `src/shared/*` (reserved) |
+| `#types/*` | `src/@types/*` |
+| `#emojis` | `emojis.json` (reserved) |
+
+After building, `package.json` maps these aliases to `build/...` so the compiled code resolves correctly.
+
+## Global Constants
+
+`src/constants.ts` imports `constants.json` and assigns it to `globalThis.constants` as a frozen object. This makes `constants` available globally without importing it. The file also augments the global TypeScript declaration.
+
+Current constants are mostly color hex codes used across the bot.
+
+## Build System
+
+- `tsup.config.ts`: ESM output, target `esnext`, no bundling (`bundle: false`), no splitting. Entry glob: `src/**/*.ts` excluding `*.d.ts`, `*.spec.ts`, and `*.test.ts`.
+- `tsconfig.json`: Extends `@constatic/base/tsconfig`, `rootDir: "./src"`, `outDir: "./build"`.
+- Because `bundle` is false and `splitting` is false, the build is a near 1:1 copy of `src/` into `build/` with compiled files retaining `.js` extensions.
+
+## Testing
+
+There are currently no tests in this repository. The only verification command is `npm run check` (TypeScript type checking).
+
+## Important Gotchas
+
+1. **ESM import extensions**: Always use `.js` extensions in imports, even for `.ts` source files (e.g., `import { prisma } from "./prisma/client.js"`).
+2. **Side-effect registration**: Files under `src/discord/` are registered purely by being imported. Do not export a function and forget to call `createCommand`/`createEvent`/`createResponder`.
+3. **Do not import `src/discord/index.ts` from command/event/responder files**: `src/discord/index.ts` is excluded from auto-loading and only exists to expose the creators. Import creators from `#base` instead.
+4. **Prisma client is generated, not `@prisma/client`**: Import `PrismaClient` from `./prisma/client.js` inside `src/database/` and use the exported `prisma` instance everywhere else.
+5. **`GUILD_ID` auto-injection**: When `GUILD_ID` is present, Constatic injects it as the default guild for non-global commands. Explicit `global: true` overrides this.
+6. **Components V2**: The sample `counter.ts` uses Discord Components V2 (`IsComponentsV2` flag and `createContainer`/`createSection` from `@magicyan/discord`). Not all bots/guilds support this; it depends on the bot’s API version and feature flags.
+7. **`createDate` helper**: `@magicyan/discord` exports `createDate`, which is used to serialize dates into responder `customId`s (e.g., `/remind/${now.toISOString()}`). Ensure round-tripping is safe for the route parameter.
+8. **No linter**: There is no ESLint/Prettier configuration. The only enforced check is `tsc --noEmit`.
+9. **Reserved directories**: `src/server/`, `src/menus/`, `src/tools/`, `src/lib/`, `src/shared/`, `src/@types/`, and `emojis.json` are referenced by path aliases but do not exist yet. Creating them is fine; the aliases are already wired.
+
+## External Documentation
+
+- Constatic Base docs: https://constatic-docs.vercel.app/docs/discord/start
+- Constatic CLI: https://github.com/rinckodev/constatic/tree/master/tools/cli
