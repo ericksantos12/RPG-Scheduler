@@ -135,6 +135,47 @@ createResponder({
 - `parse` can be a plain function or a Zod schema’s `.parse` method (see `src/discord/responders/buttons/remind.ts`).
 - `cache` controls the Discord.js cache type (e.g., `"cached"`).
 
+### Components V2 and Modals
+
+This project can use Discord Components V2 through `discord.js` 14.26.2 and `@magicyan/discord`.
+
+Use Constatic normally:
+
+- `createResponder` handles routed `customId`s for buttons, selects, and modal submits.
+- `ResponderType.Button` should be used for buttons that open modals.
+- `ResponderType.Modal` should be used for the modal submit interaction.
+- `ResponderType.StringSelect` is for select interactions in messages, not for final modal submission.
+
+Components V2 support important modal capabilities:
+
+- `StringSelectMenuBuilder`, `UserSelectMenuBuilder`, `RoleSelectMenuBuilder`, `MentionableSelectMenuBuilder`, and `ChannelSelectMenuBuilder` can be used inside modals.
+- Select menus inside modals must be wrapped in a `LabelBuilder`/label component, not a legacy `ActionRow`.
+- `StringSelectMenuBuilder` supports `minValues` and `maxValues`, so multi-select modals are valid.
+- Modal select values are received when the modal is submitted.
+
+Prefer wrappers from `@magicyan/discord` when they fit:
+
+- `createModal`
+- `createLabel`
+- `createModalFields`
+- `createTextDisplay`
+- `createContainer`
+- `createSection`
+- `createRow`
+
+For Components V2 messages:
+
+- Use the `IsComponentsV2` flag.
+- Do not mix Components V2 layouts with normal `content`/`embeds`; use `TextDisplay`, `Container`, `Section`, etc.
+- The sample `src/discord/commands/public/counter.ts` demonstrates a Components V2 message with `createContainer` and `createSection`.
+
+For modal-based availability flows, the expected pattern is:
+
+1. Public poll message has a button with a routed `customId`, e.g. `poll/respond/:pollId`.
+2. Button responder validates the poll and calls `interaction.showModal(...)`.
+3. The modal contains a labeled multi-select for weekdays.
+4. Modal submit responder persists the selected days.
+
 ### Events
 
 ```ts
@@ -210,7 +251,7 @@ There are currently no tests in this repository. The only verification command i
 3. **Do not import `src/discord/index.ts` from command/event/responder files**: `src/discord/index.ts` is excluded from auto-loading and only exists to expose the creators. Import creators from `#base` instead.
 4. **Prisma client is generated, not `@prisma/client`**: Import `PrismaClient` from `./prisma/client.js` inside `src/database/` and use the exported `prisma` instance everywhere else.
 5. **`GUILD_ID` auto-injection**: When `GUILD_ID` is present, Constatic injects it as the default guild for non-global commands. Explicit `global: true` overrides this.
-6. **Components V2**: The sample `counter.ts` uses Discord Components V2 (`IsComponentsV2` flag and `createContainer`/`createSection` from `@magicyan/discord`). Not all bots/guilds support this; it depends on the bot’s API version and feature flags.
+6. **Components V2**: Components V2 are supported by the installed `discord.js` and `@magicyan/discord` versions. Message layouts such as containers/sections require the `IsComponentsV2` flag and should use V2 content components instead of `content`/`embeds`. Modals can contain select menus in Components V2, but selects must be wrapped in labels. For modal flows, handle the button with `ResponderType.Button` and the submit with `ResponderType.Modal`.
 7. **`createDate` helper**: `@magicyan/discord` exports `createDate`, which is used to serialize dates into responder `customId`s (e.g., `/remind/${now.toISOString()}`). Ensure round-tripping is safe for the route parameter.
 8. **No linter**: There is no ESLint/Prettier configuration. The only enforced check is `tsc --noEmit`.
 9. **Reserved directories**: `src/server/`, `src/menus/`, `src/tools/`, `src/lib/`, `src/shared/`, `src/@types/`, and `emojis.json` are referenced by path aliases but do not exist yet. Creating them is fine; the aliases are already wired.
