@@ -6,6 +6,28 @@ model Guild {
     updatedAt DateTime @updatedAt
 
     members Member[]
+    polls   Poll[]
+
+    // RPG schedule configuration
+    pollChannelId   String?
+    resultChannelId String?
+
+    // When the weekly poll should be sent (day of week + time)
+    sendDay    Int? // 0 = Sunday, 6 = Saturday
+    sendHour   Int? // 0-23
+    sendMinute Int? // 0-59
+
+    // When the poll should close (day of week + time)
+    deadlineDay    Int? // 0 = Sunday, 6 = Saturday
+    deadlineHour   Int? // 0-23
+    deadlineMinute Int? // 0-59
+
+    timezone String? @default("America/Sao_Paulo")
+
+    // Event default time
+    eventHour            Int? // 0-23
+    eventMinute          Int? // 0-59
+    eventDurationMinutes Int? @default(240)
 
     @@map("guilds")
 }

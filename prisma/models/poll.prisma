@@ -1,0 +1,42 @@
+enum PollStatus {
+    OPEN
+    CLOSED
+
+    @@map("poll_status")
+}
+
+model Poll {
+    id     String @id @default(cuid())
+    status PollStatus
+
+    sentAt   DateTime  @default(now())
+    closesAt DateTime
+
+    messageId String?
+
+    guild   Guild  @relation(fields: [guildId], references: [id], onDelete: Cascade)
+    guildId String
+
+    responses PollResponse[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("polls")
+}
+
+model PollResponse {
+    id String @id @default(cuid())
+
+    userId       String
+    selectedDays Int[] // 0 = Sunday, 6 = Saturday
+
+    poll   Poll   @relation(fields: [pollId], references: [id], onDelete: Cascade)
+    pollId String
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@unique([pollId, userId])
+    @@map("poll_responses")
+}

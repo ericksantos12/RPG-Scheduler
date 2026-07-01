@@ -7,7 +7,9 @@
 *
 * 🟢 You can import this file directly.
 */
+export const PollStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type PollStatus = (typeof PollStatus)[keyof typeof PollStatus]

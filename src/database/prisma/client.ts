@@ -56,5 +56,16 @@ export type GuildChannel = Prisma.GuildChannelModel
  * 
  */
 export type Member = Prisma.MemberModel
+/**
+ * Model Poll
+ * 
+ */
+export type Poll = Prisma.PollModel
+/**
+ * Model PollResponse
+ * 
+ */
+export type PollResponse = Prisma.PollResponseModel
 
-
+export type PollStatus = $Enums.PollStatus
+export const PollStatus = $Enums.PollStatus

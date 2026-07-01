@@ -1,12 +1,13 @@
 import path from "node:path";
-import { loadEnvFile } from "node:process";
+import { config } from "dotenv";
 import { defineConfig } from "prisma/config";
 
-loadEnvFile(
-    process.argv.includes("--dev") 
+config({
+    path: process.argv.includes("--dev")
         ? ".env.dev" // Usage: npx prisma@latest ... -- --dev
-        : ".env"
-);
+        : ".env",
+    override: true,
+});
 
 export default defineConfig({
     schema: path.join("prisma"),
