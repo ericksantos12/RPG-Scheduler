@@ -86,7 +86,7 @@
 
 ### T07 - Calculate poll cycle
 
-- [ ] Task: Calcular fechamento, `candidateDates` e `cycleKey` com `Date`/`Intl`.
+- [x] Task: Calcular fechamento, `candidateDates` e `cycleKey` com `Date`/`Intl`.
 - Acceptance: gera 1 a 7 datas ordenadas; fechamento igual usa proxima ocorrencia; independe do timezone da maquina; offset local e preservado.
 - Verify: `npx tsx --test src/functions/poll-cycle.test.ts`.
 - Dependencies: T06.
