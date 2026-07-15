@@ -245,10 +245,12 @@ class DiscordPollOpeningGateway implements PollOpeningGateway {
     }
 }
 
-export function createPollMessageComponents(poll: PollOpeningRecord) {
+export type PollMessageData = Pick<PollOpeningRecord, "id" | "closesAt" | "candidateDates" | "participantIds">;
+
+export function createPollMessageComponents(poll: PollMessageData, responseCount = 0) {
     const deadline = Math.floor(poll.closesAt.getTime() / 1000);
     const participants = poll.participantIds.map(userId => `<@${userId}>`).join(" ");
-    const dates = poll.candidateDates.map(date => `- ${formatCandidateDate(date)}`).join("\n");
+    const dates = poll.candidateDates.map(date => `- ${formatPollCandidateDate(date)}`).join("\n");
 
     return [createContainer(
         "#5865f2",
@@ -257,7 +259,7 @@ export function createPollMessageComponents(poll: PollOpeningRecord) {
         createSeparator(),
         createTextDisplay(`### Datas disponíveis\n${dates}`),
         createTextDisplay(`### Prazo\n<t:${deadline}:F> (<t:${deadline}:R>)`),
-        createTextDisplay(`### Progresso\n0 de ${poll.participantIds.length} participantes responderam`),
+        createTextDisplay(`### Progresso\n${responseCount} de ${poll.participantIds.length} participantes responderam`),
         createRow(new ButtonBuilder({
             customId: `poll/respond/${poll.id}`,
             label: "Informar disponibilidade",
@@ -294,7 +296,7 @@ function toOpeningRecord(poll: PollWithParticipants): PollOpeningRecord {
     };
 }
 
-function formatCandidateDate(date: string) {
+export function formatPollCandidateDate(date: string) {
     const [year, month, day] = date.split("-").map(Number);
     const value = new Date(Date.UTC(year!, month! - 1, day!, 12));
     const weekday = new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "UTC" }).format(value);

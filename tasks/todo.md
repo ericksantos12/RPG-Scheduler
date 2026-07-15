@@ -104,7 +104,7 @@
 
 ### T09 - Submit availability
 
-- [ ] Task: Entregar botao, modal e sobrescrita da disponibilidade.
+- [x] Task: Entregar botao, modal e sobrescrita da disponibilidade.
 - Acceptance: somente snapshot responde antes de `closesAt`; datas invalidas sao rejeitadas; ultima resposta substitui a anterior; confirmacao e privada e progresso revela apenas contagem.
 - Verify: `npx tsx --test src/functions/poll-response.test.ts`, teste manual de duas respostas.
 - Dependencies: T08.
