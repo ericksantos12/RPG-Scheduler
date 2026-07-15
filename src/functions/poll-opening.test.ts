@@ -74,6 +74,19 @@ describe("openPoll", () => {
         assert.equal(gateway.published.length, 0);
     });
 
+    it("does not republish polls that are closing or awaiting a decision", async () => {
+        for (const status of ["CLOSING", "AWAITING_ADMIN_DECISION"] as const) {
+            const repository = new FakePollRepository(completeSetup());
+            repository.active = pollRecord({ status });
+            const gateway = new FakePollGateway();
+
+            const result = await openPoll({ guildId: "guild", now }, dependencies(repository, gateway));
+
+            assert.equal(result.status, status);
+            assert.equal(gateway.published.length, 0);
+        }
+    });
+
     it("creates one poll and one message for concurrent openings", async () => {
         const repository = new FakePollRepository(completeSetup());
         const gateway = new FakePollGateway();

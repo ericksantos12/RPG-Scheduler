@@ -2,9 +2,19 @@ enum PollStatus {
     PUBLISHING
     OPEN
     PUBLICATION_FAILED
+    CLOSING
+    AWAITING_ADMIN_DECISION
     CLOSED
 
     @@map("poll_status")
+}
+
+enum PollDecisionReason {
+    UNANIMOUS
+    ADMIN_FULL_CONSENSUS_TIE
+    ADMIN_NO_CONSENSUS
+
+    @@map("poll_decision_reason")
 }
 
 model Poll {
@@ -33,6 +43,17 @@ model Poll {
 
     messageId String?   @unique
     sentAt    DateTime?
+
+    decisionReason         PollDecisionReason?
+    decisionCandidateDates String[]           @default([])
+    decisionMaxCount       Int?
+    selectedDate           String?
+    selectedByUserId       String?
+    closedAt               DateTime?
+    decidedAt              DateTime?
+    closingLeaseUntil      DateTime?
+    resultMessageId        String?
+    resultPublishedAt      DateTime?
 
     participants PollParticipant[]
 

@@ -74,3 +74,6 @@ export type RosterMember = Prisma.RosterMemberModel
 
 export type PollStatus = $Enums.PollStatus
 export const PollStatus = $Enums.PollStatus
+
+export type PollDecisionReason = $Enums.PollDecisionReason
+export const PollDecisionReason = $Enums.PollDecisionReason

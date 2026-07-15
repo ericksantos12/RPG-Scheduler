@@ -954,6 +954,16 @@ export const PollScalarFieldEnum = {
   eventDurationMinutes: 'eventDurationMinutes',
   messageId: 'messageId',
   sentAt: 'sentAt',
+  decisionReason: 'decisionReason',
+  decisionCandidateDates: 'decisionCandidateDates',
+  decisionMaxCount: 'decisionMaxCount',
+  selectedDate: 'selectedDate',
+  selectedByUserId: 'selectedByUserId',
+  closedAt: 'closedAt',
+  decidedAt: 'decidedAt',
+  closingLeaseUntil: 'closingLeaseUntil',
+  resultMessageId: 'resultMessageId',
+  resultPublishedAt: 'resultPublishedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1073,6 +1083,20 @@ export type EnumPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
  * Reference to a field of type 'PollStatus[]'
  */
 export type ListEnumPollStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PollStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PollDecisionReason'
+ */
+export type EnumPollDecisionReasonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PollDecisionReason'>
+    
+
+
+/**
+ * Reference to a field of type 'PollDecisionReason[]'
+ */
+export type ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PollDecisionReason[]'>
     
 
 

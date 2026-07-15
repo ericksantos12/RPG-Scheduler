@@ -65,6 +65,52 @@ test("database enforces one active poll and snapshot-bound responses", async () 
                 },
             }),
         );
+
+        const closing = await prisma.poll.update({
+            where: { id: successfulResult.value.id },
+            data: {
+                status: "CLOSING",
+                closedAt: new Date("2026-07-20T18:00:00Z"),
+                closingLeaseUntil: new Date("2026-07-20T18:01:00Z"),
+            },
+        });
+        assert.equal(closing.activeGuildId, guildId);
+        assert.ok(closing.closingLeaseUntil);
+        await assert.rejects(() =>
+            prisma.poll.create({ data: { ...pollSnapshot, cycleKey: "cycle-c" } })
+        );
+
+        const awaitingDecision = await prisma.poll.update({
+            where: { id: successfulResult.value.id },
+            data: {
+                status: "AWAITING_ADMIN_DECISION",
+                decisionReason: "ADMIN_NO_CONSENSUS",
+                decisionCandidateDates: ["2026-07-20"],
+                decisionMaxCount: 1,
+                closingLeaseUntil: null,
+            },
+        });
+        assert.equal(awaitingDecision.activeGuildId, guildId);
+        assert.equal(awaitingDecision.closingLeaseUntil, null);
+
+        const closed = await prisma.poll.update({
+            where: { id: successfulResult.value.id },
+            data: {
+                status: "CLOSED",
+                activeGuildId: null,
+                selectedDate: "2026-07-20",
+                selectedByUserId: "admin",
+                decidedAt: new Date("2026-07-20T18:02:00Z"),
+                closingLeaseUntil: null,
+            },
+        });
+        assert.equal(closed.activeGuildId, null);
+        assert.equal(closed.closingLeaseUntil, null);
+
+        const nextCycle = await prisma.poll.create({
+            data: { ...pollSnapshot, cycleKey: "cycle-c", status: "OPEN" },
+        });
+        assert.equal(nextCycle.activeGuildId, guildId);
     } finally {
         await prisma.guild.deleteMany({ where: { id: guildId } });
     }

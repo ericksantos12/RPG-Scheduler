@@ -55,6 +55,10 @@ createCommand({
                 : "";
             const deadlineState = poll.status === "PUBLISHING"
                 ? "A publicação está em andamento; tente novamente em alguns segundos."
+                : poll.status === "CLOSING"
+                    ? "O fechamento está em andamento."
+                    : poll.status === "AWAITING_ADMIN_DECISION"
+                        ? "A sondagem aguarda uma decisão administrativa."
                 : poll.status === "CLOSED"
                     ? "Este ciclo já foi encerrado."
                     : Date.now() >= poll.closesAt.getTime()

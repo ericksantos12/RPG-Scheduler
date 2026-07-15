@@ -122,7 +122,7 @@
 
 ### T10 - Migrate closing states
 
-- [ ] Task: Adicionar `CLOSING`, `AWAITING_ADMIN_DECISION`, lease, decisao e resultado persistidos.
+- [x] Task: Adicionar `CLOSING`, `AWAITING_ADMIN_DECISION`, lease, decisao e resultado persistidos.
 - Acceptance: invariantes por estado estao representadas; `activeGuildId` permanece preenchido nos novos estados ativos e e limpo no terminal; lease e limpa ao sair de `CLOSING`.
 - Verify: Prisma validate/migrate/generate e testes das transicoes ativas/terminais.
 - Dependencies: T09.

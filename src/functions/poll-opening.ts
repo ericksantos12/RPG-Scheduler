@@ -1,7 +1,13 @@
 import { getGuildConfigurationStatus } from "./guild-configuration.js";
 import { calculatePollCycle } from "./poll-cycle.js";
 
-export type PollOpeningStatus = "PUBLISHING" | "OPEN" | "PUBLICATION_FAILED" | "CLOSED";
+export type PollOpeningStatus =
+    | "PUBLISHING"
+    | "OPEN"
+    | "PUBLICATION_FAILED"
+    | "CLOSING"
+    | "AWAITING_ADMIN_DECISION"
+    | "CLOSED";
 
 export type PollOpeningConfiguration = {
     pollChannelId: string;
@@ -140,12 +146,12 @@ async function openOrReconcile(
     dependencies: PollOpeningDependencies,
     ownsPublication: boolean,
 ) {
-    if (poll.status === "OPEN" || poll.status === "CLOSED") return poll;
+    if (poll.status !== "PUBLISHING" && poll.status !== "PUBLICATION_FAILED") return poll;
 
     return withPublicationLock(poll.id, async () => {
         const current = await dependencies.repository.findById(poll.id);
         if (!current) throw new PollOpeningError("PUBLICATION_FAILED");
-        if (current.status === "OPEN" || current.status === "CLOSED") return current;
+        if (current.status !== "PUBLISHING" && current.status !== "PUBLICATION_FAILED") return current;
 
         try {
             const existingMessageId = await dependencies.gateway.findExistingMessage(current);

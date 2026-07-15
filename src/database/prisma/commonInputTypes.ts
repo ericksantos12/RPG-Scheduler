@@ -181,6 +181,13 @@ export type DateTimeNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
+export type EnumPollDecisionReasonNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PollDecisionReason | Prisma.EnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PollDecisionReason[] | Prisma.ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PollDecisionReason[] | Prisma.ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPollDecisionReasonNullableFilter<$PrismaModel> | $Enums.PollDecisionReason | null
+}
+
 export type EnumPollStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.PollStatus | Prisma.EnumPollStatusFieldRefInput<$PrismaModel>
   in?: $Enums.PollStatus[] | Prisma.ListEnumPollStatusFieldRefInput<$PrismaModel>
@@ -203,6 +210,16 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type EnumPollDecisionReasonNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PollDecisionReason | Prisma.EnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PollDecisionReason[] | Prisma.ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PollDecisionReason[] | Prisma.ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPollDecisionReasonNullableWithAggregatesFilter<$PrismaModel> | $Enums.PollDecisionReason | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPollDecisionReasonNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPollDecisionReasonNullableFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -386,6 +403,13 @@ export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
+export type NestedEnumPollDecisionReasonNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PollDecisionReason | Prisma.EnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PollDecisionReason[] | Prisma.ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PollDecisionReason[] | Prisma.ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPollDecisionReasonNullableFilter<$PrismaModel> | $Enums.PollDecisionReason | null
+}
+
 export type NestedEnumPollStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.PollStatus | Prisma.EnumPollStatusFieldRefInput<$PrismaModel>
   in?: $Enums.PollStatus[] | Prisma.ListEnumPollStatusFieldRefInput<$PrismaModel>
@@ -408,6 +432,16 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumPollDecisionReasonNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PollDecisionReason | Prisma.EnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PollDecisionReason[] | Prisma.ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PollDecisionReason[] | Prisma.ListEnumPollDecisionReasonFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPollDecisionReasonNullableWithAggregatesFilter<$PrismaModel> | $Enums.PollDecisionReason | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPollDecisionReasonNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPollDecisionReasonNullableFilter<$PrismaModel>
 }
 
 

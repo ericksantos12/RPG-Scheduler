@@ -11,7 +11,18 @@ export const PollStatus = {
   PUBLISHING: 'PUBLISHING',
   OPEN: 'OPEN',
   PUBLICATION_FAILED: 'PUBLICATION_FAILED',
+  CLOSING: 'CLOSING',
+  AWAITING_ADMIN_DECISION: 'AWAITING_ADMIN_DECISION',
   CLOSED: 'CLOSED'
 } as const
 
 export type PollStatus = (typeof PollStatus)[keyof typeof PollStatus]
+
+
+export const PollDecisionReason = {
+  UNANIMOUS: 'UNANIMOUS',
+  ADMIN_FULL_CONSENSUS_TIE: 'ADMIN_FULL_CONSENSUS_TIE',
+  ADMIN_NO_CONSENSUS: 'ADMIN_NO_CONSENSUS'
+} as const
+
+export type PollDecisionReason = (typeof PollDecisionReason)[keyof typeof PollDecisionReason]
