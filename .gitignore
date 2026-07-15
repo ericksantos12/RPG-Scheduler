@@ -17,6 +17,7 @@
 *.zip
 *.sqlite
 *.sql
+!prisma/migrations/**/migration.sql
 *.exe
 *.db
 *.development.json

@@ -1,45 +1,40 @@
 model Guild {
-    id       String         @id @unique
-    channels GuildChannel[]
+    id String @id
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
-    members Member[]
-    polls   Poll[]
-
-    // RPG schedule configuration
-    pollChannelId   String?
-    resultChannelId String?
-
-    // When the weekly poll should be sent (day of week + time)
-    sendDay    Int? // 0 = Sunday, 6 = Saturday
-    sendHour   Int? // 0-23
-    sendMinute Int? // 0-59
-
-    // When the poll should close (day of week + time)
-    deadlineDay    Int? // 0 = Sunday, 6 = Saturday
-    deadlineHour   Int? // 0-23
-    deadlineMinute Int? // 0-59
-
-    timezone String? @default("America/Sao_Paulo")
-
-    // Event default time
-    eventHour            Int? // 0-23
-    eventMinute          Int? // 0-59
-    eventDurationMinutes Int? @default(240)
+    scheduleConfig GuildScheduleConfig?
+    rosterMembers  RosterMember[]
+    polls           Poll[]
 
     @@map("guilds")
 }
 
-model GuildChannel {
-    name String @id
+model GuildScheduleConfig {
+    guildId String @id
+    guild   Guild  @relation(fields: [guildId], references: [id], onDelete: Cascade)
 
-    id  String
-    url String
+    pollChannelId       String?
+    resultChannelId     String?
+    eventVoiceChannelId String?
 
-    guild   Guild  @relation(fields: [guildId], references: [id])
-    guildId String
+    pollSendDay    Int?
+    pollSendHour   Int?
+    pollSendMinute Int?
 
-    @@map("guild_channels")
+    pollCloseDay    Int?
+    pollCloseHour   Int?
+    pollCloseMinute Int?
+
+    eventHour            Int?
+    eventMinute          Int?
+    eventDurationMinutes Int     @default(240)
+
+    timezone String @default("America/Sao_Paulo")
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("guild_schedule_configs")
 }

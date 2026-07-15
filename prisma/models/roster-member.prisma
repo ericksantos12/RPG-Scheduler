@@ -1,0 +1,10 @@
+model RosterMember {
+    guildId String
+    userId  String
+    guild   Guild  @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+
+    @@id([guildId, userId])
+    @@map("roster_members")
+}

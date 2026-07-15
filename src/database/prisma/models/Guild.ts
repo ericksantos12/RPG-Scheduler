@@ -19,168 +19,46 @@ export type GuildModel = runtime.Types.Result.DefaultSelection<Prisma.$GuildPayl
 
 export type AggregateGuild = {
   _count: GuildCountAggregateOutputType | null
-  _avg: GuildAvgAggregateOutputType | null
-  _sum: GuildSumAggregateOutputType | null
   _min: GuildMinAggregateOutputType | null
   _max: GuildMaxAggregateOutputType | null
-}
-
-export type GuildAvgAggregateOutputType = {
-  sendDay: number | null
-  sendHour: number | null
-  sendMinute: number | null
-  deadlineDay: number | null
-  deadlineHour: number | null
-  deadlineMinute: number | null
-  eventHour: number | null
-  eventMinute: number | null
-  eventDurationMinutes: number | null
-}
-
-export type GuildSumAggregateOutputType = {
-  sendDay: number | null
-  sendHour: number | null
-  sendMinute: number | null
-  deadlineDay: number | null
-  deadlineHour: number | null
-  deadlineMinute: number | null
-  eventHour: number | null
-  eventMinute: number | null
-  eventDurationMinutes: number | null
 }
 
 export type GuildMinAggregateOutputType = {
   id: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  pollChannelId: string | null
-  resultChannelId: string | null
-  sendDay: number | null
-  sendHour: number | null
-  sendMinute: number | null
-  deadlineDay: number | null
-  deadlineHour: number | null
-  deadlineMinute: number | null
-  timezone: string | null
-  eventHour: number | null
-  eventMinute: number | null
-  eventDurationMinutes: number | null
 }
 
 export type GuildMaxAggregateOutputType = {
   id: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  pollChannelId: string | null
-  resultChannelId: string | null
-  sendDay: number | null
-  sendHour: number | null
-  sendMinute: number | null
-  deadlineDay: number | null
-  deadlineHour: number | null
-  deadlineMinute: number | null
-  timezone: string | null
-  eventHour: number | null
-  eventMinute: number | null
-  eventDurationMinutes: number | null
 }
 
 export type GuildCountAggregateOutputType = {
   id: number
   createdAt: number
   updatedAt: number
-  pollChannelId: number
-  resultChannelId: number
-  sendDay: number
-  sendHour: number
-  sendMinute: number
-  deadlineDay: number
-  deadlineHour: number
-  deadlineMinute: number
-  timezone: number
-  eventHour: number
-  eventMinute: number
-  eventDurationMinutes: number
   _all: number
 }
 
-
-export type GuildAvgAggregateInputType = {
-  sendDay?: true
-  sendHour?: true
-  sendMinute?: true
-  deadlineDay?: true
-  deadlineHour?: true
-  deadlineMinute?: true
-  eventHour?: true
-  eventMinute?: true
-  eventDurationMinutes?: true
-}
-
-export type GuildSumAggregateInputType = {
-  sendDay?: true
-  sendHour?: true
-  sendMinute?: true
-  deadlineDay?: true
-  deadlineHour?: true
-  deadlineMinute?: true
-  eventHour?: true
-  eventMinute?: true
-  eventDurationMinutes?: true
-}
 
 export type GuildMinAggregateInputType = {
   id?: true
   createdAt?: true
   updatedAt?: true
-  pollChannelId?: true
-  resultChannelId?: true
-  sendDay?: true
-  sendHour?: true
-  sendMinute?: true
-  deadlineDay?: true
-  deadlineHour?: true
-  deadlineMinute?: true
-  timezone?: true
-  eventHour?: true
-  eventMinute?: true
-  eventDurationMinutes?: true
 }
 
 export type GuildMaxAggregateInputType = {
   id?: true
   createdAt?: true
   updatedAt?: true
-  pollChannelId?: true
-  resultChannelId?: true
-  sendDay?: true
-  sendHour?: true
-  sendMinute?: true
-  deadlineDay?: true
-  deadlineHour?: true
-  deadlineMinute?: true
-  timezone?: true
-  eventHour?: true
-  eventMinute?: true
-  eventDurationMinutes?: true
 }
 
 export type GuildCountAggregateInputType = {
   id?: true
   createdAt?: true
   updatedAt?: true
-  pollChannelId?: true
-  resultChannelId?: true
-  sendDay?: true
-  sendHour?: true
-  sendMinute?: true
-  deadlineDay?: true
-  deadlineHour?: true
-  deadlineMinute?: true
-  timezone?: true
-  eventHour?: true
-  eventMinute?: true
-  eventDurationMinutes?: true
   _all?: true
 }
 
@@ -222,18 +100,6 @@ export type GuildAggregateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: GuildAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: GuildSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: GuildMinAggregateInputType
@@ -264,8 +130,6 @@ export type GuildGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   _count?: GuildCountAggregateInputType | true
-  _avg?: GuildAvgAggregateInputType
-  _sum?: GuildSumAggregateInputType
   _min?: GuildMinAggregateInputType
   _max?: GuildMaxAggregateInputType
 }
@@ -274,21 +138,7 @@ export type GuildGroupByOutputType = {
   id: string
   createdAt: Date
   updatedAt: Date
-  pollChannelId: string | null
-  resultChannelId: string | null
-  sendDay: number | null
-  sendHour: number | null
-  sendMinute: number | null
-  deadlineDay: number | null
-  deadlineHour: number | null
-  deadlineMinute: number | null
-  timezone: string | null
-  eventHour: number | null
-  eventMinute: number | null
-  eventDurationMinutes: number | null
   _count: GuildCountAggregateOutputType | null
-  _avg: GuildAvgAggregateOutputType | null
-  _sum: GuildSumAggregateOutputType | null
   _min: GuildMinAggregateOutputType | null
   _max: GuildMaxAggregateOutputType | null
 }
@@ -315,20 +165,8 @@ export type GuildWhereInput = {
   id?: Prisma.StringFilter<"Guild"> | string
   createdAt?: Prisma.DateTimeFilter<"Guild"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Guild"> | Date | string
-  pollChannelId?: Prisma.StringNullableFilter<"Guild"> | string | null
-  resultChannelId?: Prisma.StringNullableFilter<"Guild"> | string | null
-  sendDay?: Prisma.IntNullableFilter<"Guild"> | number | null
-  sendHour?: Prisma.IntNullableFilter<"Guild"> | number | null
-  sendMinute?: Prisma.IntNullableFilter<"Guild"> | number | null
-  deadlineDay?: Prisma.IntNullableFilter<"Guild"> | number | null
-  deadlineHour?: Prisma.IntNullableFilter<"Guild"> | number | null
-  deadlineMinute?: Prisma.IntNullableFilter<"Guild"> | number | null
-  timezone?: Prisma.StringNullableFilter<"Guild"> | string | null
-  eventHour?: Prisma.IntNullableFilter<"Guild"> | number | null
-  eventMinute?: Prisma.IntNullableFilter<"Guild"> | number | null
-  eventDurationMinutes?: Prisma.IntNullableFilter<"Guild"> | number | null
-  channels?: Prisma.GuildChannelListRelationFilter
-  members?: Prisma.MemberListRelationFilter
+  scheduleConfig?: Prisma.XOR<Prisma.GuildScheduleConfigNullableScalarRelationFilter, Prisma.GuildScheduleConfigWhereInput> | null
+  rosterMembers?: Prisma.RosterMemberListRelationFilter
   polls?: Prisma.PollListRelationFilter
 }
 
@@ -336,20 +174,8 @@ export type GuildOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pollChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
-  resultChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
-  sendDay?: Prisma.SortOrderInput | Prisma.SortOrder
-  sendHour?: Prisma.SortOrderInput | Prisma.SortOrder
-  sendMinute?: Prisma.SortOrderInput | Prisma.SortOrder
-  deadlineDay?: Prisma.SortOrderInput | Prisma.SortOrder
-  deadlineHour?: Prisma.SortOrderInput | Prisma.SortOrder
-  deadlineMinute?: Prisma.SortOrderInput | Prisma.SortOrder
-  timezone?: Prisma.SortOrderInput | Prisma.SortOrder
-  eventHour?: Prisma.SortOrderInput | Prisma.SortOrder
-  eventMinute?: Prisma.SortOrderInput | Prisma.SortOrder
-  eventDurationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  channels?: Prisma.GuildChannelOrderByRelationAggregateInput
-  members?: Prisma.MemberOrderByRelationAggregateInput
+  scheduleConfig?: Prisma.GuildScheduleConfigOrderByWithRelationInput
+  rosterMembers?: Prisma.RosterMemberOrderByRelationAggregateInput
   polls?: Prisma.PollOrderByRelationAggregateInput
 }
 
@@ -360,44 +186,18 @@ export type GuildWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.GuildWhereInput | Prisma.GuildWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"Guild"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Guild"> | Date | string
-  pollChannelId?: Prisma.StringNullableFilter<"Guild"> | string | null
-  resultChannelId?: Prisma.StringNullableFilter<"Guild"> | string | null
-  sendDay?: Prisma.IntNullableFilter<"Guild"> | number | null
-  sendHour?: Prisma.IntNullableFilter<"Guild"> | number | null
-  sendMinute?: Prisma.IntNullableFilter<"Guild"> | number | null
-  deadlineDay?: Prisma.IntNullableFilter<"Guild"> | number | null
-  deadlineHour?: Prisma.IntNullableFilter<"Guild"> | number | null
-  deadlineMinute?: Prisma.IntNullableFilter<"Guild"> | number | null
-  timezone?: Prisma.StringNullableFilter<"Guild"> | string | null
-  eventHour?: Prisma.IntNullableFilter<"Guild"> | number | null
-  eventMinute?: Prisma.IntNullableFilter<"Guild"> | number | null
-  eventDurationMinutes?: Prisma.IntNullableFilter<"Guild"> | number | null
-  channels?: Prisma.GuildChannelListRelationFilter
-  members?: Prisma.MemberListRelationFilter
+  scheduleConfig?: Prisma.XOR<Prisma.GuildScheduleConfigNullableScalarRelationFilter, Prisma.GuildScheduleConfigWhereInput> | null
+  rosterMembers?: Prisma.RosterMemberListRelationFilter
   polls?: Prisma.PollListRelationFilter
-}, "id" | "id">
+}, "id">
 
 export type GuildOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pollChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
-  resultChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
-  sendDay?: Prisma.SortOrderInput | Prisma.SortOrder
-  sendHour?: Prisma.SortOrderInput | Prisma.SortOrder
-  sendMinute?: Prisma.SortOrderInput | Prisma.SortOrder
-  deadlineDay?: Prisma.SortOrderInput | Prisma.SortOrder
-  deadlineHour?: Prisma.SortOrderInput | Prisma.SortOrder
-  deadlineMinute?: Prisma.SortOrderInput | Prisma.SortOrder
-  timezone?: Prisma.SortOrderInput | Prisma.SortOrder
-  eventHour?: Prisma.SortOrderInput | Prisma.SortOrder
-  eventMinute?: Prisma.SortOrderInput | Prisma.SortOrder
-  eventDurationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.GuildCountOrderByAggregateInput
-  _avg?: Prisma.GuildAvgOrderByAggregateInput
   _max?: Prisma.GuildMaxOrderByAggregateInput
   _min?: Prisma.GuildMinOrderByAggregateInput
-  _sum?: Prisma.GuildSumOrderByAggregateInput
 }
 
 export type GuildScalarWhereWithAggregatesInput = {
@@ -407,38 +207,14 @@ export type GuildScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Guild"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Guild"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Guild"> | Date | string
-  pollChannelId?: Prisma.StringNullableWithAggregatesFilter<"Guild"> | string | null
-  resultChannelId?: Prisma.StringNullableWithAggregatesFilter<"Guild"> | string | null
-  sendDay?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
-  sendHour?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
-  sendMinute?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
-  deadlineDay?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
-  deadlineHour?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
-  deadlineMinute?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
-  timezone?: Prisma.StringNullableWithAggregatesFilter<"Guild"> | string | null
-  eventHour?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
-  eventMinute?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
-  eventDurationMinutes?: Prisma.IntNullableWithAggregatesFilter<"Guild"> | number | null
 }
 
 export type GuildCreateInput = {
   id: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
-  channels?: Prisma.GuildChannelCreateNestedManyWithoutGuildInput
-  members?: Prisma.MemberCreateNestedManyWithoutGuildInput
+  scheduleConfig?: Prisma.GuildScheduleConfigCreateNestedOneWithoutGuildInput
+  rosterMembers?: Prisma.RosterMemberCreateNestedManyWithoutGuildInput
   polls?: Prisma.PollCreateNestedManyWithoutGuildInput
 }
 
@@ -446,20 +222,8 @@ export type GuildUncheckedCreateInput = {
   id: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
-  channels?: Prisma.GuildChannelUncheckedCreateNestedManyWithoutGuildInput
-  members?: Prisma.MemberUncheckedCreateNestedManyWithoutGuildInput
+  scheduleConfig?: Prisma.GuildScheduleConfigUncheckedCreateNestedOneWithoutGuildInput
+  rosterMembers?: Prisma.RosterMemberUncheckedCreateNestedManyWithoutGuildInput
   polls?: Prisma.PollUncheckedCreateNestedManyWithoutGuildInput
 }
 
@@ -467,20 +231,8 @@ export type GuildUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  channels?: Prisma.GuildChannelUpdateManyWithoutGuildNestedInput
-  members?: Prisma.MemberUpdateManyWithoutGuildNestedInput
+  scheduleConfig?: Prisma.GuildScheduleConfigUpdateOneWithoutGuildNestedInput
+  rosterMembers?: Prisma.RosterMemberUpdateManyWithoutGuildNestedInput
   polls?: Prisma.PollUpdateManyWithoutGuildNestedInput
 }
 
@@ -488,20 +240,8 @@ export type GuildUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  channels?: Prisma.GuildChannelUncheckedUpdateManyWithoutGuildNestedInput
-  members?: Prisma.MemberUncheckedUpdateManyWithoutGuildNestedInput
+  scheduleConfig?: Prisma.GuildScheduleConfigUncheckedUpdateOneWithoutGuildNestedInput
+  rosterMembers?: Prisma.RosterMemberUncheckedUpdateManyWithoutGuildNestedInput
   polls?: Prisma.PollUncheckedUpdateManyWithoutGuildNestedInput
 }
 
@@ -509,132 +249,36 @@ export type GuildCreateManyInput = {
   id: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
 }
 
 export type GuildUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type GuildUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type GuildCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pollChannelId?: Prisma.SortOrder
-  resultChannelId?: Prisma.SortOrder
-  sendDay?: Prisma.SortOrder
-  sendHour?: Prisma.SortOrder
-  sendMinute?: Prisma.SortOrder
-  deadlineDay?: Prisma.SortOrder
-  deadlineHour?: Prisma.SortOrder
-  deadlineMinute?: Prisma.SortOrder
-  timezone?: Prisma.SortOrder
-  eventHour?: Prisma.SortOrder
-  eventMinute?: Prisma.SortOrder
-  eventDurationMinutes?: Prisma.SortOrder
-}
-
-export type GuildAvgOrderByAggregateInput = {
-  sendDay?: Prisma.SortOrder
-  sendHour?: Prisma.SortOrder
-  sendMinute?: Prisma.SortOrder
-  deadlineDay?: Prisma.SortOrder
-  deadlineHour?: Prisma.SortOrder
-  deadlineMinute?: Prisma.SortOrder
-  eventHour?: Prisma.SortOrder
-  eventMinute?: Prisma.SortOrder
-  eventDurationMinutes?: Prisma.SortOrder
 }
 
 export type GuildMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pollChannelId?: Prisma.SortOrder
-  resultChannelId?: Prisma.SortOrder
-  sendDay?: Prisma.SortOrder
-  sendHour?: Prisma.SortOrder
-  sendMinute?: Prisma.SortOrder
-  deadlineDay?: Prisma.SortOrder
-  deadlineHour?: Prisma.SortOrder
-  deadlineMinute?: Prisma.SortOrder
-  timezone?: Prisma.SortOrder
-  eventHour?: Prisma.SortOrder
-  eventMinute?: Prisma.SortOrder
-  eventDurationMinutes?: Prisma.SortOrder
 }
 
 export type GuildMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pollChannelId?: Prisma.SortOrder
-  resultChannelId?: Prisma.SortOrder
-  sendDay?: Prisma.SortOrder
-  sendHour?: Prisma.SortOrder
-  sendMinute?: Prisma.SortOrder
-  deadlineDay?: Prisma.SortOrder
-  deadlineHour?: Prisma.SortOrder
-  deadlineMinute?: Prisma.SortOrder
-  timezone?: Prisma.SortOrder
-  eventHour?: Prisma.SortOrder
-  eventMinute?: Prisma.SortOrder
-  eventDurationMinutes?: Prisma.SortOrder
-}
-
-export type GuildSumOrderByAggregateInput = {
-  sendDay?: Prisma.SortOrder
-  sendHour?: Prisma.SortOrder
-  sendMinute?: Prisma.SortOrder
-  deadlineDay?: Prisma.SortOrder
-  deadlineHour?: Prisma.SortOrder
-  deadlineMinute?: Prisma.SortOrder
-  eventHour?: Prisma.SortOrder
-  eventMinute?: Prisma.SortOrder
-  eventDurationMinutes?: Prisma.SortOrder
 }
 
 export type GuildScalarRelationFilter = {
@@ -650,44 +294,18 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type GuildCreateNestedOneWithoutChannelsInput = {
-  create?: Prisma.XOR<Prisma.GuildCreateWithoutChannelsInput, Prisma.GuildUncheckedCreateWithoutChannelsInput>
-  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutChannelsInput
+export type GuildCreateNestedOneWithoutScheduleConfigInput = {
+  create?: Prisma.XOR<Prisma.GuildCreateWithoutScheduleConfigInput, Prisma.GuildUncheckedCreateWithoutScheduleConfigInput>
+  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutScheduleConfigInput
   connect?: Prisma.GuildWhereUniqueInput
 }
 
-export type GuildUpdateOneRequiredWithoutChannelsNestedInput = {
-  create?: Prisma.XOR<Prisma.GuildCreateWithoutChannelsInput, Prisma.GuildUncheckedCreateWithoutChannelsInput>
-  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutChannelsInput
-  upsert?: Prisma.GuildUpsertWithoutChannelsInput
+export type GuildUpdateOneRequiredWithoutScheduleConfigNestedInput = {
+  create?: Prisma.XOR<Prisma.GuildCreateWithoutScheduleConfigInput, Prisma.GuildUncheckedCreateWithoutScheduleConfigInput>
+  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutScheduleConfigInput
+  upsert?: Prisma.GuildUpsertWithoutScheduleConfigInput
   connect?: Prisma.GuildWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.GuildUpdateToOneWithWhereWithoutChannelsInput, Prisma.GuildUpdateWithoutChannelsInput>, Prisma.GuildUncheckedUpdateWithoutChannelsInput>
-}
-
-export type GuildCreateNestedOneWithoutMembersInput = {
-  create?: Prisma.XOR<Prisma.GuildCreateWithoutMembersInput, Prisma.GuildUncheckedCreateWithoutMembersInput>
-  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutMembersInput
-  connect?: Prisma.GuildWhereUniqueInput
-}
-
-export type GuildUpdateOneRequiredWithoutMembersNestedInput = {
-  create?: Prisma.XOR<Prisma.GuildCreateWithoutMembersInput, Prisma.GuildUncheckedCreateWithoutMembersInput>
-  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutMembersInput
-  upsert?: Prisma.GuildUpsertWithoutMembersInput
-  connect?: Prisma.GuildWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.GuildUpdateToOneWithWhereWithoutMembersInput, Prisma.GuildUpdateWithoutMembersInput>, Prisma.GuildUncheckedUpdateWithoutMembersInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GuildUpdateToOneWithWhereWithoutScheduleConfigInput, Prisma.GuildUpdateWithoutScheduleConfigInput>, Prisma.GuildUncheckedUpdateWithoutScheduleConfigInput>
 }
 
 export type GuildCreateNestedOneWithoutPollsInput = {
@@ -704,195 +322,65 @@ export type GuildUpdateOneRequiredWithoutPollsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GuildUpdateToOneWithWhereWithoutPollsInput, Prisma.GuildUpdateWithoutPollsInput>, Prisma.GuildUncheckedUpdateWithoutPollsInput>
 }
 
-export type GuildCreateWithoutChannelsInput = {
+export type GuildCreateNestedOneWithoutRosterMembersInput = {
+  create?: Prisma.XOR<Prisma.GuildCreateWithoutRosterMembersInput, Prisma.GuildUncheckedCreateWithoutRosterMembersInput>
+  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutRosterMembersInput
+  connect?: Prisma.GuildWhereUniqueInput
+}
+
+export type GuildUpdateOneRequiredWithoutRosterMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.GuildCreateWithoutRosterMembersInput, Prisma.GuildUncheckedCreateWithoutRosterMembersInput>
+  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutRosterMembersInput
+  upsert?: Prisma.GuildUpsertWithoutRosterMembersInput
+  connect?: Prisma.GuildWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GuildUpdateToOneWithWhereWithoutRosterMembersInput, Prisma.GuildUpdateWithoutRosterMembersInput>, Prisma.GuildUncheckedUpdateWithoutRosterMembersInput>
+}
+
+export type GuildCreateWithoutScheduleConfigInput = {
   id: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
-  members?: Prisma.MemberCreateNestedManyWithoutGuildInput
+  rosterMembers?: Prisma.RosterMemberCreateNestedManyWithoutGuildInput
   polls?: Prisma.PollCreateNestedManyWithoutGuildInput
 }
 
-export type GuildUncheckedCreateWithoutChannelsInput = {
+export type GuildUncheckedCreateWithoutScheduleConfigInput = {
   id: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
-  members?: Prisma.MemberUncheckedCreateNestedManyWithoutGuildInput
+  rosterMembers?: Prisma.RosterMemberUncheckedCreateNestedManyWithoutGuildInput
   polls?: Prisma.PollUncheckedCreateNestedManyWithoutGuildInput
 }
 
-export type GuildCreateOrConnectWithoutChannelsInput = {
+export type GuildCreateOrConnectWithoutScheduleConfigInput = {
   where: Prisma.GuildWhereUniqueInput
-  create: Prisma.XOR<Prisma.GuildCreateWithoutChannelsInput, Prisma.GuildUncheckedCreateWithoutChannelsInput>
+  create: Prisma.XOR<Prisma.GuildCreateWithoutScheduleConfigInput, Prisma.GuildUncheckedCreateWithoutScheduleConfigInput>
 }
 
-export type GuildUpsertWithoutChannelsInput = {
-  update: Prisma.XOR<Prisma.GuildUpdateWithoutChannelsInput, Prisma.GuildUncheckedUpdateWithoutChannelsInput>
-  create: Prisma.XOR<Prisma.GuildCreateWithoutChannelsInput, Prisma.GuildUncheckedCreateWithoutChannelsInput>
+export type GuildUpsertWithoutScheduleConfigInput = {
+  update: Prisma.XOR<Prisma.GuildUpdateWithoutScheduleConfigInput, Prisma.GuildUncheckedUpdateWithoutScheduleConfigInput>
+  create: Prisma.XOR<Prisma.GuildCreateWithoutScheduleConfigInput, Prisma.GuildUncheckedCreateWithoutScheduleConfigInput>
   where?: Prisma.GuildWhereInput
 }
 
-export type GuildUpdateToOneWithWhereWithoutChannelsInput = {
+export type GuildUpdateToOneWithWhereWithoutScheduleConfigInput = {
   where?: Prisma.GuildWhereInput
-  data: Prisma.XOR<Prisma.GuildUpdateWithoutChannelsInput, Prisma.GuildUncheckedUpdateWithoutChannelsInput>
+  data: Prisma.XOR<Prisma.GuildUpdateWithoutScheduleConfigInput, Prisma.GuildUncheckedUpdateWithoutScheduleConfigInput>
 }
 
-export type GuildUpdateWithoutChannelsInput = {
+export type GuildUpdateWithoutScheduleConfigInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  members?: Prisma.MemberUpdateManyWithoutGuildNestedInput
+  rosterMembers?: Prisma.RosterMemberUpdateManyWithoutGuildNestedInput
   polls?: Prisma.PollUpdateManyWithoutGuildNestedInput
 }
 
-export type GuildUncheckedUpdateWithoutChannelsInput = {
+export type GuildUncheckedUpdateWithoutScheduleConfigInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  members?: Prisma.MemberUncheckedUpdateManyWithoutGuildNestedInput
-  polls?: Prisma.PollUncheckedUpdateManyWithoutGuildNestedInput
-}
-
-export type GuildCreateWithoutMembersInput = {
-  id: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
-  channels?: Prisma.GuildChannelCreateNestedManyWithoutGuildInput
-  polls?: Prisma.PollCreateNestedManyWithoutGuildInput
-}
-
-export type GuildUncheckedCreateWithoutMembersInput = {
-  id: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
-  channels?: Prisma.GuildChannelUncheckedCreateNestedManyWithoutGuildInput
-  polls?: Prisma.PollUncheckedCreateNestedManyWithoutGuildInput
-}
-
-export type GuildCreateOrConnectWithoutMembersInput = {
-  where: Prisma.GuildWhereUniqueInput
-  create: Prisma.XOR<Prisma.GuildCreateWithoutMembersInput, Prisma.GuildUncheckedCreateWithoutMembersInput>
-}
-
-export type GuildUpsertWithoutMembersInput = {
-  update: Prisma.XOR<Prisma.GuildUpdateWithoutMembersInput, Prisma.GuildUncheckedUpdateWithoutMembersInput>
-  create: Prisma.XOR<Prisma.GuildCreateWithoutMembersInput, Prisma.GuildUncheckedCreateWithoutMembersInput>
-  where?: Prisma.GuildWhereInput
-}
-
-export type GuildUpdateToOneWithWhereWithoutMembersInput = {
-  where?: Prisma.GuildWhereInput
-  data: Prisma.XOR<Prisma.GuildUpdateWithoutMembersInput, Prisma.GuildUncheckedUpdateWithoutMembersInput>
-}
-
-export type GuildUpdateWithoutMembersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  channels?: Prisma.GuildChannelUpdateManyWithoutGuildNestedInput
-  polls?: Prisma.PollUpdateManyWithoutGuildNestedInput
-}
-
-export type GuildUncheckedUpdateWithoutMembersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  channels?: Prisma.GuildChannelUncheckedUpdateManyWithoutGuildNestedInput
+  rosterMembers?: Prisma.RosterMemberUncheckedUpdateManyWithoutGuildNestedInput
   polls?: Prisma.PollUncheckedUpdateManyWithoutGuildNestedInput
 }
 
@@ -900,40 +388,16 @@ export type GuildCreateWithoutPollsInput = {
   id: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
-  channels?: Prisma.GuildChannelCreateNestedManyWithoutGuildInput
-  members?: Prisma.MemberCreateNestedManyWithoutGuildInput
+  scheduleConfig?: Prisma.GuildScheduleConfigCreateNestedOneWithoutGuildInput
+  rosterMembers?: Prisma.RosterMemberCreateNestedManyWithoutGuildInput
 }
 
 export type GuildUncheckedCreateWithoutPollsInput = {
   id: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  pollChannelId?: string | null
-  resultChannelId?: string | null
-  sendDay?: number | null
-  sendHour?: number | null
-  sendMinute?: number | null
-  deadlineDay?: number | null
-  deadlineHour?: number | null
-  deadlineMinute?: number | null
-  timezone?: string | null
-  eventHour?: number | null
-  eventMinute?: number | null
-  eventDurationMinutes?: number | null
-  channels?: Prisma.GuildChannelUncheckedCreateNestedManyWithoutGuildInput
-  members?: Prisma.MemberUncheckedCreateNestedManyWithoutGuildInput
+  scheduleConfig?: Prisma.GuildScheduleConfigUncheckedCreateNestedOneWithoutGuildInput
+  rosterMembers?: Prisma.RosterMemberUncheckedCreateNestedManyWithoutGuildInput
 }
 
 export type GuildCreateOrConnectWithoutPollsInput = {
@@ -956,40 +420,64 @@ export type GuildUpdateWithoutPollsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  channels?: Prisma.GuildChannelUpdateManyWithoutGuildNestedInput
-  members?: Prisma.MemberUpdateManyWithoutGuildNestedInput
+  scheduleConfig?: Prisma.GuildScheduleConfigUpdateOneWithoutGuildNestedInput
+  rosterMembers?: Prisma.RosterMemberUpdateManyWithoutGuildNestedInput
 }
 
 export type GuildUncheckedUpdateWithoutPollsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pollChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resultChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sendDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  sendMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  deadlineMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  eventHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  eventDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  channels?: Prisma.GuildChannelUncheckedUpdateManyWithoutGuildNestedInput
-  members?: Prisma.MemberUncheckedUpdateManyWithoutGuildNestedInput
+  scheduleConfig?: Prisma.GuildScheduleConfigUncheckedUpdateOneWithoutGuildNestedInput
+  rosterMembers?: Prisma.RosterMemberUncheckedUpdateManyWithoutGuildNestedInput
+}
+
+export type GuildCreateWithoutRosterMembersInput = {
+  id: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scheduleConfig?: Prisma.GuildScheduleConfigCreateNestedOneWithoutGuildInput
+  polls?: Prisma.PollCreateNestedManyWithoutGuildInput
+}
+
+export type GuildUncheckedCreateWithoutRosterMembersInput = {
+  id: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scheduleConfig?: Prisma.GuildScheduleConfigUncheckedCreateNestedOneWithoutGuildInput
+  polls?: Prisma.PollUncheckedCreateNestedManyWithoutGuildInput
+}
+
+export type GuildCreateOrConnectWithoutRosterMembersInput = {
+  where: Prisma.GuildWhereUniqueInput
+  create: Prisma.XOR<Prisma.GuildCreateWithoutRosterMembersInput, Prisma.GuildUncheckedCreateWithoutRosterMembersInput>
+}
+
+export type GuildUpsertWithoutRosterMembersInput = {
+  update: Prisma.XOR<Prisma.GuildUpdateWithoutRosterMembersInput, Prisma.GuildUncheckedUpdateWithoutRosterMembersInput>
+  create: Prisma.XOR<Prisma.GuildCreateWithoutRosterMembersInput, Prisma.GuildUncheckedCreateWithoutRosterMembersInput>
+  where?: Prisma.GuildWhereInput
+}
+
+export type GuildUpdateToOneWithWhereWithoutRosterMembersInput = {
+  where?: Prisma.GuildWhereInput
+  data: Prisma.XOR<Prisma.GuildUpdateWithoutRosterMembersInput, Prisma.GuildUncheckedUpdateWithoutRosterMembersInput>
+}
+
+export type GuildUpdateWithoutRosterMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scheduleConfig?: Prisma.GuildScheduleConfigUpdateOneWithoutGuildNestedInput
+  polls?: Prisma.PollUpdateManyWithoutGuildNestedInput
+}
+
+export type GuildUncheckedUpdateWithoutRosterMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scheduleConfig?: Prisma.GuildScheduleConfigUncheckedUpdateOneWithoutGuildNestedInput
+  polls?: Prisma.PollUncheckedUpdateManyWithoutGuildNestedInput
 }
 
 
@@ -998,14 +486,12 @@ export type GuildUncheckedUpdateWithoutPollsInput = {
  */
 
 export type GuildCountOutputType = {
-  channels: number
-  members: number
+  rosterMembers: number
   polls: number
 }
 
 export type GuildCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  channels?: boolean | GuildCountOutputTypeCountChannelsArgs
-  members?: boolean | GuildCountOutputTypeCountMembersArgs
+  rosterMembers?: boolean | GuildCountOutputTypeCountRosterMembersArgs
   polls?: boolean | GuildCountOutputTypeCountPollsArgs
 }
 
@@ -1022,15 +508,8 @@ export type GuildCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
 /**
  * GuildCountOutputType without action
  */
-export type GuildCountOutputTypeCountChannelsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.GuildChannelWhereInput
-}
-
-/**
- * GuildCountOutputType without action
- */
-export type GuildCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.MemberWhereInput
+export type GuildCountOutputTypeCountRosterMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RosterMemberWhereInput
 }
 
 /**
@@ -1045,20 +524,8 @@ export type GuildSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pollChannelId?: boolean
-  resultChannelId?: boolean
-  sendDay?: boolean
-  sendHour?: boolean
-  sendMinute?: boolean
-  deadlineDay?: boolean
-  deadlineHour?: boolean
-  deadlineMinute?: boolean
-  timezone?: boolean
-  eventHour?: boolean
-  eventMinute?: boolean
-  eventDurationMinutes?: boolean
-  channels?: boolean | Prisma.Guild$channelsArgs<ExtArgs>
-  members?: boolean | Prisma.Guild$membersArgs<ExtArgs>
+  scheduleConfig?: boolean | Prisma.Guild$scheduleConfigArgs<ExtArgs>
+  rosterMembers?: boolean | Prisma.Guild$rosterMembersArgs<ExtArgs>
   polls?: boolean | Prisma.Guild$pollsArgs<ExtArgs>
   _count?: boolean | Prisma.GuildCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["guild"]>
@@ -1067,60 +534,24 @@ export type GuildSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pollChannelId?: boolean
-  resultChannelId?: boolean
-  sendDay?: boolean
-  sendHour?: boolean
-  sendMinute?: boolean
-  deadlineDay?: boolean
-  deadlineHour?: boolean
-  deadlineMinute?: boolean
-  timezone?: boolean
-  eventHour?: boolean
-  eventMinute?: boolean
-  eventDurationMinutes?: boolean
 }, ExtArgs["result"]["guild"]>
 
 export type GuildSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pollChannelId?: boolean
-  resultChannelId?: boolean
-  sendDay?: boolean
-  sendHour?: boolean
-  sendMinute?: boolean
-  deadlineDay?: boolean
-  deadlineHour?: boolean
-  deadlineMinute?: boolean
-  timezone?: boolean
-  eventHour?: boolean
-  eventMinute?: boolean
-  eventDurationMinutes?: boolean
 }, ExtArgs["result"]["guild"]>
 
 export type GuildSelectScalar = {
   id?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pollChannelId?: boolean
-  resultChannelId?: boolean
-  sendDay?: boolean
-  sendHour?: boolean
-  sendMinute?: boolean
-  deadlineDay?: boolean
-  deadlineHour?: boolean
-  deadlineMinute?: boolean
-  timezone?: boolean
-  eventHour?: boolean
-  eventMinute?: boolean
-  eventDurationMinutes?: boolean
 }
 
-export type GuildOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "pollChannelId" | "resultChannelId" | "sendDay" | "sendHour" | "sendMinute" | "deadlineDay" | "deadlineHour" | "deadlineMinute" | "timezone" | "eventHour" | "eventMinute" | "eventDurationMinutes", ExtArgs["result"]["guild"]>
+export type GuildOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt", ExtArgs["result"]["guild"]>
 export type GuildInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  channels?: boolean | Prisma.Guild$channelsArgs<ExtArgs>
-  members?: boolean | Prisma.Guild$membersArgs<ExtArgs>
+  scheduleConfig?: boolean | Prisma.Guild$scheduleConfigArgs<ExtArgs>
+  rosterMembers?: boolean | Prisma.Guild$rosterMembersArgs<ExtArgs>
   polls?: boolean | Prisma.Guild$pollsArgs<ExtArgs>
   _count?: boolean | Prisma.GuildCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1130,26 +561,14 @@ export type GuildIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $GuildPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Guild"
   objects: {
-    channels: Prisma.$GuildChannelPayload<ExtArgs>[]
-    members: Prisma.$MemberPayload<ExtArgs>[]
+    scheduleConfig: Prisma.$GuildScheduleConfigPayload<ExtArgs> | null
+    rosterMembers: Prisma.$RosterMemberPayload<ExtArgs>[]
     polls: Prisma.$PollPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     createdAt: Date
     updatedAt: Date
-    pollChannelId: string | null
-    resultChannelId: string | null
-    sendDay: number | null
-    sendHour: number | null
-    sendMinute: number | null
-    deadlineDay: number | null
-    deadlineHour: number | null
-    deadlineMinute: number | null
-    timezone: string | null
-    eventHour: number | null
-    eventMinute: number | null
-    eventDurationMinutes: number | null
   }, ExtArgs["result"]["guild"]>
   composites: {}
 }
@@ -1544,8 +963,8 @@ readonly fields: GuildFieldRefs;
  */
 export interface Prisma__GuildClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  channels<T extends Prisma.Guild$channelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$channelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GuildChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  members<T extends Prisma.Guild$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  scheduleConfig<T extends Prisma.Guild$scheduleConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$scheduleConfigArgs<ExtArgs>>): Prisma.Prisma__GuildScheduleConfigClient<runtime.Types.Result.GetResult<Prisma.$GuildScheduleConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  rosterMembers<T extends Prisma.Guild$rosterMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$rosterMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RosterMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   polls<T extends Prisma.Guild$pollsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$pollsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PollPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1579,18 +998,6 @@ export interface GuildFieldRefs {
   readonly id: Prisma.FieldRef<"Guild", 'String'>
   readonly createdAt: Prisma.FieldRef<"Guild", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Guild", 'DateTime'>
-  readonly pollChannelId: Prisma.FieldRef<"Guild", 'String'>
-  readonly resultChannelId: Prisma.FieldRef<"Guild", 'String'>
-  readonly sendDay: Prisma.FieldRef<"Guild", 'Int'>
-  readonly sendHour: Prisma.FieldRef<"Guild", 'Int'>
-  readonly sendMinute: Prisma.FieldRef<"Guild", 'Int'>
-  readonly deadlineDay: Prisma.FieldRef<"Guild", 'Int'>
-  readonly deadlineHour: Prisma.FieldRef<"Guild", 'Int'>
-  readonly deadlineMinute: Prisma.FieldRef<"Guild", 'Int'>
-  readonly timezone: Prisma.FieldRef<"Guild", 'String'>
-  readonly eventHour: Prisma.FieldRef<"Guild", 'Int'>
-  readonly eventMinute: Prisma.FieldRef<"Guild", 'Int'>
-  readonly eventDurationMinutes: Prisma.FieldRef<"Guild", 'Int'>
 }
     
 
@@ -1979,51 +1386,46 @@ export type GuildDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Guild.channels
+ * Guild.scheduleConfig
  */
-export type Guild$channelsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Guild$scheduleConfigArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the GuildChannel
+   * Select specific fields to fetch from the GuildScheduleConfig
    */
-  select?: Prisma.GuildChannelSelect<ExtArgs> | null
+  select?: Prisma.GuildScheduleConfigSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the GuildChannel
+   * Omit specific fields from the GuildScheduleConfig
    */
-  omit?: Prisma.GuildChannelOmit<ExtArgs> | null
+  omit?: Prisma.GuildScheduleConfigOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.GuildChannelInclude<ExtArgs> | null
-  where?: Prisma.GuildChannelWhereInput
-  orderBy?: Prisma.GuildChannelOrderByWithRelationInput | Prisma.GuildChannelOrderByWithRelationInput[]
-  cursor?: Prisma.GuildChannelWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.GuildChannelScalarFieldEnum | Prisma.GuildChannelScalarFieldEnum[]
+  include?: Prisma.GuildScheduleConfigInclude<ExtArgs> | null
+  where?: Prisma.GuildScheduleConfigWhereInput
 }
 
 /**
- * Guild.members
+ * Guild.rosterMembers
  */
-export type Guild$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Guild$rosterMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Member
+   * Select specific fields to fetch from the RosterMember
    */
-  select?: Prisma.MemberSelect<ExtArgs> | null
+  select?: Prisma.RosterMemberSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Member
+   * Omit specific fields from the RosterMember
    */
-  omit?: Prisma.MemberOmit<ExtArgs> | null
+  omit?: Prisma.RosterMemberOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MemberInclude<ExtArgs> | null
-  where?: Prisma.MemberWhereInput
-  orderBy?: Prisma.MemberOrderByWithRelationInput | Prisma.MemberOrderByWithRelationInput[]
-  cursor?: Prisma.MemberWhereUniqueInput
+  include?: Prisma.RosterMemberInclude<ExtArgs> | null
+  where?: Prisma.RosterMemberWhereInput
+  orderBy?: Prisma.RosterMemberOrderByWithRelationInput | Prisma.RosterMemberOrderByWithRelationInput[]
+  cursor?: Prisma.RosterMemberWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.MemberScalarFieldEnum | Prisma.MemberScalarFieldEnum[]
+  distinct?: Prisma.RosterMemberScalarFieldEnum | Prisma.RosterMemberScalarFieldEnum[]
 }
 
 /**

@@ -47,15 +47,10 @@ path.join(process.cwd(), "src/database/prisma/query_engine-windows.dll.node")
  */
 export type Guild = Prisma.GuildModel
 /**
- * Model GuildChannel
+ * Model GuildScheduleConfig
  * 
  */
-export type GuildChannel = Prisma.GuildChannelModel
-/**
- * Model Member
- * 
- */
-export type Member = Prisma.MemberModel
+export type GuildScheduleConfig = Prisma.GuildScheduleConfigModel
 /**
  * Model Poll
  * 
@@ -66,6 +61,11 @@ export type Poll = Prisma.PollModel
  * 
  */
 export type PollResponse = Prisma.PollResponseModel
+/**
+ * Model RosterMember
+ * 
+ */
+export type RosterMember = Prisma.RosterMemberModel
 
 export type PollStatus = $Enums.PollStatus
 export const PollStatus = $Enums.PollStatus

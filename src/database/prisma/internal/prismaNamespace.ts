@@ -395,10 +395,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Guild: 'Guild',
-  GuildChannel: 'GuildChannel',
-  Member: 'Member',
+  GuildScheduleConfig: 'GuildScheduleConfig',
   Poll: 'Poll',
-  PollResponse: 'PollResponse'
+  PollResponse: 'PollResponse',
+  RosterMember: 'RosterMember'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,7 +414,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "guild" | "guildChannel" | "member" | "poll" | "pollResponse"
+    modelProps: "guild" | "guildScheduleConfig" | "poll" | "pollResponse" | "rosterMember"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -492,151 +492,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    GuildChannel: {
-      payload: Prisma.$GuildChannelPayload<ExtArgs>
-      fields: Prisma.GuildChannelFieldRefs
+    GuildScheduleConfig: {
+      payload: Prisma.$GuildScheduleConfigPayload<ExtArgs>
+      fields: Prisma.GuildScheduleConfigFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.GuildChannelFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload> | null
+          args: Prisma.GuildScheduleConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.GuildChannelFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>
+          args: Prisma.GuildScheduleConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>
         }
         findFirst: {
-          args: Prisma.GuildChannelFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload> | null
+          args: Prisma.GuildScheduleConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.GuildChannelFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>
+          args: Prisma.GuildScheduleConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>
         }
         findMany: {
-          args: Prisma.GuildChannelFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>[]
+          args: Prisma.GuildScheduleConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>[]
         }
         create: {
-          args: Prisma.GuildChannelCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>
+          args: Prisma.GuildScheduleConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>
         }
         createMany: {
-          args: Prisma.GuildChannelCreateManyArgs<ExtArgs>
+          args: Prisma.GuildScheduleConfigCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.GuildChannelCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>[]
+          args: Prisma.GuildScheduleConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>[]
         }
         delete: {
-          args: Prisma.GuildChannelDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>
+          args: Prisma.GuildScheduleConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>
         }
         update: {
-          args: Prisma.GuildChannelUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>
+          args: Prisma.GuildScheduleConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>
         }
         deleteMany: {
-          args: Prisma.GuildChannelDeleteManyArgs<ExtArgs>
+          args: Prisma.GuildScheduleConfigDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.GuildChannelUpdateManyArgs<ExtArgs>
+          args: Prisma.GuildScheduleConfigUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.GuildChannelUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>[]
+          args: Prisma.GuildScheduleConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>[]
         }
         upsert: {
-          args: Prisma.GuildChannelUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildChannelPayload>
+          args: Prisma.GuildScheduleConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GuildScheduleConfigPayload>
         }
         aggregate: {
-          args: Prisma.GuildChannelAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateGuildChannel>
+          args: Prisma.GuildScheduleConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGuildScheduleConfig>
         }
         groupBy: {
-          args: Prisma.GuildChannelGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.GuildChannelGroupByOutputType>[]
+          args: Prisma.GuildScheduleConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GuildScheduleConfigGroupByOutputType>[]
         }
         count: {
-          args: Prisma.GuildChannelCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.GuildChannelCountAggregateOutputType> | number
-        }
-      }
-    }
-    Member: {
-      payload: Prisma.$MemberPayload<ExtArgs>
-      fields: Prisma.MemberFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.MemberFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.MemberFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>
-        }
-        findFirst: {
-          args: Prisma.MemberFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.MemberFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>
-        }
-        findMany: {
-          args: Prisma.MemberFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>[]
-        }
-        create: {
-          args: Prisma.MemberCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>
-        }
-        createMany: {
-          args: Prisma.MemberCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.MemberCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>[]
-        }
-        delete: {
-          args: Prisma.MemberDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>
-        }
-        update: {
-          args: Prisma.MemberUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>
-        }
-        deleteMany: {
-          args: Prisma.MemberDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.MemberUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.MemberUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>[]
-        }
-        upsert: {
-          args: Prisma.MemberUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberPayload>
-        }
-        aggregate: {
-          args: Prisma.MemberAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateMember>
-        }
-        groupBy: {
-          args: Prisma.MemberGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MemberGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.MemberCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MemberCountAggregateOutputType> | number
+          args: Prisma.GuildScheduleConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GuildScheduleConfigCountAggregateOutputType> | number
         }
       }
     }
@@ -788,6 +714,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RosterMember: {
+      payload: Prisma.$RosterMemberPayload<ExtArgs>
+      fields: Prisma.RosterMemberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RosterMemberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RosterMemberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>
+        }
+        findFirst: {
+          args: Prisma.RosterMemberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RosterMemberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>
+        }
+        findMany: {
+          args: Prisma.RosterMemberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>[]
+        }
+        create: {
+          args: Prisma.RosterMemberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>
+        }
+        createMany: {
+          args: Prisma.RosterMemberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RosterMemberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>[]
+        }
+        delete: {
+          args: Prisma.RosterMemberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>
+        }
+        update: {
+          args: Prisma.RosterMemberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>
+        }
+        deleteMany: {
+          args: Prisma.RosterMemberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RosterMemberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RosterMemberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>[]
+        }
+        upsert: {
+          args: Prisma.RosterMemberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterMemberPayload>
+        }
+        aggregate: {
+          args: Prisma.RosterMemberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRosterMember>
+        }
+        groupBy: {
+          args: Prisma.RosterMemberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RosterMemberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RosterMemberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RosterMemberCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -830,42 +830,32 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const GuildScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  pollChannelId: 'pollChannelId',
-  resultChannelId: 'resultChannelId',
-  sendDay: 'sendDay',
-  sendHour: 'sendHour',
-  sendMinute: 'sendMinute',
-  deadlineDay: 'deadlineDay',
-  deadlineHour: 'deadlineHour',
-  deadlineMinute: 'deadlineMinute',
-  timezone: 'timezone',
-  eventHour: 'eventHour',
-  eventMinute: 'eventMinute',
-  eventDurationMinutes: 'eventDurationMinutes'
+  updatedAt: 'updatedAt'
 } as const
 
 export type GuildScalarFieldEnum = (typeof GuildScalarFieldEnum)[keyof typeof GuildScalarFieldEnum]
 
 
-export const GuildChannelScalarFieldEnum = {
-  name: 'name',
-  id: 'id',
-  url: 'url',
-  guildId: 'guildId'
-} as const
-
-export type GuildChannelScalarFieldEnum = (typeof GuildChannelScalarFieldEnum)[keyof typeof GuildChannelScalarFieldEnum]
-
-
-export const MemberScalarFieldEnum = {
-  id: 'id',
+export const GuildScheduleConfigScalarFieldEnum = {
   guildId: 'guildId',
+  pollChannelId: 'pollChannelId',
+  resultChannelId: 'resultChannelId',
+  eventVoiceChannelId: 'eventVoiceChannelId',
+  pollSendDay: 'pollSendDay',
+  pollSendHour: 'pollSendHour',
+  pollSendMinute: 'pollSendMinute',
+  pollCloseDay: 'pollCloseDay',
+  pollCloseHour: 'pollCloseHour',
+  pollCloseMinute: 'pollCloseMinute',
+  eventHour: 'eventHour',
+  eventMinute: 'eventMinute',
+  eventDurationMinutes: 'eventDurationMinutes',
+  timezone: 'timezone',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type MemberScalarFieldEnum = (typeof MemberScalarFieldEnum)[keyof typeof MemberScalarFieldEnum]
+export type GuildScheduleConfigScalarFieldEnum = (typeof GuildScheduleConfigScalarFieldEnum)[keyof typeof GuildScheduleConfigScalarFieldEnum]
 
 
 export const PollScalarFieldEnum = {
@@ -892,6 +882,15 @@ export const PollResponseScalarFieldEnum = {
 } as const
 
 export type PollResponseScalarFieldEnum = (typeof PollResponseScalarFieldEnum)[keyof typeof PollResponseScalarFieldEnum]
+
+
+export const RosterMemberScalarFieldEnum = {
+  guildId: 'guildId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type RosterMemberScalarFieldEnum = (typeof RosterMemberScalarFieldEnum)[keyof typeof RosterMemberScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1077,10 +1076,10 @@ export interface PrismaClientOptions {
 }
 export type GlobalOmitConfig = {
   guild?: Prisma.GuildOmit
-  guildChannel?: Prisma.GuildChannelOmit
-  member?: Prisma.MemberOmit
+  guildScheduleConfig?: Prisma.GuildScheduleConfigOmit
   poll?: Prisma.PollOmit
   pollResponse?: Prisma.PollResponseOmit
+  rosterMember?: Prisma.RosterMemberOmit
 }
 
 /* Types for Logging */

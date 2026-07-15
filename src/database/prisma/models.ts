@@ -8,8 +8,8 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Guild.js'
-export type * from './models/GuildChannel.js'
-export type * from './models/Member.js'
+export type * from './models/GuildScheduleConfig.js'
 export type * from './models/Poll.js'
 export type * from './models/PollResponse.js'
+export type * from './models/RosterMember.js'
 export type * from './commonInputTypes.js'
