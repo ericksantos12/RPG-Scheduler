@@ -14,6 +14,7 @@ Nenhuma implementacao deve comecar antes da aprovacao deste plano e de `tasks/to
 
 - Fixar `@constatic/base` em `0.1.1`; `baseVersion: 1.5.9` continua representando a versao do template.
 - Adicionar `dotenv` como dependencia direta, pois `prisma.config.ts` o importa.
+- Manter `@prisma/client` como dependencia direta na mesma versao do CLI Prisma; o cliente gerado localmente importa seu runtime.
 - Remover os exemplos `ping`, `counter` e `remind` do bot final.
 - Usar Node.js Test Runner por `tsx`, sem framework adicional.
 - Usar `createCommand`, `createEvent` e `createResponder` de `#base`.

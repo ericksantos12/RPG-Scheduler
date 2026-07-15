@@ -6,8 +6,8 @@
 
 ### T00 - Fix dependencies
 
-- [x] Task: Fixar `@constatic/base` em `0.1.1` e adicionar `dotenv` como dependencia direta.
-- Acceptance: `package.json` nao usa `latest`; lockfile resolve as versoes aprovadas; instalacao preserva `bootstrap` e `setupCreators`.
+- [x] Task: Fixar `@constatic/base` em `0.1.1`, adicionar `dotenv` e declarar o runtime `@prisma/client`.
+- Acceptance: `package.json` nao usa `latest`; Prisma CLI e client usam a mesma versao; lockfile resolve as versoes aprovadas; instalacao preserva `bootstrap` e `setupCreators`.
 - Verify: `npm install`, `npm run check`, `npm run build`.
 - Dependencies: nenhuma.
 - Files: `package.json`, `package-lock.json`.
@@ -50,7 +50,7 @@
 
 ### T04 - Build `/configurar` panel
 
-- [ ] Task: Entregar comando unico e painel efemero Components V2 com tres paginas.
+- [x] Task: Entregar comando unico e painel efemero Components V2 com tres paginas.
 - Acceptance: exige guilda e `ManageGuild`; navegacao atualiza a mesma mensagem; cada linha mostra valor e botao; pendencias e prontidao aparecem.
 - Verify: testes de T03, `npm run check`, `npm run build`, navegacao manual.
 - Dependencies: T03.

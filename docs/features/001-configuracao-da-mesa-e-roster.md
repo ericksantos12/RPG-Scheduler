@@ -77,7 +77,8 @@ O painel usa `IsComponentsV2` e e composto por:
 - um `Container` principal;
 - titulo, descricao da pagina e indicador `Pagina N de 3` com `TextDisplay`;
 - uma `Section` por opcao, mostrando nome, valor atual ou `Nao configurado` e um botao acessorio `Alterar`;
-- separadores entre grupos quando necessarios;
+- uma divisoria entre cada opcao de configuracao;
+- mais de um `Container` na mesma pagina quando necessario para respeitar o limite de componentes, sem alterar a paginacao;
 - navegacao `Anterior` e `Proxima` na parte inferior;
 - estado global `Pronta para sondagem` ou `Configuracao incompleta`;
 - lista exata de pendencias da guilda.
