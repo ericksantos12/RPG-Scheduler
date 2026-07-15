@@ -20,7 +20,7 @@ const pendingLabels: Record<string, string> = {
     pollCloseDay: "dia de fechamento",
     pollCloseTime: "horário de fechamento",
     eventTime: "horário do evento",
-    eventDurationMinutes: "duração do evento",
+    eventDurationHours: "duração do evento",
     timezone: "timezone",
     roster: "jogadores",
 };
@@ -79,39 +79,39 @@ function pageComponents(page: number, configuration: GuildConfiguration | null |
     switch (page) {
         case 1:
             return [
-                configurationSection("Canal da sondagem", channelValue(configuration?.pollChannelId), "pollChannelId"),
-                configurationSection("Canal do resultado", channelValue(configuration?.resultChannelId), "resultChannelId"),
-                configurationSection("Canal do evento", channelValue(configuration?.eventVoiceChannelId), "eventVoiceChannelId"),
+                configurationSection("Canal da sondagem", channelValue(configuration?.pollChannelId), "pollChannelId", page),
+                configurationSection("Canal do resultado", channelValue(configuration?.resultChannelId), "resultChannelId", page),
+                configurationSection("Canal do evento", channelValue(configuration?.eventVoiceChannelId), "eventVoiceChannelId", page),
             ];
         case 2:
             return [
-                configurationSection("Dia de abertura", weekdayValue(configuration?.pollSendDay), "pollSendDay"),
-                configurationSection("Horário de abertura", timeValue(configuration?.pollSendHour, configuration?.pollSendMinute), "pollSendTime"),
-                configurationSection("Dia de fechamento", weekdayValue(configuration?.pollCloseDay), "pollCloseDay"),
-                configurationSection("Horário de fechamento", timeValue(configuration?.pollCloseHour, configuration?.pollCloseMinute), "pollCloseTime"),
-                configurationSection("Horário do evento", timeValue(configuration?.eventHour, configuration?.eventMinute), "eventTime"),
-                configurationSection("Timezone", configuration?.timezone ?? "America/Sao_Paulo (padrão)", "timezone"),
-                configurationSection("Duração", `${configuration?.eventDurationMinutes ?? 240} minutos`, "eventDurationMinutes"),
+                configurationSection("Dia de abertura", weekdayValue(configuration?.pollSendDay), "pollSendDay", page),
+                configurationSection("Horário de abertura", timeValue(configuration?.pollSendHour, configuration?.pollSendMinute), "pollSendTime", page),
+                configurationSection("Dia de fechamento", weekdayValue(configuration?.pollCloseDay), "pollCloseDay", page),
+                configurationSection("Horário de fechamento", timeValue(configuration?.pollCloseHour, configuration?.pollCloseMinute), "pollCloseTime", page),
+                configurationSection("Horário do evento", timeValue(configuration?.eventHour, configuration?.eventMinute), "eventTime", page),
+                configurationSection("Timezone", configuration?.timezone ?? "America/Sao_Paulo (padrão)", "timezone", page),
+                configurationSection("Duração", durationValue(configuration?.eventDurationMinutes), "eventDurationHours", page),
             ];
         case 3:
             return [configurationSection(
                 `Jogadores (${roster.length}/25)`,
                 roster.length > 0 ? roster.map(userId => `<@${userId}>`).join(" ") : "Nenhum jogador configurado",
                 "roster",
+                page,
             )];
         default:
             throw new RangeError(`Invalid configuration page: ${page}`);
     }
 }
 
-function configurationSection(label: string, value: string, field: string) {
+function configurationSection(label: string, value: string, field: string, page: number) {
     return createSection(
         `### ${label}\n${value}`,
         new ButtonBuilder({
-            customId: `configuration/edit/${field}`,
+            customId: `configuration/edit/${field}/${page}`,
             label: "Alterar",
             style: ButtonStyle.Secondary,
-            disabled: true,
         }),
     );
 }
@@ -156,4 +156,9 @@ function weekdayValue(day: number | null | undefined) {
 function timeValue(hour: number | null | undefined, minute: number | null | undefined) {
     if (hour === null || hour === undefined || minute === null || minute === undefined) return "Não configurado";
     return `${hour.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}`;
+}
+
+function durationValue(minutes: number | null | undefined) {
+    const hours = (minutes ?? 240) / 60;
+    return `${hours} ${hours === 1 ? "hora" : "horas"}`;
 }

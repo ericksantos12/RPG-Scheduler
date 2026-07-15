@@ -3,6 +3,7 @@ import { z } from "zod";
 const snowflakeSchema = z.string().regex(/^\d{17,20}$/);
 const weekdaySchema = z.number().int().min(0).max(6);
 const durationSchema = z.number().int().min(30).max(1_440);
+const durationHoursSchema = z.number().min(0.5).max(24).multipleOf(0.5);
 const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const timezoneSchema = z.string().min(1).refine(timezone => {
     try {
@@ -12,6 +13,19 @@ const timezoneSchema = z.string().min(1).refine(timezone => {
         return false;
     }
 });
+const configurationFieldSchema = z.enum([
+    "pollChannelId",
+    "resultChannelId",
+    "eventVoiceChannelId",
+    "pollSendDay",
+    "pollSendTime",
+    "pollCloseDay",
+    "pollCloseTime",
+    "eventTime",
+    "timezone",
+    "eventDurationHours",
+    "roster",
+]);
 
 const patchSchema = z.discriminatedUnion("field", [
     channelPatch("pollChannelId"),
@@ -24,8 +38,8 @@ const patchSchema = z.discriminatedUnion("field", [
     timePatch("eventTime", "eventHour", "eventMinute"),
     z.object({ field: z.literal("timezone"), value: timezoneSchema }).strict()
         .transform(({ value }) => ({ timezone: value })),
-    z.object({ field: z.literal("eventDurationMinutes"), value: durationSchema }).strict()
-        .transform(({ value }) => ({ eventDurationMinutes: value })),
+    z.object({ field: z.literal("eventDurationHours"), value: durationHoursSchema }).strict()
+        .transform(({ value }) => ({ eventDurationMinutes: value * 60 })),
 ]);
 
 export type GuildConfiguration = {
@@ -52,6 +66,24 @@ export function parseConfigurationPage(input: unknown) {
     return z.coerce.number().int().min(1).max(3).parse(input);
 }
 
+export function parseConfigurationField(input: unknown) {
+    return configurationFieldSchema.parse(input);
+}
+
+export type ConfigurationField = z.infer<typeof configurationFieldSchema>;
+
+export function getConfigurationTextInputValue(
+    field: ConfigurationField,
+    configuration: GuildConfiguration | null | undefined,
+) {
+    if (field === "pollSendTime") return formatTime(configuration?.pollSendHour, configuration?.pollSendMinute);
+    if (field === "pollCloseTime") return formatTime(configuration?.pollCloseHour, configuration?.pollCloseMinute);
+    if (field === "eventTime") return formatTime(configuration?.eventHour, configuration?.eventMinute);
+    if (field === "timezone") return configuration?.timezone ?? "America/Sao_Paulo";
+    if (field === "eventDurationHours") return `${(configuration?.eventDurationMinutes ?? 240) / 60}`;
+    return undefined;
+}
+
 export function getGuildConfigurationStatus(configuration: GuildConfiguration | null | undefined, rosterCount: number) {
     const pending: string[] = [];
 
@@ -63,7 +95,7 @@ export function getGuildConfigurationStatus(configuration: GuildConfiguration | 
     if (!weekdaySchema.safeParse(configuration?.pollCloseDay).success) pending.push("pollCloseDay");
     if (!validTime(configuration?.pollCloseHour, configuration?.pollCloseMinute)) pending.push("pollCloseTime");
     if (!validTime(configuration?.eventHour, configuration?.eventMinute)) pending.push("eventTime");
-    if (!durationSchema.safeParse(configuration?.eventDurationMinutes).success) pending.push("eventDurationMinutes");
+    if (!durationSchema.safeParse(configuration?.eventDurationMinutes).success) pending.push("eventDurationHours");
     if (!timezoneSchema.safeParse(configuration?.timezone).success) pending.push("timezone");
     if (!Number.isInteger(rosterCount) || rosterCount < 1 || rosterCount > 25) pending.push("roster");
 
@@ -95,4 +127,9 @@ function timePatch<
 function validTime(hour: number | null | undefined, minute: number | null | undefined) {
     return Number.isInteger(hour) && hour! >= 0 && hour! <= 23
         && Number.isInteger(minute) && minute! >= 0 && minute! <= 59;
+}
+
+function formatTime(hour: number | null | undefined, minute: number | null | undefined) {
+    if (!validTime(hour, minute)) return undefined;
+    return `${hour!.toString().padStart(2, "0")}:${minute!.toString().padStart(2, "0")}`;
 }

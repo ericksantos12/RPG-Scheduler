@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
     getGuildConfigurationStatus,
+    getConfigurationTextInputValue,
+    parseConfigurationField,
     parseConfigurationPage,
     parseGuildConfigurationPatch,
 } from "./guild-configuration.js";
@@ -65,20 +67,20 @@ describe("parseGuildConfigurationPatch", () => {
         assert.throws(() => parseGuildConfigurationPatch({ field: "timezone", value: "Mars/Olympus" }));
     });
 
-    it("accepts durations from 30 through 1440 minutes", () => {
+    it("accepts durations from half an hour through twenty-four hours", () => {
         assert.deepEqual(
-            parseGuildConfigurationPatch({ field: "eventDurationMinutes", value: 30 }),
+            parseGuildConfigurationPatch({ field: "eventDurationHours", value: 0.5 }),
             { eventDurationMinutes: 30 },
         );
         assert.deepEqual(
-            parseGuildConfigurationPatch({ field: "eventDurationMinutes", value: 1_440 }),
+            parseGuildConfigurationPatch({ field: "eventDurationHours", value: 24 }),
             { eventDurationMinutes: 1_440 },
         );
     });
 
     it("rejects durations outside the supported range", () => {
-        for (const value of [29, 1_441, 30.5]) {
-            assert.throws(() => parseGuildConfigurationPatch({ field: "eventDurationMinutes", value }));
+        for (const value of [0.25, 24.5, 1.25]) {
+            assert.throws(() => parseGuildConfigurationPatch({ field: "eventDurationHours", value }));
         }
     });
 
@@ -109,6 +111,31 @@ describe("parseConfigurationPage", () => {
     });
 });
 
+describe("parseConfigurationField", () => {
+    it("accepts known editors and rejects unknown fields", () => {
+        assert.equal(parseConfigurationField("pollChannelId"), "pollChannelId");
+        assert.equal(parseConfigurationField("roster"), "roster");
+        assert.throws(() => parseConfigurationField("unknown"));
+    });
+});
+
+describe("getConfigurationTextInputValue", () => {
+    it("omits unset time values from Discord text inputs", () => {
+        assert.equal(getConfigurationTextInputValue("pollSendTime", null), undefined);
+        assert.equal(getConfigurationTextInputValue("pollCloseTime", {}), undefined);
+    });
+
+    it("formats configured time values", () => {
+        assert.equal(getConfigurationTextInputValue("pollSendTime", { pollSendHour: 9, pollSendMinute: 5 }), "09:05");
+        assert.equal(getConfigurationTextInputValue("pollCloseTime", { pollCloseHour: 23, pollCloseMinute: 59 }), "23:59");
+    });
+
+    it("formats the stored duration in hours", () => {
+        assert.equal(getConfigurationTextInputValue("eventDurationHours", { eventDurationMinutes: 240 }), "4");
+        assert.equal(getConfigurationTextInputValue("eventDurationHours", { eventDurationMinutes: 90 }), "1.5");
+    });
+});
+
 describe("getGuildConfigurationStatus", () => {
     it("marks complete configuration and roster as ready", () => {
         assert.deepEqual(getGuildConfigurationStatus(completeConfiguration, 5), {
@@ -129,7 +156,7 @@ describe("getGuildConfigurationStatus", () => {
                 "pollCloseDay",
                 "pollCloseTime",
                 "eventTime",
-                "eventDurationMinutes",
+                "eventDurationHours",
             ],
         });
     });
