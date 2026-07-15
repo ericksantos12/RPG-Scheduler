@@ -22,7 +22,7 @@ Nenhuma implementacao deve comecar antes da aprovacao deste plano e de `tasks/to
 - Usar Components V2 sem `content` ou embeds na mesma mensagem.
 - Usar `Date` e `Intl`, com `now` injetado, sem biblioteca de calendario.
 - Adicionar `Poll.expiredAt` como instante terminal de ciclos expirados.
-- Garantir uma unica sondagem ativa por guilda com indice parcial PostgreSQL.
+- Garantir uma unica sondagem ativa por guilda com `Poll.activeGuildId @unique`, sem SQL manual.
 - Permitir migracao destrutiva da estrutura atual, pois nao ha dados reais a preservar.
 
 ## Architecture
@@ -49,8 +49,8 @@ Prisma + PostgreSQL
 ### Concurrency
 
 - `@@unique([guildId, cycleKey])` impede duplicata do mesmo ciclo.
-- Um indice parcial unico em `polls.guildId` cobre os estados ativos.
-- O indice deve ser recriado quando uma migracao adicionar novos estados ativos.
+- `Poll.activeGuildId` recebe o ID da guilda enquanto a sondagem estiver ativa e fica nulo em estados terminais.
+- A constraint `@unique` em `activeGuildId` impede duas sondagens ativas e e gerada integralmente pelo Prisma CLI.
 - Claims condicionais controlam fechamento, evento e manutencao.
 - Leases persistidas permitem recuperacao depois de crash.
 - Marcadores deterministas em mensagens e eventos permitem reconciliacao antes de repetir efeitos Discord.
@@ -83,7 +83,7 @@ Ticks nao se sobrepoem no mesmo processo. Constraints e claims continuam sendo a
 - Testes ficam proximos aos modulos em `src/functions/*.test.ts`.
 - Tarefas comportamentais seguem red-green-refactor: primeiro um teste falhando, depois a implementacao minima e por fim refatoracao com a suite verde.
 - Prisma e Discord usam fakes nos testes de unidade e servico.
-- Regras SQL especiais, principalmente o indice parcial, exigem verificacao em PostgreSQL de desenvolvimento.
+- Constraints de concorrencia exigem verificacao em PostgreSQL de desenvolvimento.
 - Cada tarefa executa seus testes focados; `npm run check` e `npm run build` sao obrigatorios em cada checkpoint.
 
 ## Migration Order
@@ -245,7 +245,7 @@ Nao paralelizar:
 |---|---|---|
 | Migracao inicial destrutiva | High | Aplicar apenas no banco de desenvolvimento recriavel aprovado |
 | Indice parcial nao representado pelo Prisma | High | SQL explicito versionado e teste de concorrencia no PostgreSQL |
-| Estados ativos mudam em migracoes posteriores | High | Recriar o indice parcial na mesma migracao que adiciona o estado |
+| `activeGuildId` nao ser limpo em estado terminal | High | Testar cada transicao e limpar o campo na mesma transacao terminal |
 | PostgreSQL e Discord nao compartilham transacao | High | Persistir intencao, usar marcador e reconciliar antes de repetir |
 | Conversao local/UTC em mudanca de offset | High | Funcao unica com `Date`/`Intl`, `now` injetado e testes de offset |
 | Crash em `CLOSING`, `CREATING` ou manutencao | High | Leases persistidas e retomada condicional |

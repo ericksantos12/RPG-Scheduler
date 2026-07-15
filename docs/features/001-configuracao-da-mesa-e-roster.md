@@ -85,7 +85,7 @@ O painel usa `IsComponentsV2` e e composto por:
 
 Os botoes de navegacao atualizam a mesma mensagem efemera. Nao devem criar novas respostas a cada pagina. A pagina atual faz parte do `customId` roteavel e nunca e armazenada no banco.
 
-Os responders seguem rotas no formato `configuration/page/:page`, `configuration/edit/:field/:page` e `configuration/submit/:field/:page`. Navegacao e abertura de modal usam `ResponderType.Button`; o envio de qualquer modal, inclusive os que contem Channel Select ou User Select, usa `ResponderType.Modal`.
+Os responders seguem rotas no formato `configuration/page/:page`, `configuration/edit/:field/:page` e `configuration/submit/:field/:page`. Navegacao e abertura de modal usam `ResponderType.Button`. Como os modais partem de botoes na mensagem, o submit registra `ResponderType.Modal` e `ResponderType.ModalComponent` para cobrir a classificacao da Constatic instalada, inclusive nos modais com Channel Select ou User Select.
 
 ### Pagina 1 - Canais
 
@@ -107,9 +107,9 @@ Cada select dentro de modal deve estar envolvido por um label criado com o wrapp
 | Horario de fechamento | `HH:mm` ou `Nao configurado` | Primeira ocorrencia posterior a abertura |
 | Horario do evento | `HH:mm` ou `Nao configurado` | Horario do dia escolhido |
 | Timezone | IANA ou `America/Sao_Paulo` | Deve ser reconhecido pelo runtime |
-| Duracao | Minutos ou `240 minutos` | Inteiro entre 30 e 1.440 |
+| Duracao | Horas ou `4 horas` | De 0,5 a 24 horas, em intervalos de meia hora |
 
-Cada botao abre um modal V2 focado em uma unica opcao, com o valor atual como padrao quando disponivel. Dias usam String Select envolvido por label e horarios usam `HH:mm`. Ao submeter um valor valido, apenas aquela opcao e persistida e a pagina e renderizada novamente. Um valor invalido nao altera o banco nem fecha o fluxo de configuracao.
+Cada botao abre um modal V2 focado em uma unica opcao, com o valor atual como padrao quando disponivel. Quando ainda nao houver valor, a propriedade `value` do Text Input deve ser omitida em vez de enviada como string vazia. Dias usam String Select envolvido por label e horarios usam `HH:mm`. Ao submeter um valor valido, apenas aquela opcao e persistida e a pagina e renderizada novamente. Um valor invalido nao altera o banco nem fecha o fluxo de configuracao.
 
 ### Pagina 3 - Jogadores
 
@@ -284,7 +284,7 @@ const guildConfigurationPatchSchema = z.object({
     pollCloseTime: timeSchema,
     eventTime: timeSchema,
     timezone: z.string(),
-    eventDurationMinutes: z.number().int().min(30).max(1_440),
+    eventDurationHours: z.number().min(0.5).max(24).multipleOf(0.5),
 }).partial().refine(patch => Object.keys(patch).length === 1);
 
 export function parseGuildConfigurationPatch(input: unknown) {

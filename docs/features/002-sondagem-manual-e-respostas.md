@@ -187,6 +187,7 @@ Valores usados nesta feature:
 |---|---|---|
 | `id` | String | PK com `cuid()` |
 | `guildId` | String | FK para `Guild.id`, cascade |
+| `activeGuildId` | String? | FK unica para a guilda enquanto a sondagem estiver ativa |
 | `cycleKey` | String | Proxima data de abertura em `YYYY-MM-DD` |
 | `status` | PollStatus | Inicia como `PUBLISHING` |
 | `closesAt` | DateTime | Instante UTC do fechamento |
@@ -211,7 +212,8 @@ Constraints:
 
 - `@@unique([guildId, cycleKey])`;
 - `messageId` unico quando presente;
-- uma sondagem `OPEN`, `PUBLISHING` ou `PUBLICATION_FAILED` e considerada ativa pela aplicacao.
+- `activeGuildId` recebe `guildId` em `PUBLISHING`, `OPEN` ou `PUBLICATION_FAILED` e fica nulo em estados terminais;
+- `activeGuildId @unique` garante no banco uma unica sondagem ativa por guilda sem SQL de migracao manual.
 
 ### `PollParticipant`
 

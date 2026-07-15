@@ -59,7 +59,7 @@
 
 ### T05 - Edit settings and roster
 
-- [ ] Task: Entregar modais V2 para configuracao e substituicao atomica do roster.
+- [x] Task: Entregar modais V2 para configuracao e substituicao atomica do roster.
 - Acceptance: selects em modal usam label e `ResponderType.Modal`; canais/membros sao revalidados; bots/externos/duplicados sao rejeitados; falha preserva estado anterior.
 - Verify: `npx tsx --test src/functions/guild-configuration.test.ts src/functions/roster.test.ts`, teste manual dos modais.
 - Dependencies: T04.
@@ -77,9 +77,9 @@
 
 ### T06 - Migrate poll snapshots
 
-- [ ] Task: Reestruturar `Poll`, criar `PollParticipant`, vincular `PollResponse` ao snapshot e adicionar idempotencia.
-- Acceptance: `[guildId, cycleKey]` e unico; resposta usa FK composta; snapshots/estados de publicacao existem; indice parcial impede duas sondagens ativas.
-- Verify: Prisma validate/migrate/generate e teste SQL concorrente do indice.
+- [x] Task: Reestruturar `Poll`, criar `PollParticipant`, vincular `PollResponse` ao snapshot e adicionar idempotencia.
+- Acceptance: `[guildId, cycleKey]` e unico; resposta usa FK composta; snapshots/estados de publicacao existem; `activeGuildId @unique` impede duas sondagens ativas.
+- Verify: Prisma validate/migrate/generate e teste concorrente da constraint unica.
 - Dependencies: T05.
 - Files: `prisma/models/poll.prisma`, `prisma/migrations/*_add_manual_poll_and_responses/migration.sql`.
 - Scope: S.
@@ -123,8 +123,8 @@
 ### T10 - Migrate closing states
 
 - [ ] Task: Adicionar `CLOSING`, `AWAITING_ADMIN_DECISION`, lease, decisao e resultado persistidos.
-- Acceptance: invariantes por estado estao representadas; indice parcial cobre novos estados ativos; lease e limpa ao sair de `CLOSING`.
-- Verify: Prisma validate/migrate/generate e inspecao do indice parcial recriado.
+- Acceptance: invariantes por estado estao representadas; `activeGuildId` permanece preenchido nos novos estados ativos e e limpo no terminal; lease e limpa ao sair de `CLOSING`.
+- Verify: Prisma validate/migrate/generate e testes das transicoes ativas/terminais.
 - Dependencies: T09.
 - Files: `prisma/models/poll.prisma`, `prisma/migrations/*_add_poll_closing_and_decision/migration.sql`.
 - Scope: S.
