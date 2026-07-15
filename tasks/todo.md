@@ -95,7 +95,7 @@
 
 ### T08 - Open manual poll
 
-- [ ] Task: Entregar `/sondagem abrir`, snapshot transacional, mensagem V2 e reconciliacao.
+- [x] Task: Entregar `/sondagem abrir`, snapshot transacional, mensagem V2 e reconciliacao.
 - Acceptance: config/canais/roster invalidos bloqueiam; concorrencia cria um Poll/mensagem; falha vira `PUBLICATION_FAILED`; mencoes ficam no snapshot.
 - Verify: `npx tsx --test src/functions/poll-opening.test.ts`, check/build e abertura manual.
 - Dependencies: T07.

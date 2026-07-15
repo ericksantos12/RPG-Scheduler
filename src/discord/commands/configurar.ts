@@ -11,20 +11,6 @@ import {
 } from "discord.js";
 
 const weekdays = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
-const pendingLabels: Record<string, string> = {
-    pollChannelId: "canal da sondagem",
-    resultChannelId: "canal do resultado",
-    eventVoiceChannelId: "canal do evento",
-    pollSendDay: "dia de abertura",
-    pollSendTime: "horário de abertura",
-    pollCloseDay: "dia de fechamento",
-    pollCloseTime: "horário de fechamento",
-    eventTime: "horário do evento",
-    eventDurationHours: "duração do evento",
-    timezone: "timezone",
-    roster: "jogadores",
-};
-
 createCommand({
     name: "configurar",
     description: "Configura a mesa de RPG",
@@ -60,7 +46,7 @@ export async function createConfigurationPanel(guildId: string, page: number) {
     const sections = pageComponents(page, configuration, roster.map((member: { userId: string }) => member.userId));
     const statusText = status.ready
         ? "### Pronta para sondagem\nTodas as opções obrigatórias estão configuradas."
-        : `### Configuração incompleta\nPendente: ${status.pending.map(field => pendingLabels[field] ?? field).join(", ")}.`;
+        : "### Configuração incompleta\nRevise as opções da mesa antes de abrir uma sondagem.";
     const chunks = page === 2 ? [sections.slice(0, 4), sections.slice(4)] : [sections];
     const containers = chunks.map((chunk, index) => createContainer(
         status.ready ? "#22c55e" : "#fbbd23",
