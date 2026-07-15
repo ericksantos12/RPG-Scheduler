@@ -168,6 +168,7 @@ export type GuildWhereInput = {
   scheduleConfig?: Prisma.XOR<Prisma.GuildScheduleConfigNullableScalarRelationFilter, Prisma.GuildScheduleConfigWhereInput> | null
   rosterMembers?: Prisma.RosterMemberListRelationFilter
   polls?: Prisma.PollListRelationFilter
+  activePoll?: Prisma.XOR<Prisma.PollNullableScalarRelationFilter, Prisma.PollWhereInput> | null
 }
 
 export type GuildOrderByWithRelationInput = {
@@ -177,6 +178,7 @@ export type GuildOrderByWithRelationInput = {
   scheduleConfig?: Prisma.GuildScheduleConfigOrderByWithRelationInput
   rosterMembers?: Prisma.RosterMemberOrderByRelationAggregateInput
   polls?: Prisma.PollOrderByRelationAggregateInput
+  activePoll?: Prisma.PollOrderByWithRelationInput
 }
 
 export type GuildWhereUniqueInput = Prisma.AtLeast<{
@@ -189,6 +191,7 @@ export type GuildWhereUniqueInput = Prisma.AtLeast<{
   scheduleConfig?: Prisma.XOR<Prisma.GuildScheduleConfigNullableScalarRelationFilter, Prisma.GuildScheduleConfigWhereInput> | null
   rosterMembers?: Prisma.RosterMemberListRelationFilter
   polls?: Prisma.PollListRelationFilter
+  activePoll?: Prisma.XOR<Prisma.PollNullableScalarRelationFilter, Prisma.PollWhereInput> | null
 }, "id">
 
 export type GuildOrderByWithAggregationInput = {
@@ -216,6 +219,7 @@ export type GuildCreateInput = {
   scheduleConfig?: Prisma.GuildScheduleConfigCreateNestedOneWithoutGuildInput
   rosterMembers?: Prisma.RosterMemberCreateNestedManyWithoutGuildInput
   polls?: Prisma.PollCreateNestedManyWithoutGuildInput
+  activePoll?: Prisma.PollCreateNestedOneWithoutActiveGuildInput
 }
 
 export type GuildUncheckedCreateInput = {
@@ -225,6 +229,7 @@ export type GuildUncheckedCreateInput = {
   scheduleConfig?: Prisma.GuildScheduleConfigUncheckedCreateNestedOneWithoutGuildInput
   rosterMembers?: Prisma.RosterMemberUncheckedCreateNestedManyWithoutGuildInput
   polls?: Prisma.PollUncheckedCreateNestedManyWithoutGuildInput
+  activePoll?: Prisma.PollUncheckedCreateNestedOneWithoutActiveGuildInput
 }
 
 export type GuildUpdateInput = {
@@ -234,6 +239,7 @@ export type GuildUpdateInput = {
   scheduleConfig?: Prisma.GuildScheduleConfigUpdateOneWithoutGuildNestedInput
   rosterMembers?: Prisma.RosterMemberUpdateManyWithoutGuildNestedInput
   polls?: Prisma.PollUpdateManyWithoutGuildNestedInput
+  activePoll?: Prisma.PollUpdateOneWithoutActiveGuildNestedInput
 }
 
 export type GuildUncheckedUpdateInput = {
@@ -243,6 +249,7 @@ export type GuildUncheckedUpdateInput = {
   scheduleConfig?: Prisma.GuildScheduleConfigUncheckedUpdateOneWithoutGuildNestedInput
   rosterMembers?: Prisma.RosterMemberUncheckedUpdateManyWithoutGuildNestedInput
   polls?: Prisma.PollUncheckedUpdateManyWithoutGuildNestedInput
+  activePoll?: Prisma.PollUncheckedUpdateOneWithoutActiveGuildNestedInput
 }
 
 export type GuildCreateManyInput = {
@@ -286,6 +293,11 @@ export type GuildScalarRelationFilter = {
   isNot?: Prisma.GuildWhereInput
 }
 
+export type GuildNullableScalarRelationFilter = {
+  is?: Prisma.GuildWhereInput | null
+  isNot?: Prisma.GuildWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -314,12 +326,28 @@ export type GuildCreateNestedOneWithoutPollsInput = {
   connect?: Prisma.GuildWhereUniqueInput
 }
 
+export type GuildCreateNestedOneWithoutActivePollInput = {
+  create?: Prisma.XOR<Prisma.GuildCreateWithoutActivePollInput, Prisma.GuildUncheckedCreateWithoutActivePollInput>
+  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutActivePollInput
+  connect?: Prisma.GuildWhereUniqueInput
+}
+
 export type GuildUpdateOneRequiredWithoutPollsNestedInput = {
   create?: Prisma.XOR<Prisma.GuildCreateWithoutPollsInput, Prisma.GuildUncheckedCreateWithoutPollsInput>
   connectOrCreate?: Prisma.GuildCreateOrConnectWithoutPollsInput
   upsert?: Prisma.GuildUpsertWithoutPollsInput
   connect?: Prisma.GuildWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.GuildUpdateToOneWithWhereWithoutPollsInput, Prisma.GuildUpdateWithoutPollsInput>, Prisma.GuildUncheckedUpdateWithoutPollsInput>
+}
+
+export type GuildUpdateOneWithoutActivePollNestedInput = {
+  create?: Prisma.XOR<Prisma.GuildCreateWithoutActivePollInput, Prisma.GuildUncheckedCreateWithoutActivePollInput>
+  connectOrCreate?: Prisma.GuildCreateOrConnectWithoutActivePollInput
+  upsert?: Prisma.GuildUpsertWithoutActivePollInput
+  disconnect?: Prisma.GuildWhereInput | boolean
+  delete?: Prisma.GuildWhereInput | boolean
+  connect?: Prisma.GuildWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GuildUpdateToOneWithWhereWithoutActivePollInput, Prisma.GuildUpdateWithoutActivePollInput>, Prisma.GuildUncheckedUpdateWithoutActivePollInput>
 }
 
 export type GuildCreateNestedOneWithoutRosterMembersInput = {
@@ -342,6 +370,7 @@ export type GuildCreateWithoutScheduleConfigInput = {
   updatedAt?: Date | string
   rosterMembers?: Prisma.RosterMemberCreateNestedManyWithoutGuildInput
   polls?: Prisma.PollCreateNestedManyWithoutGuildInput
+  activePoll?: Prisma.PollCreateNestedOneWithoutActiveGuildInput
 }
 
 export type GuildUncheckedCreateWithoutScheduleConfigInput = {
@@ -350,6 +379,7 @@ export type GuildUncheckedCreateWithoutScheduleConfigInput = {
   updatedAt?: Date | string
   rosterMembers?: Prisma.RosterMemberUncheckedCreateNestedManyWithoutGuildInput
   polls?: Prisma.PollUncheckedCreateNestedManyWithoutGuildInput
+  activePoll?: Prisma.PollUncheckedCreateNestedOneWithoutActiveGuildInput
 }
 
 export type GuildCreateOrConnectWithoutScheduleConfigInput = {
@@ -374,6 +404,7 @@ export type GuildUpdateWithoutScheduleConfigInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rosterMembers?: Prisma.RosterMemberUpdateManyWithoutGuildNestedInput
   polls?: Prisma.PollUpdateManyWithoutGuildNestedInput
+  activePoll?: Prisma.PollUpdateOneWithoutActiveGuildNestedInput
 }
 
 export type GuildUncheckedUpdateWithoutScheduleConfigInput = {
@@ -382,6 +413,7 @@ export type GuildUncheckedUpdateWithoutScheduleConfigInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rosterMembers?: Prisma.RosterMemberUncheckedUpdateManyWithoutGuildNestedInput
   polls?: Prisma.PollUncheckedUpdateManyWithoutGuildNestedInput
+  activePoll?: Prisma.PollUncheckedUpdateOneWithoutActiveGuildNestedInput
 }
 
 export type GuildCreateWithoutPollsInput = {
@@ -390,6 +422,7 @@ export type GuildCreateWithoutPollsInput = {
   updatedAt?: Date | string
   scheduleConfig?: Prisma.GuildScheduleConfigCreateNestedOneWithoutGuildInput
   rosterMembers?: Prisma.RosterMemberCreateNestedManyWithoutGuildInput
+  activePoll?: Prisma.PollCreateNestedOneWithoutActiveGuildInput
 }
 
 export type GuildUncheckedCreateWithoutPollsInput = {
@@ -398,11 +431,35 @@ export type GuildUncheckedCreateWithoutPollsInput = {
   updatedAt?: Date | string
   scheduleConfig?: Prisma.GuildScheduleConfigUncheckedCreateNestedOneWithoutGuildInput
   rosterMembers?: Prisma.RosterMemberUncheckedCreateNestedManyWithoutGuildInput
+  activePoll?: Prisma.PollUncheckedCreateNestedOneWithoutActiveGuildInput
 }
 
 export type GuildCreateOrConnectWithoutPollsInput = {
   where: Prisma.GuildWhereUniqueInput
   create: Prisma.XOR<Prisma.GuildCreateWithoutPollsInput, Prisma.GuildUncheckedCreateWithoutPollsInput>
+}
+
+export type GuildCreateWithoutActivePollInput = {
+  id: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scheduleConfig?: Prisma.GuildScheduleConfigCreateNestedOneWithoutGuildInput
+  rosterMembers?: Prisma.RosterMemberCreateNestedManyWithoutGuildInput
+  polls?: Prisma.PollCreateNestedManyWithoutGuildInput
+}
+
+export type GuildUncheckedCreateWithoutActivePollInput = {
+  id: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scheduleConfig?: Prisma.GuildScheduleConfigUncheckedCreateNestedOneWithoutGuildInput
+  rosterMembers?: Prisma.RosterMemberUncheckedCreateNestedManyWithoutGuildInput
+  polls?: Prisma.PollUncheckedCreateNestedManyWithoutGuildInput
+}
+
+export type GuildCreateOrConnectWithoutActivePollInput = {
+  where: Prisma.GuildWhereUniqueInput
+  create: Prisma.XOR<Prisma.GuildCreateWithoutActivePollInput, Prisma.GuildUncheckedCreateWithoutActivePollInput>
 }
 
 export type GuildUpsertWithoutPollsInput = {
@@ -422,6 +479,7 @@ export type GuildUpdateWithoutPollsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scheduleConfig?: Prisma.GuildScheduleConfigUpdateOneWithoutGuildNestedInput
   rosterMembers?: Prisma.RosterMemberUpdateManyWithoutGuildNestedInput
+  activePoll?: Prisma.PollUpdateOneWithoutActiveGuildNestedInput
 }
 
 export type GuildUncheckedUpdateWithoutPollsInput = {
@@ -430,6 +488,36 @@ export type GuildUncheckedUpdateWithoutPollsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scheduleConfig?: Prisma.GuildScheduleConfigUncheckedUpdateOneWithoutGuildNestedInput
   rosterMembers?: Prisma.RosterMemberUncheckedUpdateManyWithoutGuildNestedInput
+  activePoll?: Prisma.PollUncheckedUpdateOneWithoutActiveGuildNestedInput
+}
+
+export type GuildUpsertWithoutActivePollInput = {
+  update: Prisma.XOR<Prisma.GuildUpdateWithoutActivePollInput, Prisma.GuildUncheckedUpdateWithoutActivePollInput>
+  create: Prisma.XOR<Prisma.GuildCreateWithoutActivePollInput, Prisma.GuildUncheckedCreateWithoutActivePollInput>
+  where?: Prisma.GuildWhereInput
+}
+
+export type GuildUpdateToOneWithWhereWithoutActivePollInput = {
+  where?: Prisma.GuildWhereInput
+  data: Prisma.XOR<Prisma.GuildUpdateWithoutActivePollInput, Prisma.GuildUncheckedUpdateWithoutActivePollInput>
+}
+
+export type GuildUpdateWithoutActivePollInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scheduleConfig?: Prisma.GuildScheduleConfigUpdateOneWithoutGuildNestedInput
+  rosterMembers?: Prisma.RosterMemberUpdateManyWithoutGuildNestedInput
+  polls?: Prisma.PollUpdateManyWithoutGuildNestedInput
+}
+
+export type GuildUncheckedUpdateWithoutActivePollInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scheduleConfig?: Prisma.GuildScheduleConfigUncheckedUpdateOneWithoutGuildNestedInput
+  rosterMembers?: Prisma.RosterMemberUncheckedUpdateManyWithoutGuildNestedInput
+  polls?: Prisma.PollUncheckedUpdateManyWithoutGuildNestedInput
 }
 
 export type GuildCreateWithoutRosterMembersInput = {
@@ -438,6 +526,7 @@ export type GuildCreateWithoutRosterMembersInput = {
   updatedAt?: Date | string
   scheduleConfig?: Prisma.GuildScheduleConfigCreateNestedOneWithoutGuildInput
   polls?: Prisma.PollCreateNestedManyWithoutGuildInput
+  activePoll?: Prisma.PollCreateNestedOneWithoutActiveGuildInput
 }
 
 export type GuildUncheckedCreateWithoutRosterMembersInput = {
@@ -446,6 +535,7 @@ export type GuildUncheckedCreateWithoutRosterMembersInput = {
   updatedAt?: Date | string
   scheduleConfig?: Prisma.GuildScheduleConfigUncheckedCreateNestedOneWithoutGuildInput
   polls?: Prisma.PollUncheckedCreateNestedManyWithoutGuildInput
+  activePoll?: Prisma.PollUncheckedCreateNestedOneWithoutActiveGuildInput
 }
 
 export type GuildCreateOrConnectWithoutRosterMembersInput = {
@@ -470,6 +560,7 @@ export type GuildUpdateWithoutRosterMembersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scheduleConfig?: Prisma.GuildScheduleConfigUpdateOneWithoutGuildNestedInput
   polls?: Prisma.PollUpdateManyWithoutGuildNestedInput
+  activePoll?: Prisma.PollUpdateOneWithoutActiveGuildNestedInput
 }
 
 export type GuildUncheckedUpdateWithoutRosterMembersInput = {
@@ -478,6 +569,7 @@ export type GuildUncheckedUpdateWithoutRosterMembersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scheduleConfig?: Prisma.GuildScheduleConfigUncheckedUpdateOneWithoutGuildNestedInput
   polls?: Prisma.PollUncheckedUpdateManyWithoutGuildNestedInput
+  activePoll?: Prisma.PollUncheckedUpdateOneWithoutActiveGuildNestedInput
 }
 
 
@@ -527,6 +619,7 @@ export type GuildSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   scheduleConfig?: boolean | Prisma.Guild$scheduleConfigArgs<ExtArgs>
   rosterMembers?: boolean | Prisma.Guild$rosterMembersArgs<ExtArgs>
   polls?: boolean | Prisma.Guild$pollsArgs<ExtArgs>
+  activePoll?: boolean | Prisma.Guild$activePollArgs<ExtArgs>
   _count?: boolean | Prisma.GuildCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["guild"]>
 
@@ -553,6 +646,7 @@ export type GuildInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scheduleConfig?: boolean | Prisma.Guild$scheduleConfigArgs<ExtArgs>
   rosterMembers?: boolean | Prisma.Guild$rosterMembersArgs<ExtArgs>
   polls?: boolean | Prisma.Guild$pollsArgs<ExtArgs>
+  activePoll?: boolean | Prisma.Guild$activePollArgs<ExtArgs>
   _count?: boolean | Prisma.GuildCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GuildIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -564,6 +658,7 @@ export type $GuildPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     scheduleConfig: Prisma.$GuildScheduleConfigPayload<ExtArgs> | null
     rosterMembers: Prisma.$RosterMemberPayload<ExtArgs>[]
     polls: Prisma.$PollPayload<ExtArgs>[]
+    activePoll: Prisma.$PollPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -966,6 +1061,7 @@ export interface Prisma__GuildClient<T, Null = never, ExtArgs extends runtime.Ty
   scheduleConfig<T extends Prisma.Guild$scheduleConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$scheduleConfigArgs<ExtArgs>>): Prisma.Prisma__GuildScheduleConfigClient<runtime.Types.Result.GetResult<Prisma.$GuildScheduleConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   rosterMembers<T extends Prisma.Guild$rosterMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$rosterMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RosterMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   polls<T extends Prisma.Guild$pollsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$pollsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PollPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activePoll<T extends Prisma.Guild$activePollArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Guild$activePollArgs<ExtArgs>>): Prisma.Prisma__PollClient<runtime.Types.Result.GetResult<Prisma.$PollPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1450,6 +1546,25 @@ export type Guild$pollsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.PollScalarFieldEnum | Prisma.PollScalarFieldEnum[]
+}
+
+/**
+ * Guild.activePoll
+ */
+export type Guild$activePollArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Poll
+   */
+  select?: Prisma.PollSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Poll
+   */
+  omit?: Prisma.PollOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PollInclude<ExtArgs> | null
+  where?: Prisma.PollWhereInput
 }
 
 /**

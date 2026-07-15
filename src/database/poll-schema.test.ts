@@ -1,0 +1,71 @@
+import "dotenv/config";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { after, test } from "node:test";
+import { PrismaClient } from "./prisma/client.js";
+
+const prisma = new PrismaClient();
+
+after(async () => {
+    await prisma.$disconnect();
+});
+
+test("database enforces one active poll and snapshot-bound responses", async () => {
+    const guildId = `poll-schema-test-${randomUUID()}`;
+
+    try {
+        await prisma.guild.create({ data: { id: guildId } });
+
+        const pollSnapshot = {
+            guildId,
+            activeGuildId: guildId,
+            closesAt: new Date("2026-07-20T18:00:00Z"),
+            candidateDates: ["2026-07-20"],
+            pollChannelId: "poll-channel",
+            resultChannelId: "result-channel",
+            eventVoiceChannelId: "voice-channel",
+            timezone: "America/Sao_Paulo",
+            pollSendDay: 1,
+            pollCloseDay: 1,
+            pollCloseHour: 15,
+            pollCloseMinute: 0,
+            eventHour: 18,
+            eventMinute: 0,
+            eventDurationMinutes: 240,
+        };
+
+        const results = await Promise.allSettled([
+            prisma.poll.create({ data: { ...pollSnapshot, cycleKey: "cycle-a" } }),
+            prisma.poll.create({ data: { ...pollSnapshot, cycleKey: "cycle-b" } }),
+        ]);
+
+        assert.equal(results.filter(result => result.status === "fulfilled").length, 1);
+        assert.equal(results.filter(result => result.status === "rejected").length, 1);
+
+        const successfulResult = results.find(result => result.status === "fulfilled");
+        assert.ok(successfulResult?.status === "fulfilled");
+
+        await prisma.pollParticipant.create({
+            data: { pollId: successfulResult.value.id, userId: "participant" },
+        });
+        await prisma.pollResponse.create({
+            data: {
+                pollId: successfulResult.value.id,
+                userId: "participant",
+                selectedDates: ["2026-07-20"],
+            },
+        });
+
+        await assert.rejects(() =>
+            prisma.pollResponse.create({
+                data: {
+                    pollId: successfulResult.value.id,
+                    userId: "outsider",
+                    selectedDates: ["2026-07-20"],
+                },
+            }),
+        );
+    } finally {
+        await prisma.guild.deleteMany({ where: { id: guildId } });
+    }
+});

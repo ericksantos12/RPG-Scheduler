@@ -19,76 +19,52 @@ export type PollResponseModel = runtime.Types.Result.DefaultSelection<Prisma.$Po
 
 export type AggregatePollResponse = {
   _count: PollResponseCountAggregateOutputType | null
-  _avg: PollResponseAvgAggregateOutputType | null
-  _sum: PollResponseSumAggregateOutputType | null
   _min: PollResponseMinAggregateOutputType | null
   _max: PollResponseMaxAggregateOutputType | null
 }
 
-export type PollResponseAvgAggregateOutputType = {
-  selectedDays: number | null
-}
-
-export type PollResponseSumAggregateOutputType = {
-  selectedDays: number[]
-}
-
 export type PollResponseMinAggregateOutputType = {
-  id: string | null
-  userId: string | null
   pollId: string | null
+  userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type PollResponseMaxAggregateOutputType = {
-  id: string | null
-  userId: string | null
   pollId: string | null
+  userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type PollResponseCountAggregateOutputType = {
-  id: number
-  userId: number
-  selectedDays: number
   pollId: number
+  userId: number
+  selectedDates: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
-export type PollResponseAvgAggregateInputType = {
-  selectedDays?: true
-}
-
-export type PollResponseSumAggregateInputType = {
-  selectedDays?: true
-}
-
 export type PollResponseMinAggregateInputType = {
-  id?: true
-  userId?: true
   pollId?: true
+  userId?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type PollResponseMaxAggregateInputType = {
-  id?: true
-  userId?: true
   pollId?: true
+  userId?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type PollResponseCountAggregateInputType = {
-  id?: true
-  userId?: true
-  selectedDays?: true
   pollId?: true
+  userId?: true
+  selectedDates?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -132,18 +108,6 @@ export type PollResponseAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: PollResponseAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: PollResponseSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: PollResponseMinAggregateInputType
@@ -174,22 +138,17 @@ export type PollResponseGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: PollResponseCountAggregateInputType | true
-  _avg?: PollResponseAvgAggregateInputType
-  _sum?: PollResponseSumAggregateInputType
   _min?: PollResponseMinAggregateInputType
   _max?: PollResponseMaxAggregateInputType
 }
 
 export type PollResponseGroupByOutputType = {
-  id: string
-  userId: string
-  selectedDays: number[]
   pollId: string
+  userId: string
+  selectedDates: string[]
   createdAt: Date
   updatedAt: Date
   _count: PollResponseCountAggregateOutputType | null
-  _avg: PollResponseAvgAggregateOutputType | null
-  _sum: PollResponseSumAggregateOutputType | null
   _min: PollResponseMinAggregateOutputType | null
   _max: PollResponseMaxAggregateOutputType | null
 }
@@ -213,143 +172,113 @@ export type PollResponseWhereInput = {
   AND?: Prisma.PollResponseWhereInput | Prisma.PollResponseWhereInput[]
   OR?: Prisma.PollResponseWhereInput[]
   NOT?: Prisma.PollResponseWhereInput | Prisma.PollResponseWhereInput[]
-  id?: Prisma.StringFilter<"PollResponse"> | string
-  userId?: Prisma.StringFilter<"PollResponse"> | string
-  selectedDays?: Prisma.IntNullableListFilter<"PollResponse">
   pollId?: Prisma.StringFilter<"PollResponse"> | string
+  userId?: Prisma.StringFilter<"PollResponse"> | string
+  selectedDates?: Prisma.StringNullableListFilter<"PollResponse">
   createdAt?: Prisma.DateTimeFilter<"PollResponse"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PollResponse"> | Date | string
-  poll?: Prisma.XOR<Prisma.PollScalarRelationFilter, Prisma.PollWhereInput>
+  participant?: Prisma.XOR<Prisma.PollParticipantScalarRelationFilter, Prisma.PollParticipantWhereInput>
 }
 
 export type PollResponseOrderByWithRelationInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  selectedDays?: Prisma.SortOrder
   pollId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  selectedDates?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  poll?: Prisma.PollOrderByWithRelationInput
+  participant?: Prisma.PollParticipantOrderByWithRelationInput
 }
 
 export type PollResponseWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
   pollId_userId?: Prisma.PollResponsePollIdUserIdCompoundUniqueInput
   AND?: Prisma.PollResponseWhereInput | Prisma.PollResponseWhereInput[]
   OR?: Prisma.PollResponseWhereInput[]
   NOT?: Prisma.PollResponseWhereInput | Prisma.PollResponseWhereInput[]
-  userId?: Prisma.StringFilter<"PollResponse"> | string
-  selectedDays?: Prisma.IntNullableListFilter<"PollResponse">
   pollId?: Prisma.StringFilter<"PollResponse"> | string
+  userId?: Prisma.StringFilter<"PollResponse"> | string
+  selectedDates?: Prisma.StringNullableListFilter<"PollResponse">
   createdAt?: Prisma.DateTimeFilter<"PollResponse"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PollResponse"> | Date | string
-  poll?: Prisma.XOR<Prisma.PollScalarRelationFilter, Prisma.PollWhereInput>
-}, "id" | "pollId_userId">
+  participant?: Prisma.XOR<Prisma.PollParticipantScalarRelationFilter, Prisma.PollParticipantWhereInput>
+}, "pollId_userId">
 
 export type PollResponseOrderByWithAggregationInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  selectedDays?: Prisma.SortOrder
   pollId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  selectedDates?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PollResponseCountOrderByAggregateInput
-  _avg?: Prisma.PollResponseAvgOrderByAggregateInput
   _max?: Prisma.PollResponseMaxOrderByAggregateInput
   _min?: Prisma.PollResponseMinOrderByAggregateInput
-  _sum?: Prisma.PollResponseSumOrderByAggregateInput
 }
 
 export type PollResponseScalarWhereWithAggregatesInput = {
   AND?: Prisma.PollResponseScalarWhereWithAggregatesInput | Prisma.PollResponseScalarWhereWithAggregatesInput[]
   OR?: Prisma.PollResponseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PollResponseScalarWhereWithAggregatesInput | Prisma.PollResponseScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"PollResponse"> | string
-  userId?: Prisma.StringWithAggregatesFilter<"PollResponse"> | string
-  selectedDays?: Prisma.IntNullableListFilter<"PollResponse">
   pollId?: Prisma.StringWithAggregatesFilter<"PollResponse"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"PollResponse"> | string
+  selectedDates?: Prisma.StringNullableListFilter<"PollResponse">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PollResponse"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PollResponse"> | Date | string
 }
 
 export type PollResponseCreateInput = {
-  id?: string
-  userId: string
-  selectedDays?: Prisma.PollResponseCreateselectedDaysInput | number[]
+  selectedDates?: Prisma.PollResponseCreateselectedDatesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  poll: Prisma.PollCreateNestedOneWithoutResponsesInput
+  participant: Prisma.PollParticipantCreateNestedOneWithoutResponseInput
 }
 
 export type PollResponseUncheckedCreateInput = {
-  id?: string
-  userId: string
-  selectedDays?: Prisma.PollResponseCreateselectedDaysInput | number[]
   pollId: string
+  userId: string
+  selectedDates?: Prisma.PollResponseCreateselectedDatesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PollResponseUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  selectedDays?: Prisma.PollResponseUpdateselectedDaysInput | number[]
+  selectedDates?: Prisma.PollResponseUpdateselectedDatesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  poll?: Prisma.PollUpdateOneRequiredWithoutResponsesNestedInput
+  participant?: Prisma.PollParticipantUpdateOneRequiredWithoutResponseNestedInput
 }
 
 export type PollResponseUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  selectedDays?: Prisma.PollResponseUpdateselectedDaysInput | number[]
   pollId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedDates?: Prisma.PollResponseUpdateselectedDatesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PollResponseCreateManyInput = {
-  id?: string
-  userId: string
-  selectedDays?: Prisma.PollResponseCreateselectedDaysInput | number[]
   pollId: string
+  userId: string
+  selectedDates?: Prisma.PollResponseCreateselectedDatesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PollResponseUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  selectedDays?: Prisma.PollResponseUpdateselectedDaysInput | number[]
+  selectedDates?: Prisma.PollResponseUpdateselectedDatesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PollResponseUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  selectedDays?: Prisma.PollResponseUpdateselectedDaysInput | number[]
   pollId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedDates?: Prisma.PollResponseUpdateselectedDatesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PollResponseListRelationFilter = {
-  every?: Prisma.PollResponseWhereInput
-  some?: Prisma.PollResponseWhereInput
-  none?: Prisma.PollResponseWhereInput
-}
-
-export type PollResponseOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
-export type IntNullableListFilter<$PrismaModel = never> = {
-  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
-  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
-  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
-  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
+export type PollResponseNullableScalarRelationFilter = {
+  is?: Prisma.PollResponseWhereInput | null
+  isNot?: Prisma.PollResponseWhereInput | null
 }
 
 export type PollResponsePollIdUserIdCompoundUniqueInput = {
@@ -358,171 +287,104 @@ export type PollResponsePollIdUserIdCompoundUniqueInput = {
 }
 
 export type PollResponseCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  selectedDays?: Prisma.SortOrder
   pollId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  selectedDates?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type PollResponseAvgOrderByAggregateInput = {
-  selectedDays?: Prisma.SortOrder
-}
-
 export type PollResponseMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   pollId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type PollResponseMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   pollId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type PollResponseSumOrderByAggregateInput = {
-  selectedDays?: Prisma.SortOrder
+export type PollResponseCreateNestedOneWithoutParticipantInput = {
+  create?: Prisma.XOR<Prisma.PollResponseCreateWithoutParticipantInput, Prisma.PollResponseUncheckedCreateWithoutParticipantInput>
+  connectOrCreate?: Prisma.PollResponseCreateOrConnectWithoutParticipantInput
+  connect?: Prisma.PollResponseWhereUniqueInput
 }
 
-export type PollResponseCreateNestedManyWithoutPollInput = {
-  create?: Prisma.XOR<Prisma.PollResponseCreateWithoutPollInput, Prisma.PollResponseUncheckedCreateWithoutPollInput> | Prisma.PollResponseCreateWithoutPollInput[] | Prisma.PollResponseUncheckedCreateWithoutPollInput[]
-  connectOrCreate?: Prisma.PollResponseCreateOrConnectWithoutPollInput | Prisma.PollResponseCreateOrConnectWithoutPollInput[]
-  createMany?: Prisma.PollResponseCreateManyPollInputEnvelope
-  connect?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
+export type PollResponseUncheckedCreateNestedOneWithoutParticipantInput = {
+  create?: Prisma.XOR<Prisma.PollResponseCreateWithoutParticipantInput, Prisma.PollResponseUncheckedCreateWithoutParticipantInput>
+  connectOrCreate?: Prisma.PollResponseCreateOrConnectWithoutParticipantInput
+  connect?: Prisma.PollResponseWhereUniqueInput
 }
 
-export type PollResponseUncheckedCreateNestedManyWithoutPollInput = {
-  create?: Prisma.XOR<Prisma.PollResponseCreateWithoutPollInput, Prisma.PollResponseUncheckedCreateWithoutPollInput> | Prisma.PollResponseCreateWithoutPollInput[] | Prisma.PollResponseUncheckedCreateWithoutPollInput[]
-  connectOrCreate?: Prisma.PollResponseCreateOrConnectWithoutPollInput | Prisma.PollResponseCreateOrConnectWithoutPollInput[]
-  createMany?: Prisma.PollResponseCreateManyPollInputEnvelope
-  connect?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
+export type PollResponseUpdateOneWithoutParticipantNestedInput = {
+  create?: Prisma.XOR<Prisma.PollResponseCreateWithoutParticipantInput, Prisma.PollResponseUncheckedCreateWithoutParticipantInput>
+  connectOrCreate?: Prisma.PollResponseCreateOrConnectWithoutParticipantInput
+  upsert?: Prisma.PollResponseUpsertWithoutParticipantInput
+  disconnect?: Prisma.PollResponseWhereInput | boolean
+  delete?: Prisma.PollResponseWhereInput | boolean
+  connect?: Prisma.PollResponseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PollResponseUpdateToOneWithWhereWithoutParticipantInput, Prisma.PollResponseUpdateWithoutParticipantInput>, Prisma.PollResponseUncheckedUpdateWithoutParticipantInput>
 }
 
-export type PollResponseUpdateManyWithoutPollNestedInput = {
-  create?: Prisma.XOR<Prisma.PollResponseCreateWithoutPollInput, Prisma.PollResponseUncheckedCreateWithoutPollInput> | Prisma.PollResponseCreateWithoutPollInput[] | Prisma.PollResponseUncheckedCreateWithoutPollInput[]
-  connectOrCreate?: Prisma.PollResponseCreateOrConnectWithoutPollInput | Prisma.PollResponseCreateOrConnectWithoutPollInput[]
-  upsert?: Prisma.PollResponseUpsertWithWhereUniqueWithoutPollInput | Prisma.PollResponseUpsertWithWhereUniqueWithoutPollInput[]
-  createMany?: Prisma.PollResponseCreateManyPollInputEnvelope
-  set?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
-  disconnect?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
-  delete?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
-  connect?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
-  update?: Prisma.PollResponseUpdateWithWhereUniqueWithoutPollInput | Prisma.PollResponseUpdateWithWhereUniqueWithoutPollInput[]
-  updateMany?: Prisma.PollResponseUpdateManyWithWhereWithoutPollInput | Prisma.PollResponseUpdateManyWithWhereWithoutPollInput[]
-  deleteMany?: Prisma.PollResponseScalarWhereInput | Prisma.PollResponseScalarWhereInput[]
+export type PollResponseUncheckedUpdateOneWithoutParticipantNestedInput = {
+  create?: Prisma.XOR<Prisma.PollResponseCreateWithoutParticipantInput, Prisma.PollResponseUncheckedCreateWithoutParticipantInput>
+  connectOrCreate?: Prisma.PollResponseCreateOrConnectWithoutParticipantInput
+  upsert?: Prisma.PollResponseUpsertWithoutParticipantInput
+  disconnect?: Prisma.PollResponseWhereInput | boolean
+  delete?: Prisma.PollResponseWhereInput | boolean
+  connect?: Prisma.PollResponseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PollResponseUpdateToOneWithWhereWithoutParticipantInput, Prisma.PollResponseUpdateWithoutParticipantInput>, Prisma.PollResponseUncheckedUpdateWithoutParticipantInput>
 }
 
-export type PollResponseUncheckedUpdateManyWithoutPollNestedInput = {
-  create?: Prisma.XOR<Prisma.PollResponseCreateWithoutPollInput, Prisma.PollResponseUncheckedCreateWithoutPollInput> | Prisma.PollResponseCreateWithoutPollInput[] | Prisma.PollResponseUncheckedCreateWithoutPollInput[]
-  connectOrCreate?: Prisma.PollResponseCreateOrConnectWithoutPollInput | Prisma.PollResponseCreateOrConnectWithoutPollInput[]
-  upsert?: Prisma.PollResponseUpsertWithWhereUniqueWithoutPollInput | Prisma.PollResponseUpsertWithWhereUniqueWithoutPollInput[]
-  createMany?: Prisma.PollResponseCreateManyPollInputEnvelope
-  set?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
-  disconnect?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
-  delete?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
-  connect?: Prisma.PollResponseWhereUniqueInput | Prisma.PollResponseWhereUniqueInput[]
-  update?: Prisma.PollResponseUpdateWithWhereUniqueWithoutPollInput | Prisma.PollResponseUpdateWithWhereUniqueWithoutPollInput[]
-  updateMany?: Prisma.PollResponseUpdateManyWithWhereWithoutPollInput | Prisma.PollResponseUpdateManyWithWhereWithoutPollInput[]
-  deleteMany?: Prisma.PollResponseScalarWhereInput | Prisma.PollResponseScalarWhereInput[]
+export type PollResponseCreateselectedDatesInput = {
+  set: string[]
 }
 
-export type PollResponseCreateselectedDaysInput = {
-  set: number[]
+export type PollResponseUpdateselectedDatesInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
-export type PollResponseUpdateselectedDaysInput = {
-  set?: number[]
-  push?: number | number[]
-}
-
-export type PollResponseCreateWithoutPollInput = {
-  id?: string
-  userId: string
-  selectedDays?: Prisma.PollResponseCreateselectedDaysInput | number[]
+export type PollResponseCreateWithoutParticipantInput = {
+  selectedDates?: Prisma.PollResponseCreateselectedDatesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type PollResponseUncheckedCreateWithoutPollInput = {
-  id?: string
-  userId: string
-  selectedDays?: Prisma.PollResponseCreateselectedDaysInput | number[]
+export type PollResponseUncheckedCreateWithoutParticipantInput = {
+  selectedDates?: Prisma.PollResponseCreateselectedDatesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type PollResponseCreateOrConnectWithoutPollInput = {
+export type PollResponseCreateOrConnectWithoutParticipantInput = {
   where: Prisma.PollResponseWhereUniqueInput
-  create: Prisma.XOR<Prisma.PollResponseCreateWithoutPollInput, Prisma.PollResponseUncheckedCreateWithoutPollInput>
+  create: Prisma.XOR<Prisma.PollResponseCreateWithoutParticipantInput, Prisma.PollResponseUncheckedCreateWithoutParticipantInput>
 }
 
-export type PollResponseCreateManyPollInputEnvelope = {
-  data: Prisma.PollResponseCreateManyPollInput | Prisma.PollResponseCreateManyPollInput[]
-  skipDuplicates?: boolean
+export type PollResponseUpsertWithoutParticipantInput = {
+  update: Prisma.XOR<Prisma.PollResponseUpdateWithoutParticipantInput, Prisma.PollResponseUncheckedUpdateWithoutParticipantInput>
+  create: Prisma.XOR<Prisma.PollResponseCreateWithoutParticipantInput, Prisma.PollResponseUncheckedCreateWithoutParticipantInput>
+  where?: Prisma.PollResponseWhereInput
 }
 
-export type PollResponseUpsertWithWhereUniqueWithoutPollInput = {
-  where: Prisma.PollResponseWhereUniqueInput
-  update: Prisma.XOR<Prisma.PollResponseUpdateWithoutPollInput, Prisma.PollResponseUncheckedUpdateWithoutPollInput>
-  create: Prisma.XOR<Prisma.PollResponseCreateWithoutPollInput, Prisma.PollResponseUncheckedCreateWithoutPollInput>
+export type PollResponseUpdateToOneWithWhereWithoutParticipantInput = {
+  where?: Prisma.PollResponseWhereInput
+  data: Prisma.XOR<Prisma.PollResponseUpdateWithoutParticipantInput, Prisma.PollResponseUncheckedUpdateWithoutParticipantInput>
 }
 
-export type PollResponseUpdateWithWhereUniqueWithoutPollInput = {
-  where: Prisma.PollResponseWhereUniqueInput
-  data: Prisma.XOR<Prisma.PollResponseUpdateWithoutPollInput, Prisma.PollResponseUncheckedUpdateWithoutPollInput>
-}
-
-export type PollResponseUpdateManyWithWhereWithoutPollInput = {
-  where: Prisma.PollResponseScalarWhereInput
-  data: Prisma.XOR<Prisma.PollResponseUpdateManyMutationInput, Prisma.PollResponseUncheckedUpdateManyWithoutPollInput>
-}
-
-export type PollResponseScalarWhereInput = {
-  AND?: Prisma.PollResponseScalarWhereInput | Prisma.PollResponseScalarWhereInput[]
-  OR?: Prisma.PollResponseScalarWhereInput[]
-  NOT?: Prisma.PollResponseScalarWhereInput | Prisma.PollResponseScalarWhereInput[]
-  id?: Prisma.StringFilter<"PollResponse"> | string
-  userId?: Prisma.StringFilter<"PollResponse"> | string
-  selectedDays?: Prisma.IntNullableListFilter<"PollResponse">
-  pollId?: Prisma.StringFilter<"PollResponse"> | string
-  createdAt?: Prisma.DateTimeFilter<"PollResponse"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"PollResponse"> | Date | string
-}
-
-export type PollResponseCreateManyPollInput = {
-  id?: string
-  userId: string
-  selectedDays?: Prisma.PollResponseCreateselectedDaysInput | number[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type PollResponseUpdateWithoutPollInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  selectedDays?: Prisma.PollResponseUpdateselectedDaysInput | number[]
+export type PollResponseUpdateWithoutParticipantInput = {
+  selectedDates?: Prisma.PollResponseUpdateselectedDatesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PollResponseUncheckedUpdateWithoutPollInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  selectedDays?: Prisma.PollResponseUpdateselectedDaysInput | number[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type PollResponseUncheckedUpdateManyWithoutPollInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  selectedDays?: Prisma.PollResponseUpdateselectedDaysInput | number[]
+export type PollResponseUncheckedUpdateWithoutParticipantInput = {
+  selectedDates?: Prisma.PollResponseUpdateselectedDatesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -530,65 +392,60 @@ export type PollResponseUncheckedUpdateManyWithoutPollInput = {
 
 
 export type PollResponseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  selectedDays?: boolean
   pollId?: boolean
+  userId?: boolean
+  selectedDates?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  poll?: boolean | Prisma.PollDefaultArgs<ExtArgs>
+  participant?: boolean | Prisma.PollParticipantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pollResponse"]>
 
 export type PollResponseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  selectedDays?: boolean
   pollId?: boolean
+  userId?: boolean
+  selectedDates?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  poll?: boolean | Prisma.PollDefaultArgs<ExtArgs>
+  participant?: boolean | Prisma.PollParticipantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pollResponse"]>
 
 export type PollResponseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  selectedDays?: boolean
   pollId?: boolean
+  userId?: boolean
+  selectedDates?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  poll?: boolean | Prisma.PollDefaultArgs<ExtArgs>
+  participant?: boolean | Prisma.PollParticipantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pollResponse"]>
 
 export type PollResponseSelectScalar = {
-  id?: boolean
-  userId?: boolean
-  selectedDays?: boolean
   pollId?: boolean
+  userId?: boolean
+  selectedDates?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PollResponseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "selectedDays" | "pollId" | "createdAt" | "updatedAt", ExtArgs["result"]["pollResponse"]>
+export type PollResponseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"pollId" | "userId" | "selectedDates" | "createdAt" | "updatedAt", ExtArgs["result"]["pollResponse"]>
 export type PollResponseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  poll?: boolean | Prisma.PollDefaultArgs<ExtArgs>
+  participant?: boolean | Prisma.PollParticipantDefaultArgs<ExtArgs>
 }
 export type PollResponseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  poll?: boolean | Prisma.PollDefaultArgs<ExtArgs>
+  participant?: boolean | Prisma.PollParticipantDefaultArgs<ExtArgs>
 }
 export type PollResponseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  poll?: boolean | Prisma.PollDefaultArgs<ExtArgs>
+  participant?: boolean | Prisma.PollParticipantDefaultArgs<ExtArgs>
 }
 
 export type $PollResponsePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PollResponse"
   objects: {
-    poll: Prisma.$PollPayload<ExtArgs>
+    participant: Prisma.$PollParticipantPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
-    userId: string
-    selectedDays: number[]
     pollId: string
+    userId: string
+    selectedDates: string[]
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["pollResponse"]>
@@ -674,8 +531,8 @@ export interface PollResponseDelegate<ExtArgs extends runtime.Types.Extensions.I
    * // Get first 10 PollResponses
    * const pollResponses = await prisma.pollResponse.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const pollResponseWithIdOnly = await prisma.pollResponse.findMany({ select: { id: true } })
+   * // Only select the `pollId`
+   * const pollResponseWithPollIdOnly = await prisma.pollResponse.findMany({ select: { pollId: true } })
    * 
    */
   findMany<T extends PollResponseFindManyArgs>(args?: Prisma.SelectSubset<T, PollResponseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PollResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -719,9 +576,9 @@ export interface PollResponseDelegate<ExtArgs extends runtime.Types.Extensions.I
    *   ]
    * })
    * 
-   * // Create many PollResponses and only return the `id`
-   * const pollResponseWithIdOnly = await prisma.pollResponse.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many PollResponses and only return the `pollId`
+   * const pollResponseWithPollIdOnly = await prisma.pollResponse.createManyAndReturn({
+   *   select: { pollId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -810,9 +667,9 @@ export interface PollResponseDelegate<ExtArgs extends runtime.Types.Extensions.I
    *   ]
    * })
    * 
-   * // Update zero or more PollResponses and only return the `id`
-   * const pollResponseWithIdOnly = await prisma.pollResponse.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more PollResponses and only return the `pollId`
+   * const pollResponseWithPollIdOnly = await prisma.pollResponse.updateManyAndReturn({
+   *   select: { pollId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -985,7 +842,7 @@ readonly fields: PollResponseFieldRefs;
  */
 export interface Prisma__PollResponseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  poll<T extends Prisma.PollDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PollDefaultArgs<ExtArgs>>): Prisma.Prisma__PollClient<runtime.Types.Result.GetResult<Prisma.$PollPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  participant<T extends Prisma.PollParticipantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PollParticipantDefaultArgs<ExtArgs>>): Prisma.Prisma__PollParticipantClient<runtime.Types.Result.GetResult<Prisma.$PollParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1015,10 +872,9 @@ export interface Prisma__PollResponseClient<T, Null = never, ExtArgs extends run
  * Fields of the PollResponse model
  */
 export interface PollResponseFieldRefs {
-  readonly id: Prisma.FieldRef<"PollResponse", 'String'>
-  readonly userId: Prisma.FieldRef<"PollResponse", 'String'>
-  readonly selectedDays: Prisma.FieldRef<"PollResponse", 'Int[]'>
   readonly pollId: Prisma.FieldRef<"PollResponse", 'String'>
+  readonly userId: Prisma.FieldRef<"PollResponse", 'String'>
+  readonly selectedDates: Prisma.FieldRef<"PollResponse", 'String[]'>
   readonly createdAt: Prisma.FieldRef<"PollResponse", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PollResponse", 'DateTime'>
 }

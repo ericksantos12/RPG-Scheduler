@@ -57,6 +57,11 @@ export type GuildScheduleConfig = Prisma.GuildScheduleConfigModel
  */
 export type Poll = Prisma.PollModel
 /**
+ * Model PollParticipant
+ * 
+ */
+export type PollParticipant = Prisma.PollParticipantModel
+/**
  * Model PollResponse
  * 
  */

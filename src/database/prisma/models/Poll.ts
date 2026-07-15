@@ -19,74 +19,196 @@ export type PollModel = runtime.Types.Result.DefaultSelection<Prisma.$PollPayloa
 
 export type AggregatePoll = {
   _count: PollCountAggregateOutputType | null
+  _avg: PollAvgAggregateOutputType | null
+  _sum: PollSumAggregateOutputType | null
   _min: PollMinAggregateOutputType | null
   _max: PollMaxAggregateOutputType | null
 }
 
+export type PollAvgAggregateOutputType = {
+  pollSendDay: number | null
+  pollCloseDay: number | null
+  pollCloseHour: number | null
+  pollCloseMinute: number | null
+  eventHour: number | null
+  eventMinute: number | null
+  eventDurationMinutes: number | null
+}
+
+export type PollSumAggregateOutputType = {
+  pollSendDay: number | null
+  pollCloseDay: number | null
+  pollCloseHour: number | null
+  pollCloseMinute: number | null
+  eventHour: number | null
+  eventMinute: number | null
+  eventDurationMinutes: number | null
+}
+
 export type PollMinAggregateOutputType = {
   id: string | null
-  status: $Enums.PollStatus | null
-  sentAt: Date | null
-  closesAt: Date | null
-  messageId: string | null
   guildId: string | null
+  activeGuildId: string | null
+  cycleKey: string | null
+  status: $Enums.PollStatus | null
+  closesAt: Date | null
+  pollChannelId: string | null
+  resultChannelId: string | null
+  eventVoiceChannelId: string | null
+  timezone: string | null
+  pollSendDay: number | null
+  pollCloseDay: number | null
+  pollCloseHour: number | null
+  pollCloseMinute: number | null
+  eventHour: number | null
+  eventMinute: number | null
+  eventDurationMinutes: number | null
+  messageId: string | null
+  sentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type PollMaxAggregateOutputType = {
   id: string | null
-  status: $Enums.PollStatus | null
-  sentAt: Date | null
-  closesAt: Date | null
-  messageId: string | null
   guildId: string | null
+  activeGuildId: string | null
+  cycleKey: string | null
+  status: $Enums.PollStatus | null
+  closesAt: Date | null
+  pollChannelId: string | null
+  resultChannelId: string | null
+  eventVoiceChannelId: string | null
+  timezone: string | null
+  pollSendDay: number | null
+  pollCloseDay: number | null
+  pollCloseHour: number | null
+  pollCloseMinute: number | null
+  eventHour: number | null
+  eventMinute: number | null
+  eventDurationMinutes: number | null
+  messageId: string | null
+  sentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type PollCountAggregateOutputType = {
   id: number
-  status: number
-  sentAt: number
-  closesAt: number
-  messageId: number
   guildId: number
+  activeGuildId: number
+  cycleKey: number
+  status: number
+  closesAt: number
+  candidateDates: number
+  pollChannelId: number
+  resultChannelId: number
+  eventVoiceChannelId: number
+  timezone: number
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
+  messageId: number
+  sentAt: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
+export type PollAvgAggregateInputType = {
+  pollSendDay?: true
+  pollCloseDay?: true
+  pollCloseHour?: true
+  pollCloseMinute?: true
+  eventHour?: true
+  eventMinute?: true
+  eventDurationMinutes?: true
+}
+
+export type PollSumAggregateInputType = {
+  pollSendDay?: true
+  pollCloseDay?: true
+  pollCloseHour?: true
+  pollCloseMinute?: true
+  eventHour?: true
+  eventMinute?: true
+  eventDurationMinutes?: true
+}
+
 export type PollMinAggregateInputType = {
   id?: true
-  status?: true
-  sentAt?: true
-  closesAt?: true
-  messageId?: true
   guildId?: true
+  activeGuildId?: true
+  cycleKey?: true
+  status?: true
+  closesAt?: true
+  pollChannelId?: true
+  resultChannelId?: true
+  eventVoiceChannelId?: true
+  timezone?: true
+  pollSendDay?: true
+  pollCloseDay?: true
+  pollCloseHour?: true
+  pollCloseMinute?: true
+  eventHour?: true
+  eventMinute?: true
+  eventDurationMinutes?: true
+  messageId?: true
+  sentAt?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type PollMaxAggregateInputType = {
   id?: true
-  status?: true
-  sentAt?: true
-  closesAt?: true
-  messageId?: true
   guildId?: true
+  activeGuildId?: true
+  cycleKey?: true
+  status?: true
+  closesAt?: true
+  pollChannelId?: true
+  resultChannelId?: true
+  eventVoiceChannelId?: true
+  timezone?: true
+  pollSendDay?: true
+  pollCloseDay?: true
+  pollCloseHour?: true
+  pollCloseMinute?: true
+  eventHour?: true
+  eventMinute?: true
+  eventDurationMinutes?: true
+  messageId?: true
+  sentAt?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type PollCountAggregateInputType = {
   id?: true
-  status?: true
-  sentAt?: true
-  closesAt?: true
-  messageId?: true
   guildId?: true
+  activeGuildId?: true
+  cycleKey?: true
+  status?: true
+  closesAt?: true
+  candidateDates?: true
+  pollChannelId?: true
+  resultChannelId?: true
+  eventVoiceChannelId?: true
+  timezone?: true
+  pollSendDay?: true
+  pollCloseDay?: true
+  pollCloseHour?: true
+  pollCloseMinute?: true
+  eventHour?: true
+  eventMinute?: true
+  eventDurationMinutes?: true
+  messageId?: true
+  sentAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -130,6 +252,18 @@ export type PollAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: PollAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PollSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: PollMinAggregateInputType
@@ -160,20 +294,38 @@ export type PollGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: PollCountAggregateInputType | true
+  _avg?: PollAvgAggregateInputType
+  _sum?: PollSumAggregateInputType
   _min?: PollMinAggregateInputType
   _max?: PollMaxAggregateInputType
 }
 
 export type PollGroupByOutputType = {
   id: string
-  status: $Enums.PollStatus
-  sentAt: Date
-  closesAt: Date
-  messageId: string | null
   guildId: string
+  activeGuildId: string | null
+  cycleKey: string
+  status: $Enums.PollStatus
+  closesAt: Date
+  candidateDates: string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
+  messageId: string | null
+  sentAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: PollCountAggregateOutputType | null
+  _avg: PollAvgAggregateOutputType | null
+  _sum: PollSumAggregateOutputType | null
   _min: PollMinAggregateOutputType | null
   _max: PollMaxAggregateOutputType | null
 }
@@ -198,58 +350,120 @@ export type PollWhereInput = {
   OR?: Prisma.PollWhereInput[]
   NOT?: Prisma.PollWhereInput | Prisma.PollWhereInput[]
   id?: Prisma.StringFilter<"Poll"> | string
-  status?: Prisma.EnumPollStatusFilter<"Poll"> | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
-  closesAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
-  messageId?: Prisma.StringNullableFilter<"Poll"> | string | null
   guildId?: Prisma.StringFilter<"Poll"> | string
+  activeGuildId?: Prisma.StringNullableFilter<"Poll"> | string | null
+  cycleKey?: Prisma.StringFilter<"Poll"> | string
+  status?: Prisma.EnumPollStatusFilter<"Poll"> | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
+  candidateDates?: Prisma.StringNullableListFilter<"Poll">
+  pollChannelId?: Prisma.StringFilter<"Poll"> | string
+  resultChannelId?: Prisma.StringFilter<"Poll"> | string
+  eventVoiceChannelId?: Prisma.StringFilter<"Poll"> | string
+  timezone?: Prisma.StringFilter<"Poll"> | string
+  pollSendDay?: Prisma.IntFilter<"Poll"> | number
+  pollCloseDay?: Prisma.IntFilter<"Poll"> | number
+  pollCloseHour?: Prisma.IntFilter<"Poll"> | number
+  pollCloseMinute?: Prisma.IntFilter<"Poll"> | number
+  eventHour?: Prisma.IntFilter<"Poll"> | number
+  eventMinute?: Prisma.IntFilter<"Poll"> | number
+  eventDurationMinutes?: Prisma.IntFilter<"Poll"> | number
+  messageId?: Prisma.StringNullableFilter<"Poll"> | string | null
+  sentAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
   guild?: Prisma.XOR<Prisma.GuildScalarRelationFilter, Prisma.GuildWhereInput>
-  responses?: Prisma.PollResponseListRelationFilter
+  activeGuild?: Prisma.XOR<Prisma.GuildNullableScalarRelationFilter, Prisma.GuildWhereInput> | null
+  participants?: Prisma.PollParticipantListRelationFilter
 }
 
 export type PollOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  sentAt?: Prisma.SortOrder
-  closesAt?: Prisma.SortOrder
-  messageId?: Prisma.SortOrderInput | Prisma.SortOrder
   guildId?: Prisma.SortOrder
+  activeGuildId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cycleKey?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  closesAt?: Prisma.SortOrder
+  candidateDates?: Prisma.SortOrder
+  pollChannelId?: Prisma.SortOrder
+  resultChannelId?: Prisma.SortOrder
+  eventVoiceChannelId?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  pollSendDay?: Prisma.SortOrder
+  pollCloseDay?: Prisma.SortOrder
+  pollCloseHour?: Prisma.SortOrder
+  pollCloseMinute?: Prisma.SortOrder
+  eventHour?: Prisma.SortOrder
+  eventMinute?: Prisma.SortOrder
+  eventDurationMinutes?: Prisma.SortOrder
+  messageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   guild?: Prisma.GuildOrderByWithRelationInput
-  responses?: Prisma.PollResponseOrderByRelationAggregateInput
+  activeGuild?: Prisma.GuildOrderByWithRelationInput
+  participants?: Prisma.PollParticipantOrderByRelationAggregateInput
 }
 
 export type PollWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  activeGuildId?: string
+  messageId?: string
+  guildId_cycleKey?: Prisma.PollGuildIdCycleKeyCompoundUniqueInput
   AND?: Prisma.PollWhereInput | Prisma.PollWhereInput[]
   OR?: Prisma.PollWhereInput[]
   NOT?: Prisma.PollWhereInput | Prisma.PollWhereInput[]
-  status?: Prisma.EnumPollStatusFilter<"Poll"> | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
-  closesAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
-  messageId?: Prisma.StringNullableFilter<"Poll"> | string | null
   guildId?: Prisma.StringFilter<"Poll"> | string
+  cycleKey?: Prisma.StringFilter<"Poll"> | string
+  status?: Prisma.EnumPollStatusFilter<"Poll"> | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
+  candidateDates?: Prisma.StringNullableListFilter<"Poll">
+  pollChannelId?: Prisma.StringFilter<"Poll"> | string
+  resultChannelId?: Prisma.StringFilter<"Poll"> | string
+  eventVoiceChannelId?: Prisma.StringFilter<"Poll"> | string
+  timezone?: Prisma.StringFilter<"Poll"> | string
+  pollSendDay?: Prisma.IntFilter<"Poll"> | number
+  pollCloseDay?: Prisma.IntFilter<"Poll"> | number
+  pollCloseHour?: Prisma.IntFilter<"Poll"> | number
+  pollCloseMinute?: Prisma.IntFilter<"Poll"> | number
+  eventHour?: Prisma.IntFilter<"Poll"> | number
+  eventMinute?: Prisma.IntFilter<"Poll"> | number
+  eventDurationMinutes?: Prisma.IntFilter<"Poll"> | number
+  sentAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
   guild?: Prisma.XOR<Prisma.GuildScalarRelationFilter, Prisma.GuildWhereInput>
-  responses?: Prisma.PollResponseListRelationFilter
-}, "id">
+  activeGuild?: Prisma.XOR<Prisma.GuildNullableScalarRelationFilter, Prisma.GuildWhereInput> | null
+  participants?: Prisma.PollParticipantListRelationFilter
+}, "id" | "activeGuildId" | "messageId" | "guildId_cycleKey">
 
 export type PollOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  sentAt?: Prisma.SortOrder
-  closesAt?: Prisma.SortOrder
-  messageId?: Prisma.SortOrderInput | Prisma.SortOrder
   guildId?: Prisma.SortOrder
+  activeGuildId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cycleKey?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  closesAt?: Prisma.SortOrder
+  candidateDates?: Prisma.SortOrder
+  pollChannelId?: Prisma.SortOrder
+  resultChannelId?: Prisma.SortOrder
+  eventVoiceChannelId?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  pollSendDay?: Prisma.SortOrder
+  pollCloseDay?: Prisma.SortOrder
+  pollCloseHour?: Prisma.SortOrder
+  pollCloseMinute?: Prisma.SortOrder
+  eventHour?: Prisma.SortOrder
+  eventMinute?: Prisma.SortOrder
+  eventDurationMinutes?: Prisma.SortOrder
+  messageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PollCountOrderByAggregateInput
+  _avg?: Prisma.PollAvgOrderByAggregateInput
   _max?: Prisma.PollMaxOrderByAggregateInput
   _min?: Prisma.PollMinOrderByAggregateInput
+  _sum?: Prisma.PollSumOrderByAggregateInput
 }
 
 export type PollScalarWhereWithAggregatesInput = {
@@ -257,91 +471,202 @@ export type PollScalarWhereWithAggregatesInput = {
   OR?: Prisma.PollScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PollScalarWhereWithAggregatesInput | Prisma.PollScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Poll"> | string
-  status?: Prisma.EnumPollStatusWithAggregatesFilter<"Poll"> | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeWithAggregatesFilter<"Poll"> | Date | string
-  closesAt?: Prisma.DateTimeWithAggregatesFilter<"Poll"> | Date | string
-  messageId?: Prisma.StringNullableWithAggregatesFilter<"Poll"> | string | null
   guildId?: Prisma.StringWithAggregatesFilter<"Poll"> | string
+  activeGuildId?: Prisma.StringNullableWithAggregatesFilter<"Poll"> | string | null
+  cycleKey?: Prisma.StringWithAggregatesFilter<"Poll"> | string
+  status?: Prisma.EnumPollStatusWithAggregatesFilter<"Poll"> | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeWithAggregatesFilter<"Poll"> | Date | string
+  candidateDates?: Prisma.StringNullableListFilter<"Poll">
+  pollChannelId?: Prisma.StringWithAggregatesFilter<"Poll"> | string
+  resultChannelId?: Prisma.StringWithAggregatesFilter<"Poll"> | string
+  eventVoiceChannelId?: Prisma.StringWithAggregatesFilter<"Poll"> | string
+  timezone?: Prisma.StringWithAggregatesFilter<"Poll"> | string
+  pollSendDay?: Prisma.IntWithAggregatesFilter<"Poll"> | number
+  pollCloseDay?: Prisma.IntWithAggregatesFilter<"Poll"> | number
+  pollCloseHour?: Prisma.IntWithAggregatesFilter<"Poll"> | number
+  pollCloseMinute?: Prisma.IntWithAggregatesFilter<"Poll"> | number
+  eventHour?: Prisma.IntWithAggregatesFilter<"Poll"> | number
+  eventMinute?: Prisma.IntWithAggregatesFilter<"Poll"> | number
+  eventDurationMinutes?: Prisma.IntWithAggregatesFilter<"Poll"> | number
+  messageId?: Prisma.StringNullableWithAggregatesFilter<"Poll"> | string | null
+  sentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Poll"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Poll"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Poll"> | Date | string
 }
 
 export type PollCreateInput = {
   id?: string
-  status: $Enums.PollStatus
-  sentAt?: Date | string
+  cycleKey: string
+  status?: $Enums.PollStatus
   closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
   messageId?: string | null
+  sentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   guild: Prisma.GuildCreateNestedOneWithoutPollsInput
-  responses?: Prisma.PollResponseCreateNestedManyWithoutPollInput
+  activeGuild?: Prisma.GuildCreateNestedOneWithoutActivePollInput
+  participants?: Prisma.PollParticipantCreateNestedManyWithoutPollInput
 }
 
 export type PollUncheckedCreateInput = {
   id?: string
-  status: $Enums.PollStatus
-  sentAt?: Date | string
-  closesAt: Date | string
-  messageId?: string | null
   guildId: string
+  activeGuildId?: string | null
+  cycleKey: string
+  status?: $Enums.PollStatus
+  closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
+  messageId?: string | null
+  sentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  responses?: Prisma.PollResponseUncheckedCreateNestedManyWithoutPollInput
+  participants?: Prisma.PollParticipantUncheckedCreateNestedManyWithoutPollInput
 }
 
 export type PollUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   guild?: Prisma.GuildUpdateOneRequiredWithoutPollsNestedInput
-  responses?: Prisma.PollResponseUpdateManyWithoutPollNestedInput
+  activeGuild?: Prisma.GuildUpdateOneWithoutActivePollNestedInput
+  participants?: Prisma.PollParticipantUpdateManyWithoutPollNestedInput
 }
 
 export type PollUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  activeGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  responses?: Prisma.PollResponseUncheckedUpdateManyWithoutPollNestedInput
+  participants?: Prisma.PollParticipantUncheckedUpdateManyWithoutPollNestedInput
 }
 
 export type PollCreateManyInput = {
   id?: string
-  status: $Enums.PollStatus
-  sentAt?: Date | string
-  closesAt: Date | string
-  messageId?: string | null
   guildId: string
+  activeGuildId?: string | null
+  cycleKey: string
+  status?: $Enums.PollStatus
+  closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
+  messageId?: string | null
+  sentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PollUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PollUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  activeGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,41 +677,119 @@ export type PollListRelationFilter = {
   none?: Prisma.PollWhereInput
 }
 
+export type PollNullableScalarRelationFilter = {
+  is?: Prisma.PollWhereInput | null
+  isNot?: Prisma.PollWhereInput | null
+}
+
 export type PollOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
+export type PollGuildIdCycleKeyCompoundUniqueInput = {
+  guildId: string
+  cycleKey: string
+}
+
 export type PollCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  sentAt?: Prisma.SortOrder
-  closesAt?: Prisma.SortOrder
-  messageId?: Prisma.SortOrder
   guildId?: Prisma.SortOrder
+  activeGuildId?: Prisma.SortOrder
+  cycleKey?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  closesAt?: Prisma.SortOrder
+  candidateDates?: Prisma.SortOrder
+  pollChannelId?: Prisma.SortOrder
+  resultChannelId?: Prisma.SortOrder
+  eventVoiceChannelId?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  pollSendDay?: Prisma.SortOrder
+  pollCloseDay?: Prisma.SortOrder
+  pollCloseHour?: Prisma.SortOrder
+  pollCloseMinute?: Prisma.SortOrder
+  eventHour?: Prisma.SortOrder
+  eventMinute?: Prisma.SortOrder
+  eventDurationMinutes?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
+export type PollAvgOrderByAggregateInput = {
+  pollSendDay?: Prisma.SortOrder
+  pollCloseDay?: Prisma.SortOrder
+  pollCloseHour?: Prisma.SortOrder
+  pollCloseMinute?: Prisma.SortOrder
+  eventHour?: Prisma.SortOrder
+  eventMinute?: Prisma.SortOrder
+  eventDurationMinutes?: Prisma.SortOrder
+}
+
 export type PollMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  sentAt?: Prisma.SortOrder
-  closesAt?: Prisma.SortOrder
-  messageId?: Prisma.SortOrder
   guildId?: Prisma.SortOrder
+  activeGuildId?: Prisma.SortOrder
+  cycleKey?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  closesAt?: Prisma.SortOrder
+  pollChannelId?: Prisma.SortOrder
+  resultChannelId?: Prisma.SortOrder
+  eventVoiceChannelId?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  pollSendDay?: Prisma.SortOrder
+  pollCloseDay?: Prisma.SortOrder
+  pollCloseHour?: Prisma.SortOrder
+  pollCloseMinute?: Prisma.SortOrder
+  eventHour?: Prisma.SortOrder
+  eventMinute?: Prisma.SortOrder
+  eventDurationMinutes?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type PollMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  sentAt?: Prisma.SortOrder
-  closesAt?: Prisma.SortOrder
-  messageId?: Prisma.SortOrder
   guildId?: Prisma.SortOrder
+  activeGuildId?: Prisma.SortOrder
+  cycleKey?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  closesAt?: Prisma.SortOrder
+  pollChannelId?: Prisma.SortOrder
+  resultChannelId?: Prisma.SortOrder
+  eventVoiceChannelId?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  pollSendDay?: Prisma.SortOrder
+  pollCloseDay?: Prisma.SortOrder
+  pollCloseHour?: Prisma.SortOrder
+  pollCloseMinute?: Prisma.SortOrder
+  eventHour?: Prisma.SortOrder
+  eventMinute?: Prisma.SortOrder
+  eventDurationMinutes?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type PollSumOrderByAggregateInput = {
+  pollSendDay?: Prisma.SortOrder
+  pollCloseDay?: Prisma.SortOrder
+  pollCloseHour?: Prisma.SortOrder
+  pollCloseMinute?: Prisma.SortOrder
+  eventHour?: Prisma.SortOrder
+  eventMinute?: Prisma.SortOrder
+  eventDurationMinutes?: Prisma.SortOrder
 }
 
 export type PollScalarRelationFilter = {
@@ -401,11 +804,23 @@ export type PollCreateNestedManyWithoutGuildInput = {
   connect?: Prisma.PollWhereUniqueInput | Prisma.PollWhereUniqueInput[]
 }
 
+export type PollCreateNestedOneWithoutActiveGuildInput = {
+  create?: Prisma.XOR<Prisma.PollCreateWithoutActiveGuildInput, Prisma.PollUncheckedCreateWithoutActiveGuildInput>
+  connectOrCreate?: Prisma.PollCreateOrConnectWithoutActiveGuildInput
+  connect?: Prisma.PollWhereUniqueInput
+}
+
 export type PollUncheckedCreateNestedManyWithoutGuildInput = {
   create?: Prisma.XOR<Prisma.PollCreateWithoutGuildInput, Prisma.PollUncheckedCreateWithoutGuildInput> | Prisma.PollCreateWithoutGuildInput[] | Prisma.PollUncheckedCreateWithoutGuildInput[]
   connectOrCreate?: Prisma.PollCreateOrConnectWithoutGuildInput | Prisma.PollCreateOrConnectWithoutGuildInput[]
   createMany?: Prisma.PollCreateManyGuildInputEnvelope
   connect?: Prisma.PollWhereUniqueInput | Prisma.PollWhereUniqueInput[]
+}
+
+export type PollUncheckedCreateNestedOneWithoutActiveGuildInput = {
+  create?: Prisma.XOR<Prisma.PollCreateWithoutActiveGuildInput, Prisma.PollUncheckedCreateWithoutActiveGuildInput>
+  connectOrCreate?: Prisma.PollCreateOrConnectWithoutActiveGuildInput
+  connect?: Prisma.PollWhereUniqueInput
 }
 
 export type PollUpdateManyWithoutGuildNestedInput = {
@@ -422,6 +837,16 @@ export type PollUpdateManyWithoutGuildNestedInput = {
   deleteMany?: Prisma.PollScalarWhereInput | Prisma.PollScalarWhereInput[]
 }
 
+export type PollUpdateOneWithoutActiveGuildNestedInput = {
+  create?: Prisma.XOR<Prisma.PollCreateWithoutActiveGuildInput, Prisma.PollUncheckedCreateWithoutActiveGuildInput>
+  connectOrCreate?: Prisma.PollCreateOrConnectWithoutActiveGuildInput
+  upsert?: Prisma.PollUpsertWithoutActiveGuildInput
+  disconnect?: Prisma.PollWhereInput | boolean
+  delete?: Prisma.PollWhereInput | boolean
+  connect?: Prisma.PollWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PollUpdateToOneWithWhereWithoutActiveGuildInput, Prisma.PollUpdateWithoutActiveGuildInput>, Prisma.PollUncheckedUpdateWithoutActiveGuildInput>
+}
+
 export type PollUncheckedUpdateManyWithoutGuildNestedInput = {
   create?: Prisma.XOR<Prisma.PollCreateWithoutGuildInput, Prisma.PollUncheckedCreateWithoutGuildInput> | Prisma.PollCreateWithoutGuildInput[] | Prisma.PollUncheckedCreateWithoutGuildInput[]
   connectOrCreate?: Prisma.PollCreateOrConnectWithoutGuildInput | Prisma.PollCreateOrConnectWithoutGuildInput[]
@@ -436,44 +861,95 @@ export type PollUncheckedUpdateManyWithoutGuildNestedInput = {
   deleteMany?: Prisma.PollScalarWhereInput | Prisma.PollScalarWhereInput[]
 }
 
+export type PollUncheckedUpdateOneWithoutActiveGuildNestedInput = {
+  create?: Prisma.XOR<Prisma.PollCreateWithoutActiveGuildInput, Prisma.PollUncheckedCreateWithoutActiveGuildInput>
+  connectOrCreate?: Prisma.PollCreateOrConnectWithoutActiveGuildInput
+  upsert?: Prisma.PollUpsertWithoutActiveGuildInput
+  disconnect?: Prisma.PollWhereInput | boolean
+  delete?: Prisma.PollWhereInput | boolean
+  connect?: Prisma.PollWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PollUpdateToOneWithWhereWithoutActiveGuildInput, Prisma.PollUpdateWithoutActiveGuildInput>, Prisma.PollUncheckedUpdateWithoutActiveGuildInput>
+}
+
+export type PollCreatecandidateDatesInput = {
+  set: string[]
+}
+
 export type EnumPollStatusFieldUpdateOperationsInput = {
   set?: $Enums.PollStatus
 }
 
-export type PollCreateNestedOneWithoutResponsesInput = {
-  create?: Prisma.XOR<Prisma.PollCreateWithoutResponsesInput, Prisma.PollUncheckedCreateWithoutResponsesInput>
-  connectOrCreate?: Prisma.PollCreateOrConnectWithoutResponsesInput
+export type PollUpdatecandidateDatesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type PollCreateNestedOneWithoutParticipantsInput = {
+  create?: Prisma.XOR<Prisma.PollCreateWithoutParticipantsInput, Prisma.PollUncheckedCreateWithoutParticipantsInput>
+  connectOrCreate?: Prisma.PollCreateOrConnectWithoutParticipantsInput
   connect?: Prisma.PollWhereUniqueInput
 }
 
-export type PollUpdateOneRequiredWithoutResponsesNestedInput = {
-  create?: Prisma.XOR<Prisma.PollCreateWithoutResponsesInput, Prisma.PollUncheckedCreateWithoutResponsesInput>
-  connectOrCreate?: Prisma.PollCreateOrConnectWithoutResponsesInput
-  upsert?: Prisma.PollUpsertWithoutResponsesInput
+export type PollUpdateOneRequiredWithoutParticipantsNestedInput = {
+  create?: Prisma.XOR<Prisma.PollCreateWithoutParticipantsInput, Prisma.PollUncheckedCreateWithoutParticipantsInput>
+  connectOrCreate?: Prisma.PollCreateOrConnectWithoutParticipantsInput
+  upsert?: Prisma.PollUpsertWithoutParticipantsInput
   connect?: Prisma.PollWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PollUpdateToOneWithWhereWithoutResponsesInput, Prisma.PollUpdateWithoutResponsesInput>, Prisma.PollUncheckedUpdateWithoutResponsesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PollUpdateToOneWithWhereWithoutParticipantsInput, Prisma.PollUpdateWithoutParticipantsInput>, Prisma.PollUncheckedUpdateWithoutParticipantsInput>
 }
 
 export type PollCreateWithoutGuildInput = {
   id?: string
-  status: $Enums.PollStatus
-  sentAt?: Date | string
+  cycleKey: string
+  status?: $Enums.PollStatus
   closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
   messageId?: string | null
+  sentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  responses?: Prisma.PollResponseCreateNestedManyWithoutPollInput
+  activeGuild?: Prisma.GuildCreateNestedOneWithoutActivePollInput
+  participants?: Prisma.PollParticipantCreateNestedManyWithoutPollInput
 }
 
 export type PollUncheckedCreateWithoutGuildInput = {
   id?: string
-  status: $Enums.PollStatus
-  sentAt?: Date | string
+  activeGuildId?: string | null
+  cycleKey: string
+  status?: $Enums.PollStatus
   closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
   messageId?: string | null
+  sentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  responses?: Prisma.PollResponseUncheckedCreateNestedManyWithoutPollInput
+  participants?: Prisma.PollParticipantUncheckedCreateNestedManyWithoutPollInput
 }
 
 export type PollCreateOrConnectWithoutGuildInput = {
@@ -484,6 +960,61 @@ export type PollCreateOrConnectWithoutGuildInput = {
 export type PollCreateManyGuildInputEnvelope = {
   data: Prisma.PollCreateManyGuildInput | Prisma.PollCreateManyGuildInput[]
   skipDuplicates?: boolean
+}
+
+export type PollCreateWithoutActiveGuildInput = {
+  id?: string
+  cycleKey: string
+  status?: $Enums.PollStatus
+  closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
+  messageId?: string | null
+  sentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  guild: Prisma.GuildCreateNestedOneWithoutPollsInput
+  participants?: Prisma.PollParticipantCreateNestedManyWithoutPollInput
+}
+
+export type PollUncheckedCreateWithoutActiveGuildInput = {
+  id?: string
+  guildId: string
+  cycleKey: string
+  status?: $Enums.PollStatus
+  closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
+  messageId?: string | null
+  sentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  participants?: Prisma.PollParticipantUncheckedCreateNestedManyWithoutPollInput
+}
+
+export type PollCreateOrConnectWithoutActiveGuildInput = {
+  where: Prisma.PollWhereUniqueInput
+  create: Prisma.XOR<Prisma.PollCreateWithoutActiveGuildInput, Prisma.PollUncheckedCreateWithoutActiveGuildInput>
 }
 
 export type PollUpsertWithWhereUniqueWithoutGuildInput = {
@@ -507,113 +1038,300 @@ export type PollScalarWhereInput = {
   OR?: Prisma.PollScalarWhereInput[]
   NOT?: Prisma.PollScalarWhereInput | Prisma.PollScalarWhereInput[]
   id?: Prisma.StringFilter<"Poll"> | string
-  status?: Prisma.EnumPollStatusFilter<"Poll"> | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
-  closesAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
-  messageId?: Prisma.StringNullableFilter<"Poll"> | string | null
   guildId?: Prisma.StringFilter<"Poll"> | string
+  activeGuildId?: Prisma.StringNullableFilter<"Poll"> | string | null
+  cycleKey?: Prisma.StringFilter<"Poll"> | string
+  status?: Prisma.EnumPollStatusFilter<"Poll"> | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
+  candidateDates?: Prisma.StringNullableListFilter<"Poll">
+  pollChannelId?: Prisma.StringFilter<"Poll"> | string
+  resultChannelId?: Prisma.StringFilter<"Poll"> | string
+  eventVoiceChannelId?: Prisma.StringFilter<"Poll"> | string
+  timezone?: Prisma.StringFilter<"Poll"> | string
+  pollSendDay?: Prisma.IntFilter<"Poll"> | number
+  pollCloseDay?: Prisma.IntFilter<"Poll"> | number
+  pollCloseHour?: Prisma.IntFilter<"Poll"> | number
+  pollCloseMinute?: Prisma.IntFilter<"Poll"> | number
+  eventHour?: Prisma.IntFilter<"Poll"> | number
+  eventMinute?: Prisma.IntFilter<"Poll"> | number
+  eventDurationMinutes?: Prisma.IntFilter<"Poll"> | number
+  messageId?: Prisma.StringNullableFilter<"Poll"> | string | null
+  sentAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Poll"> | Date | string
 }
 
-export type PollCreateWithoutResponsesInput = {
-  id?: string
-  status: $Enums.PollStatus
-  sentAt?: Date | string
-  closesAt: Date | string
-  messageId?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  guild: Prisma.GuildCreateNestedOneWithoutPollsInput
-}
-
-export type PollUncheckedCreateWithoutResponsesInput = {
-  id?: string
-  status: $Enums.PollStatus
-  sentAt?: Date | string
-  closesAt: Date | string
-  messageId?: string | null
-  guildId: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type PollCreateOrConnectWithoutResponsesInput = {
-  where: Prisma.PollWhereUniqueInput
-  create: Prisma.XOR<Prisma.PollCreateWithoutResponsesInput, Prisma.PollUncheckedCreateWithoutResponsesInput>
-}
-
-export type PollUpsertWithoutResponsesInput = {
-  update: Prisma.XOR<Prisma.PollUpdateWithoutResponsesInput, Prisma.PollUncheckedUpdateWithoutResponsesInput>
-  create: Prisma.XOR<Prisma.PollCreateWithoutResponsesInput, Prisma.PollUncheckedCreateWithoutResponsesInput>
+export type PollUpsertWithoutActiveGuildInput = {
+  update: Prisma.XOR<Prisma.PollUpdateWithoutActiveGuildInput, Prisma.PollUncheckedUpdateWithoutActiveGuildInput>
+  create: Prisma.XOR<Prisma.PollCreateWithoutActiveGuildInput, Prisma.PollUncheckedCreateWithoutActiveGuildInput>
   where?: Prisma.PollWhereInput
 }
 
-export type PollUpdateToOneWithWhereWithoutResponsesInput = {
+export type PollUpdateToOneWithWhereWithoutActiveGuildInput = {
   where?: Prisma.PollWhereInput
-  data: Prisma.XOR<Prisma.PollUpdateWithoutResponsesInput, Prisma.PollUncheckedUpdateWithoutResponsesInput>
+  data: Prisma.XOR<Prisma.PollUpdateWithoutActiveGuildInput, Prisma.PollUncheckedUpdateWithoutActiveGuildInput>
 }
 
-export type PollUpdateWithoutResponsesInput = {
+export type PollUpdateWithoutActiveGuildInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   guild?: Prisma.GuildUpdateOneRequiredWithoutPollsNestedInput
+  participants?: Prisma.PollParticipantUpdateManyWithoutPollNestedInput
 }
 
-export type PollUncheckedUpdateWithoutResponsesInput = {
+export type PollUncheckedUpdateWithoutActiveGuildInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  participants?: Prisma.PollParticipantUncheckedUpdateManyWithoutPollNestedInput
+}
+
+export type PollCreateWithoutParticipantsInput = {
+  id?: string
+  cycleKey: string
+  status?: $Enums.PollStatus
+  closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
+  messageId?: string | null
+  sentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  guild: Prisma.GuildCreateNestedOneWithoutPollsInput
+  activeGuild?: Prisma.GuildCreateNestedOneWithoutActivePollInput
+}
+
+export type PollUncheckedCreateWithoutParticipantsInput = {
+  id?: string
+  guildId: string
+  activeGuildId?: string | null
+  cycleKey: string
+  status?: $Enums.PollStatus
+  closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
+  messageId?: string | null
+  sentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PollCreateOrConnectWithoutParticipantsInput = {
+  where: Prisma.PollWhereUniqueInput
+  create: Prisma.XOR<Prisma.PollCreateWithoutParticipantsInput, Prisma.PollUncheckedCreateWithoutParticipantsInput>
+}
+
+export type PollUpsertWithoutParticipantsInput = {
+  update: Prisma.XOR<Prisma.PollUpdateWithoutParticipantsInput, Prisma.PollUncheckedUpdateWithoutParticipantsInput>
+  create: Prisma.XOR<Prisma.PollCreateWithoutParticipantsInput, Prisma.PollUncheckedCreateWithoutParticipantsInput>
+  where?: Prisma.PollWhereInput
+}
+
+export type PollUpdateToOneWithWhereWithoutParticipantsInput = {
+  where?: Prisma.PollWhereInput
+  data: Prisma.XOR<Prisma.PollUpdateWithoutParticipantsInput, Prisma.PollUncheckedUpdateWithoutParticipantsInput>
+}
+
+export type PollUpdateWithoutParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guild?: Prisma.GuildUpdateOneRequiredWithoutPollsNestedInput
+  activeGuild?: Prisma.GuildUpdateOneWithoutActivePollNestedInput
+}
+
+export type PollUncheckedUpdateWithoutParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  activeGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
+  closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PollCreateManyGuildInput = {
   id?: string
-  status: $Enums.PollStatus
-  sentAt?: Date | string
+  activeGuildId?: string | null
+  cycleKey: string
+  status?: $Enums.PollStatus
   closesAt: Date | string
+  candidateDates?: Prisma.PollCreatecandidateDatesInput | string[]
+  pollChannelId: string
+  resultChannelId: string
+  eventVoiceChannelId: string
+  timezone: string
+  pollSendDay: number
+  pollCloseDay: number
+  pollCloseHour: number
+  pollCloseMinute: number
+  eventHour: number
+  eventMinute: number
+  eventDurationMinutes: number
   messageId?: string | null
+  sentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PollUpdateWithoutGuildInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  responses?: Prisma.PollResponseUpdateManyWithoutPollNestedInput
+  activeGuild?: Prisma.GuildUpdateOneWithoutActivePollNestedInput
+  participants?: Prisma.PollParticipantUpdateManyWithoutPollNestedInput
 }
 
 export type PollUncheckedUpdateWithoutGuildInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  activeGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  responses?: Prisma.PollResponseUncheckedUpdateManyWithoutPollNestedInput
+  participants?: Prisma.PollParticipantUncheckedUpdateManyWithoutPollNestedInput
 }
 
 export type PollUncheckedUpdateManyWithoutGuildInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  activeGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cycleKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPollStatusFieldUpdateOperationsInput | $Enums.PollStatus
-  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closesAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateDates?: Prisma.PollUpdatecandidateDatesInput | string[]
+  pollChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  resultChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  eventVoiceChannelId?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  pollSendDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseDay?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseHour?: Prisma.IntFieldUpdateOperationsInput | number
+  pollCloseMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventHour?: Prisma.IntFieldUpdateOperationsInput | number
+  eventMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -624,11 +1342,11 @@ export type PollUncheckedUpdateManyWithoutGuildInput = {
  */
 
 export type PollCountOutputType = {
-  responses: number
+  participants: number
 }
 
 export type PollCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  responses?: boolean | PollCountOutputTypeCountResponsesArgs
+  participants?: boolean | PollCountOutputTypeCountParticipantsArgs
 }
 
 /**
@@ -644,86 +1362,163 @@ export type PollCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * PollCountOutputType without action
  */
-export type PollCountOutputTypeCountResponsesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PollResponseWhereInput
+export type PollCountOutputTypeCountParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PollParticipantWhereInput
 }
 
 
 export type PollSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  status?: boolean
-  sentAt?: boolean
-  closesAt?: boolean
-  messageId?: boolean
   guildId?: boolean
+  activeGuildId?: boolean
+  cycleKey?: boolean
+  status?: boolean
+  closesAt?: boolean
+  candidateDates?: boolean
+  pollChannelId?: boolean
+  resultChannelId?: boolean
+  eventVoiceChannelId?: boolean
+  timezone?: boolean
+  pollSendDay?: boolean
+  pollCloseDay?: boolean
+  pollCloseHour?: boolean
+  pollCloseMinute?: boolean
+  eventHour?: boolean
+  eventMinute?: boolean
+  eventDurationMinutes?: boolean
+  messageId?: boolean
+  sentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   guild?: boolean | Prisma.GuildDefaultArgs<ExtArgs>
-  responses?: boolean | Prisma.Poll$responsesArgs<ExtArgs>
+  activeGuild?: boolean | Prisma.Poll$activeGuildArgs<ExtArgs>
+  participants?: boolean | Prisma.Poll$participantsArgs<ExtArgs>
   _count?: boolean | Prisma.PollCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["poll"]>
 
 export type PollSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  status?: boolean
-  sentAt?: boolean
-  closesAt?: boolean
-  messageId?: boolean
   guildId?: boolean
+  activeGuildId?: boolean
+  cycleKey?: boolean
+  status?: boolean
+  closesAt?: boolean
+  candidateDates?: boolean
+  pollChannelId?: boolean
+  resultChannelId?: boolean
+  eventVoiceChannelId?: boolean
+  timezone?: boolean
+  pollSendDay?: boolean
+  pollCloseDay?: boolean
+  pollCloseHour?: boolean
+  pollCloseMinute?: boolean
+  eventHour?: boolean
+  eventMinute?: boolean
+  eventDurationMinutes?: boolean
+  messageId?: boolean
+  sentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   guild?: boolean | Prisma.GuildDefaultArgs<ExtArgs>
+  activeGuild?: boolean | Prisma.Poll$activeGuildArgs<ExtArgs>
 }, ExtArgs["result"]["poll"]>
 
 export type PollSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  status?: boolean
-  sentAt?: boolean
-  closesAt?: boolean
-  messageId?: boolean
   guildId?: boolean
+  activeGuildId?: boolean
+  cycleKey?: boolean
+  status?: boolean
+  closesAt?: boolean
+  candidateDates?: boolean
+  pollChannelId?: boolean
+  resultChannelId?: boolean
+  eventVoiceChannelId?: boolean
+  timezone?: boolean
+  pollSendDay?: boolean
+  pollCloseDay?: boolean
+  pollCloseHour?: boolean
+  pollCloseMinute?: boolean
+  eventHour?: boolean
+  eventMinute?: boolean
+  eventDurationMinutes?: boolean
+  messageId?: boolean
+  sentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   guild?: boolean | Prisma.GuildDefaultArgs<ExtArgs>
+  activeGuild?: boolean | Prisma.Poll$activeGuildArgs<ExtArgs>
 }, ExtArgs["result"]["poll"]>
 
 export type PollSelectScalar = {
   id?: boolean
-  status?: boolean
-  sentAt?: boolean
-  closesAt?: boolean
-  messageId?: boolean
   guildId?: boolean
+  activeGuildId?: boolean
+  cycleKey?: boolean
+  status?: boolean
+  closesAt?: boolean
+  candidateDates?: boolean
+  pollChannelId?: boolean
+  resultChannelId?: boolean
+  eventVoiceChannelId?: boolean
+  timezone?: boolean
+  pollSendDay?: boolean
+  pollCloseDay?: boolean
+  pollCloseHour?: boolean
+  pollCloseMinute?: boolean
+  eventHour?: boolean
+  eventMinute?: boolean
+  eventDurationMinutes?: boolean
+  messageId?: boolean
+  sentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PollOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "status" | "sentAt" | "closesAt" | "messageId" | "guildId" | "createdAt" | "updatedAt", ExtArgs["result"]["poll"]>
+export type PollOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "guildId" | "activeGuildId" | "cycleKey" | "status" | "closesAt" | "candidateDates" | "pollChannelId" | "resultChannelId" | "eventVoiceChannelId" | "timezone" | "pollSendDay" | "pollCloseDay" | "pollCloseHour" | "pollCloseMinute" | "eventHour" | "eventMinute" | "eventDurationMinutes" | "messageId" | "sentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["poll"]>
 export type PollInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   guild?: boolean | Prisma.GuildDefaultArgs<ExtArgs>
-  responses?: boolean | Prisma.Poll$responsesArgs<ExtArgs>
+  activeGuild?: boolean | Prisma.Poll$activeGuildArgs<ExtArgs>
+  participants?: boolean | Prisma.Poll$participantsArgs<ExtArgs>
   _count?: boolean | Prisma.PollCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PollIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   guild?: boolean | Prisma.GuildDefaultArgs<ExtArgs>
+  activeGuild?: boolean | Prisma.Poll$activeGuildArgs<ExtArgs>
 }
 export type PollIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   guild?: boolean | Prisma.GuildDefaultArgs<ExtArgs>
+  activeGuild?: boolean | Prisma.Poll$activeGuildArgs<ExtArgs>
 }
 
 export type $PollPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Poll"
   objects: {
     guild: Prisma.$GuildPayload<ExtArgs>
-    responses: Prisma.$PollResponsePayload<ExtArgs>[]
+    activeGuild: Prisma.$GuildPayload<ExtArgs> | null
+    participants: Prisma.$PollParticipantPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    status: $Enums.PollStatus
-    sentAt: Date
-    closesAt: Date
-    messageId: string | null
     guildId: string
+    activeGuildId: string | null
+    cycleKey: string
+    status: $Enums.PollStatus
+    closesAt: Date
+    candidateDates: string[]
+    pollChannelId: string
+    resultChannelId: string
+    eventVoiceChannelId: string
+    timezone: string
+    pollSendDay: number
+    pollCloseDay: number
+    pollCloseHour: number
+    pollCloseMinute: number
+    eventHour: number
+    eventMinute: number
+    eventDurationMinutes: number
+    messageId: string | null
+    sentAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["poll"]>
@@ -1121,7 +1916,8 @@ readonly fields: PollFieldRefs;
 export interface Prisma__PollClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   guild<T extends Prisma.GuildDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GuildDefaultArgs<ExtArgs>>): Prisma.Prisma__GuildClient<runtime.Types.Result.GetResult<Prisma.$GuildPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  responses<T extends Prisma.Poll$responsesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Poll$responsesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PollResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activeGuild<T extends Prisma.Poll$activeGuildArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Poll$activeGuildArgs<ExtArgs>>): Prisma.Prisma__GuildClient<runtime.Types.Result.GetResult<Prisma.$GuildPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  participants<T extends Prisma.Poll$participantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Poll$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PollParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1152,11 +1948,25 @@ export interface Prisma__PollClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface PollFieldRefs {
   readonly id: Prisma.FieldRef<"Poll", 'String'>
-  readonly status: Prisma.FieldRef<"Poll", 'PollStatus'>
-  readonly sentAt: Prisma.FieldRef<"Poll", 'DateTime'>
-  readonly closesAt: Prisma.FieldRef<"Poll", 'DateTime'>
-  readonly messageId: Prisma.FieldRef<"Poll", 'String'>
   readonly guildId: Prisma.FieldRef<"Poll", 'String'>
+  readonly activeGuildId: Prisma.FieldRef<"Poll", 'String'>
+  readonly cycleKey: Prisma.FieldRef<"Poll", 'String'>
+  readonly status: Prisma.FieldRef<"Poll", 'PollStatus'>
+  readonly closesAt: Prisma.FieldRef<"Poll", 'DateTime'>
+  readonly candidateDates: Prisma.FieldRef<"Poll", 'String[]'>
+  readonly pollChannelId: Prisma.FieldRef<"Poll", 'String'>
+  readonly resultChannelId: Prisma.FieldRef<"Poll", 'String'>
+  readonly eventVoiceChannelId: Prisma.FieldRef<"Poll", 'String'>
+  readonly timezone: Prisma.FieldRef<"Poll", 'String'>
+  readonly pollSendDay: Prisma.FieldRef<"Poll", 'Int'>
+  readonly pollCloseDay: Prisma.FieldRef<"Poll", 'Int'>
+  readonly pollCloseHour: Prisma.FieldRef<"Poll", 'Int'>
+  readonly pollCloseMinute: Prisma.FieldRef<"Poll", 'Int'>
+  readonly eventHour: Prisma.FieldRef<"Poll", 'Int'>
+  readonly eventMinute: Prisma.FieldRef<"Poll", 'Int'>
+  readonly eventDurationMinutes: Prisma.FieldRef<"Poll", 'Int'>
+  readonly messageId: Prisma.FieldRef<"Poll", 'String'>
+  readonly sentAt: Prisma.FieldRef<"Poll", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Poll", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Poll", 'DateTime'>
 }
@@ -1555,27 +2365,46 @@ export type PollDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Poll.responses
+ * Poll.activeGuild
  */
-export type Poll$responsesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Poll$activeGuildArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the PollResponse
+   * Select specific fields to fetch from the Guild
    */
-  select?: Prisma.PollResponseSelect<ExtArgs> | null
+  select?: Prisma.GuildSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the PollResponse
+   * Omit specific fields from the Guild
    */
-  omit?: Prisma.PollResponseOmit<ExtArgs> | null
+  omit?: Prisma.GuildOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.PollResponseInclude<ExtArgs> | null
-  where?: Prisma.PollResponseWhereInput
-  orderBy?: Prisma.PollResponseOrderByWithRelationInput | Prisma.PollResponseOrderByWithRelationInput[]
-  cursor?: Prisma.PollResponseWhereUniqueInput
+  include?: Prisma.GuildInclude<ExtArgs> | null
+  where?: Prisma.GuildWhereInput
+}
+
+/**
+ * Poll.participants
+ */
+export type Poll$participantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PollParticipant
+   */
+  select?: Prisma.PollParticipantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PollParticipant
+   */
+  omit?: Prisma.PollParticipantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PollParticipantInclude<ExtArgs> | null
+  where?: Prisma.PollParticipantWhereInput
+  orderBy?: Prisma.PollParticipantOrderByWithRelationInput | Prisma.PollParticipantOrderByWithRelationInput[]
+  cursor?: Prisma.PollParticipantWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.PollResponseScalarFieldEnum | Prisma.PollResponseScalarFieldEnum[]
+  distinct?: Prisma.PollParticipantScalarFieldEnum | Prisma.PollParticipantScalarFieldEnum[]
 }
 
 /**

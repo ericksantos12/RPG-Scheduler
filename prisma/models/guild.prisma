@@ -6,7 +6,8 @@ model Guild {
 
     scheduleConfig GuildScheduleConfig?
     rosterMembers  RosterMember[]
-    polls           Poll[]
+    polls      Poll[] @relation("GuildPolls")
+    activePoll Poll?  @relation("ActiveGuildPoll")
 
     @@map("guilds")
 }

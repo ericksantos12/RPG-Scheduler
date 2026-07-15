@@ -397,6 +397,7 @@ export const ModelName = {
   Guild: 'Guild',
   GuildScheduleConfig: 'GuildScheduleConfig',
   Poll: 'Poll',
+  PollParticipant: 'PollParticipant',
   PollResponse: 'PollResponse',
   RosterMember: 'RosterMember'
 } as const
@@ -414,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "guild" | "guildScheduleConfig" | "poll" | "pollResponse" | "rosterMember"
+    modelProps: "guild" | "guildScheduleConfig" | "poll" | "pollParticipant" | "pollResponse" | "rosterMember"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -640,6 +641,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PollParticipant: {
+      payload: Prisma.$PollParticipantPayload<ExtArgs>
+      fields: Prisma.PollParticipantFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PollParticipantFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PollParticipantFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>
+        }
+        findFirst: {
+          args: Prisma.PollParticipantFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PollParticipantFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>
+        }
+        findMany: {
+          args: Prisma.PollParticipantFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>[]
+        }
+        create: {
+          args: Prisma.PollParticipantCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>
+        }
+        createMany: {
+          args: Prisma.PollParticipantCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PollParticipantCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>[]
+        }
+        delete: {
+          args: Prisma.PollParticipantDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>
+        }
+        update: {
+          args: Prisma.PollParticipantUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>
+        }
+        deleteMany: {
+          args: Prisma.PollParticipantDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PollParticipantUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PollParticipantUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>[]
+        }
+        upsert: {
+          args: Prisma.PollParticipantUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PollParticipantPayload>
+        }
+        aggregate: {
+          args: Prisma.PollParticipantAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePollParticipant>
+        }
+        groupBy: {
+          args: Prisma.PollParticipantGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PollParticipantGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PollParticipantCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PollParticipantCountAggregateOutputType> | number
+        }
+      }
+    }
     PollResponse: {
       payload: Prisma.$PollResponsePayload<ExtArgs>
       fields: Prisma.PollResponseFieldRefs
@@ -860,11 +935,25 @@ export type GuildScheduleConfigScalarFieldEnum = (typeof GuildScheduleConfigScal
 
 export const PollScalarFieldEnum = {
   id: 'id',
-  status: 'status',
-  sentAt: 'sentAt',
-  closesAt: 'closesAt',
-  messageId: 'messageId',
   guildId: 'guildId',
+  activeGuildId: 'activeGuildId',
+  cycleKey: 'cycleKey',
+  status: 'status',
+  closesAt: 'closesAt',
+  candidateDates: 'candidateDates',
+  pollChannelId: 'pollChannelId',
+  resultChannelId: 'resultChannelId',
+  eventVoiceChannelId: 'eventVoiceChannelId',
+  timezone: 'timezone',
+  pollSendDay: 'pollSendDay',
+  pollCloseDay: 'pollCloseDay',
+  pollCloseHour: 'pollCloseHour',
+  pollCloseMinute: 'pollCloseMinute',
+  eventHour: 'eventHour',
+  eventMinute: 'eventMinute',
+  eventDurationMinutes: 'eventDurationMinutes',
+  messageId: 'messageId',
+  sentAt: 'sentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -872,11 +961,19 @@ export const PollScalarFieldEnum = {
 export type PollScalarFieldEnum = (typeof PollScalarFieldEnum)[keyof typeof PollScalarFieldEnum]
 
 
-export const PollResponseScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  selectedDays: 'selectedDays',
+export const PollParticipantScalarFieldEnum = {
   pollId: 'pollId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type PollParticipantScalarFieldEnum = (typeof PollParticipantScalarFieldEnum)[keyof typeof PollParticipantScalarFieldEnum]
+
+
+export const PollResponseScalarFieldEnum = {
+  pollId: 'pollId',
+  userId: 'userId',
+  selectedDates: 'selectedDates',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1078,6 +1175,7 @@ export type GlobalOmitConfig = {
   guild?: Prisma.GuildOmit
   guildScheduleConfig?: Prisma.GuildScheduleConfigOmit
   poll?: Prisma.PollOmit
+  pollParticipant?: Prisma.PollParticipantOmit
   pollResponse?: Prisma.PollResponseOmit
   rosterMember?: Prisma.RosterMemberOmit
 }

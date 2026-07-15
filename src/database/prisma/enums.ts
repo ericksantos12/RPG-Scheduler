@@ -8,7 +8,9 @@
 * 🟢 You can import this file directly.
 */
 export const PollStatus = {
+  PUBLISHING: 'PUBLISHING',
   OPEN: 'OPEN',
+  PUBLICATION_FAILED: 'PUBLICATION_FAILED',
   CLOSED: 'CLOSED'
 } as const
 

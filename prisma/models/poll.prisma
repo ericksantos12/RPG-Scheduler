@@ -1,42 +1,71 @@
 enum PollStatus {
+    PUBLISHING
     OPEN
+    PUBLICATION_FAILED
     CLOSED
 
     @@map("poll_status")
 }
 
 model Poll {
-    id     String @id @default(cuid())
-    status PollStatus
+    id            String     @id @default(cuid())
+    guildId       String
+    guild         Guild      @relation("GuildPolls", fields: [guildId], references: [id], onDelete: Cascade)
+    activeGuildId String?    @unique
+    activeGuild   Guild?     @relation("ActiveGuildPoll", fields: [activeGuildId], references: [id], onDelete: SetNull)
+    cycleKey      String
+    status        PollStatus @default(PUBLISHING)
 
-    sentAt   DateTime  @default(now())
-    closesAt DateTime
+    closesAt       DateTime
+    candidateDates String[]
 
-    messageId String?
+    pollChannelId       String
+    resultChannelId     String
+    eventVoiceChannelId String
+    timezone            String
+    pollSendDay         Int
+    pollCloseDay        Int
+    pollCloseHour       Int
+    pollCloseMinute     Int
+    eventHour            Int
+    eventMinute          Int
+    eventDurationMinutes Int
 
-    guild   Guild  @relation(fields: [guildId], references: [id], onDelete: Cascade)
-    guildId String
+    messageId String?   @unique
+    sentAt    DateTime?
 
-    responses PollResponse[]
+    participants PollParticipant[]
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
+    @@unique([guildId, cycleKey])
     @@map("polls")
 }
 
-model PollResponse {
-    id String @id @default(cuid())
-
-    userId       String
-    selectedDays Int[] // 0 = Sunday, 6 = Saturday
-
-    poll   Poll   @relation(fields: [pollId], references: [id], onDelete: Cascade)
+model PollParticipant {
     pollId String
+    userId String
+    poll   Poll   @relation(fields: [pollId], references: [id], onDelete: Cascade)
+
+    response PollResponse?
+
+    createdAt DateTime @default(now())
+
+    @@id([pollId, userId])
+    @@map("poll_participants")
+}
+
+model PollResponse {
+    pollId String
+    userId String
+
+    participant  PollParticipant @relation(fields: [pollId, userId], references: [pollId, userId], onDelete: Cascade)
+    selectedDates String[]
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
-    @@unique([pollId, userId])
+    @@id([pollId, userId])
     @@map("poll_responses")
 }
