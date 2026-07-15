@@ -131,7 +131,7 @@
 
 ### T11 - Decide poll result
 
-- [ ] Task: Implementar motor puro de adesao e candidatos.
+- [x] Task: Implementar motor puro de adesao e candidatos.
 - Acceptance: consenso unico e automatico; empate unanime retorna apenas 100%; sem unanimidade retorna todos os lideres; ausentes permanecem no denominador.
 - Verify: `npx tsx --test src/functions/poll-decision.test.ts`.
 - Dependencies: T10.
