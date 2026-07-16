@@ -67,6 +67,11 @@ export type PollMinAggregateOutputType = {
   eventDurationMinutes: number | null
   messageId: string | null
   sentAt: Date | null
+  scheduledOpenAt: Date | null
+  expiredAt: Date | null
+  blockedCycleKey: string | null
+  blockedNoticeMessageId: string | null
+  blockedNoticeAt: Date | null
   decisionReason: $Enums.PollDecisionReason | null
   decisionMaxCount: number | null
   selectedDate: string | null
@@ -100,6 +105,11 @@ export type PollMaxAggregateOutputType = {
   eventDurationMinutes: number | null
   messageId: string | null
   sentAt: Date | null
+  scheduledOpenAt: Date | null
+  expiredAt: Date | null
+  blockedCycleKey: string | null
+  blockedNoticeMessageId: string | null
+  blockedNoticeAt: Date | null
   decisionReason: $Enums.PollDecisionReason | null
   decisionMaxCount: number | null
   selectedDate: string | null
@@ -134,6 +144,11 @@ export type PollCountAggregateOutputType = {
   eventDurationMinutes: number
   messageId: number
   sentAt: number
+  scheduledOpenAt: number
+  expiredAt: number
+  blockedCycleKey: number
+  blockedNoticeMessageId: number
+  blockedNoticeAt: number
   decisionReason: number
   decisionCandidateDates: number
   decisionMaxCount: number
@@ -192,6 +207,11 @@ export type PollMinAggregateInputType = {
   eventDurationMinutes?: true
   messageId?: true
   sentAt?: true
+  scheduledOpenAt?: true
+  expiredAt?: true
+  blockedCycleKey?: true
+  blockedNoticeMessageId?: true
+  blockedNoticeAt?: true
   decisionReason?: true
   decisionMaxCount?: true
   selectedDate?: true
@@ -225,6 +245,11 @@ export type PollMaxAggregateInputType = {
   eventDurationMinutes?: true
   messageId?: true
   sentAt?: true
+  scheduledOpenAt?: true
+  expiredAt?: true
+  blockedCycleKey?: true
+  blockedNoticeMessageId?: true
+  blockedNoticeAt?: true
   decisionReason?: true
   decisionMaxCount?: true
   selectedDate?: true
@@ -259,6 +284,11 @@ export type PollCountAggregateInputType = {
   eventDurationMinutes?: true
   messageId?: true
   sentAt?: true
+  scheduledOpenAt?: true
+  expiredAt?: true
+  blockedCycleKey?: true
+  blockedNoticeMessageId?: true
+  blockedNoticeAt?: true
   decisionReason?: true
   decisionCandidateDates?: true
   decisionMaxCount?: true
@@ -381,6 +411,11 @@ export type PollGroupByOutputType = {
   eventDurationMinutes: number
   messageId: string | null
   sentAt: Date | null
+  scheduledOpenAt: Date | null
+  expiredAt: Date | null
+  blockedCycleKey: string | null
+  blockedNoticeMessageId: string | null
+  blockedNoticeAt: Date | null
   decisionReason: $Enums.PollDecisionReason | null
   decisionCandidateDates: string[]
   decisionMaxCount: number | null
@@ -439,6 +474,11 @@ export type PollWhereInput = {
   eventDurationMinutes?: Prisma.IntFilter<"Poll"> | number
   messageId?: Prisma.StringNullableFilter<"Poll"> | string | null
   sentAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  scheduledOpenAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  expiredAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  blockedCycleKey?: Prisma.StringNullableFilter<"Poll"> | string | null
+  blockedNoticeMessageId?: Prisma.StringNullableFilter<"Poll"> | string | null
+  blockedNoticeAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
   decisionReason?: Prisma.EnumPollDecisionReasonNullableFilter<"Poll"> | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.StringNullableListFilter<"Poll">
   decisionMaxCount?: Prisma.IntNullableFilter<"Poll"> | number | null
@@ -477,6 +517,11 @@ export type PollOrderByWithRelationInput = {
   eventDurationMinutes?: Prisma.SortOrder
   messageId?: Prisma.SortOrderInput | Prisma.SortOrder
   sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledOpenAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedCycleKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedNoticeMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedNoticeAt?: Prisma.SortOrderInput | Prisma.SortOrder
   decisionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   decisionCandidateDates?: Prisma.SortOrder
   decisionMaxCount?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -519,6 +564,11 @@ export type PollWhereUniqueInput = Prisma.AtLeast<{
   eventMinute?: Prisma.IntFilter<"Poll"> | number
   eventDurationMinutes?: Prisma.IntFilter<"Poll"> | number
   sentAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  scheduledOpenAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  expiredAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  blockedCycleKey?: Prisma.StringNullableFilter<"Poll"> | string | null
+  blockedNoticeMessageId?: Prisma.StringNullableFilter<"Poll"> | string | null
+  blockedNoticeAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
   decisionReason?: Prisma.EnumPollDecisionReasonNullableFilter<"Poll"> | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.StringNullableListFilter<"Poll">
   decisionMaxCount?: Prisma.IntNullableFilter<"Poll"> | number | null
@@ -557,6 +607,11 @@ export type PollOrderByWithAggregationInput = {
   eventDurationMinutes?: Prisma.SortOrder
   messageId?: Prisma.SortOrderInput | Prisma.SortOrder
   sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledOpenAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedCycleKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedNoticeMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedNoticeAt?: Prisma.SortOrderInput | Prisma.SortOrder
   decisionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   decisionCandidateDates?: Prisma.SortOrder
   decisionMaxCount?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -600,6 +655,11 @@ export type PollScalarWhereWithAggregatesInput = {
   eventDurationMinutes?: Prisma.IntWithAggregatesFilter<"Poll"> | number
   messageId?: Prisma.StringNullableWithAggregatesFilter<"Poll"> | string | null
   sentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Poll"> | Date | string | null
+  scheduledOpenAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Poll"> | Date | string | null
+  expiredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Poll"> | Date | string | null
+  blockedCycleKey?: Prisma.StringNullableWithAggregatesFilter<"Poll"> | string | null
+  blockedNoticeMessageId?: Prisma.StringNullableWithAggregatesFilter<"Poll"> | string | null
+  blockedNoticeAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Poll"> | Date | string | null
   decisionReason?: Prisma.EnumPollDecisionReasonNullableWithAggregatesFilter<"Poll"> | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.StringNullableListFilter<"Poll">
   decisionMaxCount?: Prisma.IntNullableWithAggregatesFilter<"Poll"> | number | null
@@ -633,6 +693,11 @@ export type PollCreateInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -671,6 +736,11 @@ export type PollUncheckedCreateInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -705,6 +775,11 @@ export type PollUpdateInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -743,6 +818,11 @@ export type PollUncheckedUpdateInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -779,6 +859,11 @@ export type PollCreateManyInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -812,6 +897,11 @@ export type PollUpdateManyMutationInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -847,6 +937,11 @@ export type PollUncheckedUpdateManyInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -910,6 +1005,11 @@ export type PollCountOrderByAggregateInput = {
   eventDurationMinutes?: Prisma.SortOrder
   messageId?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
+  scheduledOpenAt?: Prisma.SortOrder
+  expiredAt?: Prisma.SortOrder
+  blockedCycleKey?: Prisma.SortOrder
+  blockedNoticeMessageId?: Prisma.SortOrder
+  blockedNoticeAt?: Prisma.SortOrder
   decisionReason?: Prisma.SortOrder
   decisionCandidateDates?: Prisma.SortOrder
   decisionMaxCount?: Prisma.SortOrder
@@ -955,6 +1055,11 @@ export type PollMaxOrderByAggregateInput = {
   eventDurationMinutes?: Prisma.SortOrder
   messageId?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
+  scheduledOpenAt?: Prisma.SortOrder
+  expiredAt?: Prisma.SortOrder
+  blockedCycleKey?: Prisma.SortOrder
+  blockedNoticeMessageId?: Prisma.SortOrder
+  blockedNoticeAt?: Prisma.SortOrder
   decisionReason?: Prisma.SortOrder
   decisionMaxCount?: Prisma.SortOrder
   selectedDate?: Prisma.SortOrder
@@ -988,6 +1093,11 @@ export type PollMinOrderByAggregateInput = {
   eventDurationMinutes?: Prisma.SortOrder
   messageId?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
+  scheduledOpenAt?: Prisma.SortOrder
+  expiredAt?: Prisma.SortOrder
+  blockedCycleKey?: Prisma.SortOrder
+  blockedNoticeMessageId?: Prisma.SortOrder
+  blockedNoticeAt?: Prisma.SortOrder
   decisionReason?: Prisma.SortOrder
   decisionMaxCount?: Prisma.SortOrder
   selectedDate?: Prisma.SortOrder
@@ -1154,6 +1264,11 @@ export type PollCreateWithoutGuildInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -1190,6 +1305,11 @@ export type PollUncheckedCreateWithoutGuildInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -1234,6 +1354,11 @@ export type PollCreateWithoutActiveGuildInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -1270,6 +1395,11 @@ export type PollUncheckedCreateWithoutActiveGuildInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -1330,6 +1460,11 @@ export type PollScalarWhereInput = {
   eventDurationMinutes?: Prisma.IntFilter<"Poll"> | number
   messageId?: Prisma.StringNullableFilter<"Poll"> | string | null
   sentAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  scheduledOpenAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  expiredAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
+  blockedCycleKey?: Prisma.StringNullableFilter<"Poll"> | string | null
+  blockedNoticeMessageId?: Prisma.StringNullableFilter<"Poll"> | string | null
+  blockedNoticeAt?: Prisma.DateTimeNullableFilter<"Poll"> | Date | string | null
   decisionReason?: Prisma.EnumPollDecisionReasonNullableFilter<"Poll"> | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.StringNullableListFilter<"Poll">
   decisionMaxCount?: Prisma.IntNullableFilter<"Poll"> | number | null
@@ -1374,6 +1509,11 @@ export type PollUpdateWithoutActiveGuildInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1410,6 +1550,11 @@ export type PollUncheckedUpdateWithoutActiveGuildInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1444,6 +1589,11 @@ export type PollCreateWithoutParticipantsInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -1481,6 +1631,11 @@ export type PollUncheckedCreateWithoutParticipantsInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -1530,6 +1685,11 @@ export type PollUpdateWithoutParticipantsInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1567,6 +1727,11 @@ export type PollUncheckedUpdateWithoutParticipantsInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1601,6 +1766,11 @@ export type PollCreateManyGuildInput = {
   eventDurationMinutes: number
   messageId?: string | null
   sentAt?: Date | string | null
+  scheduledOpenAt?: Date | string | null
+  expiredAt?: Date | string | null
+  blockedCycleKey?: string | null
+  blockedNoticeMessageId?: string | null
+  blockedNoticeAt?: Date | string | null
   decisionReason?: $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollCreatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: number | null
@@ -1634,6 +1804,11 @@ export type PollUpdateWithoutGuildInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1670,6 +1845,11 @@ export type PollUncheckedUpdateWithoutGuildInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1705,6 +1885,11 @@ export type PollUncheckedUpdateManyWithoutGuildInput = {
   eventDurationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledOpenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedCycleKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blockedNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decisionReason?: Prisma.NullableEnumPollDecisionReasonFieldUpdateOperationsInput | $Enums.PollDecisionReason | null
   decisionCandidateDates?: Prisma.PollUpdatedecisionCandidateDatesInput | string[]
   decisionMaxCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1771,6 +1956,11 @@ export type PollSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   eventDurationMinutes?: boolean
   messageId?: boolean
   sentAt?: boolean
+  scheduledOpenAt?: boolean
+  expiredAt?: boolean
+  blockedCycleKey?: boolean
+  blockedNoticeMessageId?: boolean
+  blockedNoticeAt?: boolean
   decisionReason?: boolean
   decisionCandidateDates?: boolean
   decisionMaxCount?: boolean
@@ -1810,6 +2000,11 @@ export type PollSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   eventDurationMinutes?: boolean
   messageId?: boolean
   sentAt?: boolean
+  scheduledOpenAt?: boolean
+  expiredAt?: boolean
+  blockedCycleKey?: boolean
+  blockedNoticeMessageId?: boolean
+  blockedNoticeAt?: boolean
   decisionReason?: boolean
   decisionCandidateDates?: boolean
   decisionMaxCount?: boolean
@@ -1847,6 +2042,11 @@ export type PollSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   eventDurationMinutes?: boolean
   messageId?: boolean
   sentAt?: boolean
+  scheduledOpenAt?: boolean
+  expiredAt?: boolean
+  blockedCycleKey?: boolean
+  blockedNoticeMessageId?: boolean
+  blockedNoticeAt?: boolean
   decisionReason?: boolean
   decisionCandidateDates?: boolean
   decisionMaxCount?: boolean
@@ -1884,6 +2084,11 @@ export type PollSelectScalar = {
   eventDurationMinutes?: boolean
   messageId?: boolean
   sentAt?: boolean
+  scheduledOpenAt?: boolean
+  expiredAt?: boolean
+  blockedCycleKey?: boolean
+  blockedNoticeMessageId?: boolean
+  blockedNoticeAt?: boolean
   decisionReason?: boolean
   decisionCandidateDates?: boolean
   decisionMaxCount?: boolean
@@ -1898,7 +2103,7 @@ export type PollSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PollOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "guildId" | "activeGuildId" | "cycleKey" | "status" | "closesAt" | "candidateDates" | "pollChannelId" | "resultChannelId" | "eventVoiceChannelId" | "timezone" | "pollSendDay" | "pollCloseDay" | "pollCloseHour" | "pollCloseMinute" | "eventHour" | "eventMinute" | "eventDurationMinutes" | "messageId" | "sentAt" | "decisionReason" | "decisionCandidateDates" | "decisionMaxCount" | "selectedDate" | "selectedByUserId" | "closedAt" | "decidedAt" | "closingLeaseUntil" | "resultMessageId" | "resultPublishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["poll"]>
+export type PollOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "guildId" | "activeGuildId" | "cycleKey" | "status" | "closesAt" | "candidateDates" | "pollChannelId" | "resultChannelId" | "eventVoiceChannelId" | "timezone" | "pollSendDay" | "pollCloseDay" | "pollCloseHour" | "pollCloseMinute" | "eventHour" | "eventMinute" | "eventDurationMinutes" | "messageId" | "sentAt" | "scheduledOpenAt" | "expiredAt" | "blockedCycleKey" | "blockedNoticeMessageId" | "blockedNoticeAt" | "decisionReason" | "decisionCandidateDates" | "decisionMaxCount" | "selectedDate" | "selectedByUserId" | "closedAt" | "decidedAt" | "closingLeaseUntil" | "resultMessageId" | "resultPublishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["poll"]>
 export type PollInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   guild?: boolean | Prisma.GuildDefaultArgs<ExtArgs>
   activeGuild?: boolean | Prisma.Poll$activeGuildArgs<ExtArgs>
@@ -1942,6 +2147,11 @@ export type $PollPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     eventDurationMinutes: number
     messageId: string | null
     sentAt: Date | null
+    scheduledOpenAt: Date | null
+    expiredAt: Date | null
+    blockedCycleKey: string | null
+    blockedNoticeMessageId: string | null
+    blockedNoticeAt: Date | null
     decisionReason: $Enums.PollDecisionReason | null
     decisionCandidateDates: string[]
     decisionMaxCount: number | null
@@ -2400,6 +2610,11 @@ export interface PollFieldRefs {
   readonly eventDurationMinutes: Prisma.FieldRef<"Poll", 'Int'>
   readonly messageId: Prisma.FieldRef<"Poll", 'String'>
   readonly sentAt: Prisma.FieldRef<"Poll", 'DateTime'>
+  readonly scheduledOpenAt: Prisma.FieldRef<"Poll", 'DateTime'>
+  readonly expiredAt: Prisma.FieldRef<"Poll", 'DateTime'>
+  readonly blockedCycleKey: Prisma.FieldRef<"Poll", 'String'>
+  readonly blockedNoticeMessageId: Prisma.FieldRef<"Poll", 'String'>
+  readonly blockedNoticeAt: Prisma.FieldRef<"Poll", 'DateTime'>
   readonly decisionReason: Prisma.FieldRef<"Poll", 'PollDecisionReason'>
   readonly decisionCandidateDates: Prisma.FieldRef<"Poll", 'String[]'>
   readonly decisionMaxCount: Prisma.FieldRef<"Poll", 'Int'>

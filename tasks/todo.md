@@ -167,7 +167,7 @@
 
 ### T14 - Migrate automatic schedule
 
-- [ ] Task: Adicionar abertura agendada, `EXPIRED`, `expiredAt` e aviso bloqueado.
+- [x] Task: Adicionar abertura agendada, `EXPIRED`, `expiredAt` e aviso bloqueado.
 - Acceptance: `scheduledOpenAt` distingue origem; `expiredAt` e imutavel; `EXPIRED` e terminal; aviso pode ser deduplicado por ciclo.
 - Verify: Prisma validate/migrate/generate e teste dos estados/indice ativo.
 - Dependencies: T13.

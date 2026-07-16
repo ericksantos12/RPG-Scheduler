@@ -5,6 +5,7 @@ enum PollStatus {
     CLOSING
     AWAITING_ADMIN_DECISION
     CLOSED
+    EXPIRED
 
     @@map("poll_status")
 }
@@ -43,6 +44,12 @@ model Poll {
 
     messageId String?   @unique
     sentAt    DateTime?
+
+    scheduledOpenAt       DateTime?
+    expiredAt              DateTime?
+    blockedCycleKey        String?
+    blockedNoticeMessageId String?
+    blockedNoticeAt        DateTime?
 
     decisionReason         PollDecisionReason?
     decisionCandidateDates String[]           @default([])

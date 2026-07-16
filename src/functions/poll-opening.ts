@@ -7,7 +7,8 @@ export type PollOpeningStatus =
     | "PUBLICATION_FAILED"
     | "CLOSING"
     | "AWAITING_ADMIN_DECISION"
-    | "CLOSED";
+    | "CLOSED"
+    | "EXPIRED";
 
 export type PollOpeningConfiguration = {
     pollChannelId: string;

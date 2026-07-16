@@ -4,7 +4,8 @@ export type PollResponseStatus =
     | "PUBLICATION_FAILED"
     | "CLOSING"
     | "AWAITING_ADMIN_DECISION"
-    | "CLOSED";
+    | "CLOSED"
+    | "EXPIRED";
 
 export type PollResponseRecord = {
     pollId: string;

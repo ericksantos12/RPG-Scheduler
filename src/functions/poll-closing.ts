@@ -6,7 +6,8 @@ export type PollClosingStatus =
     | "PUBLICATION_FAILED"
     | "CLOSING"
     | "AWAITING_ADMIN_DECISION"
-    | "CLOSED";
+    | "CLOSED"
+    | "EXPIRED";
 
 export type PollDecisionReason = "UNANIMOUS" | "ADMIN_FULL_CONSENSUS_TIE" | "ADMIN_NO_CONSENSUS";
 
@@ -86,7 +87,8 @@ export type PollClosingOutcome =
     | "PUBLICATION_FAILED"
     | "CLOSING"
     | "AWAITING_ADMIN_DECISION"
-    | "CLOSED";
+    | "CLOSED"
+    | "EXPIRED";
 
 export type PollClosingResult = {
     outcome: PollClosingOutcome;
@@ -117,6 +119,7 @@ export async function closePoll(
     if (poll.status === "PUBLISHING" || poll.status === "PUBLICATION_FAILED") {
         return { outcome: poll.status, poll };
     }
+    if (poll.status === "EXPIRED") return { outcome: "EXPIRED", poll };
     if (poll.status === "CLOSED" || poll.status === "AWAITING_ADMIN_DECISION") {
         return reconcilePersistedResult(poll, input.now, dependencies);
     }

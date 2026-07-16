@@ -13,7 +13,8 @@ export const PollStatus = {
   PUBLICATION_FAILED: 'PUBLICATION_FAILED',
   CLOSING: 'CLOSING',
   AWAITING_ADMIN_DECISION: 'AWAITING_ADMIN_DECISION',
-  CLOSED: 'CLOSED'
+  CLOSED: 'CLOSED',
+  EXPIRED: 'EXPIRED'
 } as const
 
 export type PollStatus = (typeof PollStatus)[keyof typeof PollStatus]

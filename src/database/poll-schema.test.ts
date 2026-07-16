@@ -108,9 +108,28 @@ test("database enforces one active poll and snapshot-bound responses", async () 
         assert.equal(closed.closingLeaseUntil, null);
 
         const nextCycle = await prisma.poll.create({
-            data: { ...pollSnapshot, cycleKey: "cycle-c", status: "OPEN" },
+            data: {
+                ...pollSnapshot,
+                cycleKey: "cycle-c",
+                status: "OPEN",
+                scheduledOpenAt: new Date("2026-07-24T21:00:00Z"),
+            },
         });
         assert.equal(nextCycle.activeGuildId, guildId);
+        assert.equal(nextCycle.scheduledOpenAt?.toISOString(), "2026-07-24T21:00:00.000Z");
+
+        const expiredAt = new Date("2026-07-26T23:00:00Z");
+        const expired = await prisma.poll.update({
+            where: { id: nextCycle.id },
+            data: { status: "EXPIRED", activeGuildId: null, expiredAt },
+        });
+        assert.equal(expired.activeGuildId, null);
+        assert.equal(expired.expiredAt?.toISOString(), expiredAt.toISOString());
+
+        const followingCycle = await prisma.poll.create({
+            data: { ...pollSnapshot, cycleKey: "cycle-d", status: "OPEN" },
+        });
+        assert.equal(followingCycle.activeGuildId, guildId);
     } finally {
         await prisma.guild.deleteMany({ where: { id: guildId } });
     }
