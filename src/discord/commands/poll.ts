@@ -10,6 +10,14 @@ import {
     type PollOpeningRepository,
     type PollOpeningSetup,
 } from "../../functions/poll-opening.js";
+import {
+    closePoll,
+    PollClosingError,
+    type PersistedPollDecision,
+    type PollClosingRecord,
+    type PollClosingRepository,
+    type PollResultPublisher,
+} from "../../functions/poll-closing.js";
 import { Prisma } from "../../database/prisma/client.js";
 import { createContainer, createRow, createSeparator, createTextDisplay } from "@magicyan/discord";
 import {
@@ -17,8 +25,10 @@ import {
     ButtonBuilder,
     ButtonStyle,
     ChannelType,
+    type ChatInputCommandInteraction,
     InteractionContextType,
     PermissionFlagsBits,
+    StringSelectMenuBuilder,
     type Guild,
     type SendableChannels,
 } from "discord.js";
@@ -29,14 +39,26 @@ createCommand({
     global: true,
     contexts: [InteractionContextType.Guild],
     defaultMemberPermissions: PermissionFlagsBits.ManageGuild,
-    options: [{
-        name: "abrir",
-        description: "Abre uma sondagem de disponibilidade",
-        type: ApplicationCommandOptionType.Subcommand,
-    }],
+    options: [
+        {
+            name: "abrir",
+            description: "Abre uma sondagem de disponibilidade",
+            type: ApplicationCommandOptionType.Subcommand,
+        },
+        {
+            name: "fechar",
+            description: "Fecha a sondagem de disponibilidade ativa",
+            type: ApplicationCommandOptionType.Subcommand,
+        },
+    ],
     async run(interaction) {
         if (!interaction.inCachedGuild() || !interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
-            await interaction.reply({ flags: ["Ephemeral"], content: "Você não tem permissão para abrir sondagens nesta mesa." });
+            await interaction.reply({ flags: ["Ephemeral"], content: "Você não tem permissão para gerenciar sondagens nesta mesa." });
+            return;
+        }
+
+        if (interaction.options.getSubcommand() === "fechar") {
+            await runClosePoll(interaction);
             return;
         }
 
@@ -85,9 +107,365 @@ createCommand({
     },
 });
 
+async function runClosePoll(interaction: ChatInputCommandInteraction<"cached">) {
+    const now = new Date();
+    const repository = new PrismaPollClosingRepository();
+
+    try {
+        const current = await repository.findActive(interaction.guildId);
+        const expectsConfirmation = current?.status === "OPEN" && now.getTime() < current.closesAt.getTime();
+        if (!expectsConfirmation) await interaction.deferReply({ flags: ["Ephemeral"] });
+
+        const result = await closePoll(
+            { guildId: interaction.guildId, now },
+            createPollClosingDependencies(interaction.guild, repository),
+        );
+        if (result.outcome === "REQUIRES_CONFIRMATION") {
+            await interaction.reply({
+                flags: ["Ephemeral", "IsComponentsV2"],
+                components: createEarlyCloseComponents(result.poll!),
+            });
+            return;
+        }
+        const poll = result.poll;
+        const resultLink = poll?.resultMessageId
+            ? `\nhttps://discord.com/channels/${poll.guildId}/${poll.resultChannelId}/${poll.resultMessageId}`
+            : "";
+
+        const message = result.outcome === "NOT_FOUND"
+            ? "Não existe sondagem ativa para fechar."
+            : result.outcome === "PUBLISHING"
+                    ? "A sondagem ainda está sendo publicada; aguarde antes de fechar."
+                    : result.outcome === "PUBLICATION_FAILED"
+                        ? "A publicação da sondagem ainda não foi concluída. Use /sondagem abrir para tentar novamente."
+                        : result.outcome === "CLOSING"
+                            ? "Outro processo está fechando a sondagem. Tente novamente após alguns segundos."
+                            : result.outcome === "AWAITING_ADMIN_DECISION"
+                                ? `A sondagem foi fechada e aguarda uma decisão administrativa.${resultLink}`
+                                : `A sondagem foi encerrada.${resultLink}`;
+        if (interaction.deferred) await interaction.editReply(message);
+        else await interaction.reply({ flags: ["Ephemeral"], content: message });
+    } catch (error) {
+        if (error instanceof PollClosingError) {
+            await replyToCloseCommand(interaction, "A decisão foi salva, mas o resultado não pôde ser publicado. Tente /sondagem fechar novamente.");
+            return;
+        }
+        console.error("Unexpected poll closing failure", error);
+        await replyToCloseCommand(interaction, "Não foi possível fechar a sondagem agora.");
+    }
+}
+
+async function replyToCloseCommand(interaction: ChatInputCommandInteraction<"cached">, message: string) {
+    if (interaction.deferred || interaction.replied) await interaction.editReply(message);
+    else await interaction.reply({ flags: ["Ephemeral"], content: message });
+}
+
 type PollWithParticipants = Prisma.PollGetPayload<{
     include: { participants: { select: { userId: true } } };
 }>;
+
+type PollClosingSnapshot = Prisma.PollGetPayload<{
+    include: {
+        participants: {
+            select: {
+                userId: true;
+                response: { select: { selectedDates: true } };
+            };
+        };
+    };
+}>;
+
+export class PrismaPollClosingRepository implements PollClosingRepository {
+    async findActive(guildId: string) {
+        const active = await prisma.poll.findUnique({
+            where: { activeGuildId: guildId },
+            include: closingInclude,
+        });
+        if (active) return toClosingRecord(active);
+
+        const latestClosed = await prisma.poll.findFirst({
+            where: { guildId, status: "CLOSED" },
+            orderBy: { closedAt: "desc" },
+            include: closingInclude,
+        });
+        return latestClosed ? toClosingRecord(latestClosed) : null;
+    }
+
+    async findById(pollId: string) {
+        const poll = await prisma.poll.findUnique({ where: { id: pollId }, include: closingInclude });
+        return poll ? toClosingRecord(poll) : null;
+    }
+
+    async claimOpen(pollId: string, claimedAt: Date, leaseUntil: Date) {
+        const result = await prisma.poll.updateMany({
+            where: { id: pollId, status: "OPEN" },
+            data: { status: "CLOSING", closedAt: claimedAt, closingLeaseUntil: leaseUntil },
+        });
+        return result.count === 1;
+    }
+
+    async recoverExpiredLease(pollId: string, claimedAt: Date, leaseUntil: Date) {
+        const result = await prisma.poll.updateMany({
+            where: { id: pollId, status: "CLOSING", closingLeaseUntil: { lte: claimedAt } },
+            data: { closingLeaseUntil: leaseUntil },
+        });
+        return result.count === 1;
+    }
+
+    async readSnapshot(pollId: string) {
+        const poll = await prisma.poll.findUnique({ where: { id: pollId }, include: closingInclude });
+        return poll ? toClosingRecord(poll) : null;
+    }
+
+    async persistDecision(pollId: string, decision: PersistedPollDecision) {
+        const result = await prisma.poll.updateMany({
+            where: { id: pollId, status: "CLOSING" },
+            data: {
+                ...decision,
+                activeGuildId: decision.status === "CLOSED" ? null : undefined,
+                closingLeaseUntil: null,
+            },
+        });
+        if (result.count !== 1) throw new Error(`Poll ${pollId} is no longer closing`);
+
+        const poll = await this.findById(pollId);
+        if (!poll) throw new Error(`Poll ${pollId} disappeared after decision`);
+        return poll;
+    }
+
+    async markResultPublished(pollId: string, resultMessageId: string, resultPublishedAt: Date) {
+        const poll = await prisma.poll.update({
+            where: { id: pollId },
+            data: { resultMessageId, resultPublishedAt },
+            include: closingInclude,
+        });
+        return toClosingRecord(poll);
+    }
+
+    async selectAdministrativeDecision(
+        pollId: string,
+        selectedDate: string,
+        selectedByUserId: string,
+        decidedAt: Date,
+    ) {
+        return prisma.$transaction(async transaction => {
+            const result = await transaction.poll.updateMany({
+                where: { id: pollId, status: "AWAITING_ADMIN_DECISION" },
+                data: {
+                    status: "CLOSED",
+                    activeGuildId: null,
+                    selectedDate,
+                    selectedByUserId,
+                    decidedAt,
+                },
+            });
+            return result.count === 1;
+        });
+    }
+}
+
+const closingInclude = {
+    participants: {
+        select: {
+            userId: true,
+            response: { select: { selectedDates: true } },
+        },
+        orderBy: { createdAt: "asc" as const },
+    },
+} satisfies Prisma.PollInclude;
+
+export class DiscordPollResultPublisher implements PollResultPublisher {
+    constructor(private readonly guild: Guild) { }
+
+    async editOriginalPoll(poll: PollClosingRecord) {
+        if (!poll.messageId) return;
+        const channel = await this.getChannel(poll.pollChannelId);
+        const message = await channel.messages.fetch(poll.messageId);
+        await message.edit({
+            components: [createContainer(
+                "#5865f2",
+                createTextDisplay("# Sondagem encerrada"),
+                createTextDisplay("As respostas foram bloqueadas e o resultado está sendo processado."),
+            )],
+        });
+    }
+
+    async findExistingResult(poll: PollClosingRecord) {
+        const channel = await this.getChannel(poll.resultChannelId);
+        const messages = await channel.messages.fetch({ limit: 50 });
+        return messages.find(message =>
+            message.author.id === this.guild.client.user.id
+            && resultMarkers(poll).some(marker =>
+                containsCustomId(message.components.map(component => component.toJSON()), marker)
+            )
+        )?.id ?? null;
+    }
+
+    async updateResult(poll: PollClosingRecord, messageId: string) {
+        const channel = await this.getChannel(poll.resultChannelId);
+        const message = await channel.messages.fetch(messageId);
+        await message.edit(resultMessagePayload(poll));
+    }
+
+    async publishResult(poll: PollClosingRecord) {
+        const channel = await this.getChannel(poll.resultChannelId);
+        const message = await channel.send(resultMessagePayload(poll));
+        return message.id;
+    }
+
+    private async getChannel(channelId: string): Promise<SendableChannels> {
+        const channel = await this.guild.channels.fetch(channelId);
+        if (!channel?.isSendable()) throw new Error(`Poll channel ${channelId} is unavailable`);
+        return channel;
+    }
+}
+
+function resultMessagePayload(poll: PollClosingRecord) {
+    const absentUserIds = poll.participantIds.filter(userId =>
+        !poll.responses.some(response => response.userId === userId)
+    );
+    const components = poll.status === "CLOSED"
+        ? createClosedResultComponents(poll, absentUserIds)
+        : createPendingResultComponents(poll, absentUserIds);
+    return {
+        flags: ["IsComponentsV2" as const],
+        components,
+        allowedMentions: { parse: [] as const, users: absentUserIds },
+    };
+}
+
+function createClosedResultComponents(poll: PollClosingRecord, absentUserIds: string[]) {
+    const date = poll.selectedDate!;
+    const title = poll.selectedByUserId ? "# Dia definido pelo administrador" : "# Dia definido";
+    const absent = absentUserIds.length > 0
+        ? absentUserIds.map(userId => `<@${userId}>`).join(" ")
+        : "Nenhum participante sem resposta.";
+    return [createContainer(
+        "#57f287",
+        createTextDisplay(title),
+        createTextDisplay(`### ${formatPollCandidateDate(date)} às ${formatPollTime(poll)}\n${poll.decisionMaxCount} de ${poll.participantIds.length} participantes disponíveis`),
+        createTextDisplay(`### Participantes sem resposta\n${absent}`),
+        createTextDisplay("O evento do Discord ainda será criado."),
+        createRow(new ButtonBuilder({
+            customId: `poll/result/${poll.id}`,
+            label: "Resultado definido",
+            style: ButtonStyle.Success,
+            disabled: true,
+        })),
+    )];
+}
+
+function createPendingResultComponents(poll: PollClosingRecord, absentUserIds: string[]) {
+    const reason = poll.decisionReason === "ADMIN_FULL_CONSENSUS_TIE"
+        ? "Mais de um dia teve disponibilidade total."
+        : "Nenhum dia teve disponibilidade total.";
+    const candidates = poll.decisionCandidateDates.map(date =>
+        `- ${formatPollCandidateDate(date)}: ${poll.decisionMaxCount} de ${poll.participantIds.length} (${formatPercentage(poll.decisionMaxCount!, poll.participantIds.length)})`
+    ).join("\n");
+    const absent = absentUserIds.length > 0
+        ? absentUserIds.map(userId => `<@${userId}>`).join(" ")
+        : "Nenhum participante sem resposta.";
+
+    return [createContainer(
+        "#fee75c",
+        createTextDisplay("# Escolha administrativa necessária"),
+        createTextDisplay(reason),
+        createTextDisplay(`### Candidatos\n${candidates}`),
+        createTextDisplay(`### Respostas recebidas\n${poll.responses.length} de ${poll.participantIds.length}`),
+        createTextDisplay(`### Participantes sem resposta\n${absent}`),
+        createRow(new StringSelectMenuBuilder({
+            customId: `poll/decision/${poll.id}`,
+            placeholder: "Escolha o dia do evento",
+            minValues: 1,
+            maxValues: 1,
+            options: poll.decisionCandidateDates.map(date => ({
+                label: formatPollCandidateDate(date),
+                value: date,
+            })),
+        })),
+    )];
+}
+
+function resultMarkers(poll: PollClosingRecord) {
+    return poll.status === "CLOSED"
+        ? [`poll/result/${poll.id}`, `poll/decision/${poll.id}`]
+        : [`poll/decision/${poll.id}`];
+}
+
+function formatPollTime(poll: Pick<PollClosingRecord, "eventHour" | "eventMinute">) {
+    return `${poll.eventHour.toString().padStart(2, "0")}:${poll.eventMinute.toString().padStart(2, "0")}`;
+}
+
+function formatPercentage(count: number, total: number) {
+    const percentage = Math.round((count / total) * 1_000) / 10;
+    return `${percentage.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
+}
+
+function toClosingRecord(poll: PollClosingSnapshot): PollClosingRecord {
+    return {
+        id: poll.id,
+        guildId: poll.guildId,
+        cycleKey: poll.cycleKey,
+        activeGuildId: poll.activeGuildId,
+        status: poll.status,
+        closesAt: poll.closesAt,
+        candidateDates: [...poll.candidateDates],
+        pollChannelId: poll.pollChannelId,
+        resultChannelId: poll.resultChannelId,
+        timezone: poll.timezone,
+        eventHour: poll.eventHour,
+        eventMinute: poll.eventMinute,
+        participantIds: poll.participants.map(participant => participant.userId),
+        responses: poll.participants.flatMap(participant => participant.response
+            ? [{ userId: participant.userId, selectedDates: [...participant.response.selectedDates] }]
+            : []),
+        messageId: poll.messageId,
+        decisionReason: poll.decisionReason,
+        decisionCandidateDates: [...poll.decisionCandidateDates],
+        decisionMaxCount: poll.decisionMaxCount,
+        selectedDate: poll.selectedDate,
+        selectedByUserId: poll.selectedByUserId,
+        closedAt: poll.closedAt,
+        decidedAt: poll.decidedAt,
+        closingLeaseUntil: poll.closingLeaseUntil,
+        resultMessageId: poll.resultMessageId,
+        resultPublishedAt: poll.resultPublishedAt,
+    };
+}
+
+export function createPollClosingDependencies(
+    guild: Guild,
+    repository: PollClosingRepository = new PrismaPollClosingRepository(),
+) {
+    return {
+        repository,
+        publisher: new DiscordPollResultPublisher(guild),
+        reportError: (message: string, error: unknown) => console.error(message, error),
+    };
+}
+
+export function createEarlyCloseComponents(poll: PollClosingRecord) {
+    const deadline = Math.floor(poll.closesAt.getTime() / 1_000);
+    return [createContainer(
+        "#fee75c",
+        createTextDisplay("# Confirmar fechamento antecipado"),
+        createTextDisplay("Participantes ainda podem responder. Confirme somente se deseja encerrar a coleta agora."),
+        createTextDisplay(`### Progresso\n${poll.responses.length} de ${poll.participantIds.length} participantes responderam`),
+        createTextDisplay(`### Prazo\n<t:${deadline}:F> (<t:${deadline}:R>)`),
+        createRow(
+            new ButtonBuilder({
+                customId: `poll/close-confirm/${poll.id}`,
+                label: "Confirmar fechamento",
+                style: ButtonStyle.Danger,
+            }),
+            new ButtonBuilder({
+                customId: `poll/close-cancel/${poll.id}`,
+                label: "Cancelar",
+                style: ButtonStyle.Secondary,
+            }),
+        ),
+    )];
+}
 
 class PrismaPollOpeningRepository implements PollOpeningRepository {
     async findActive(guildId: string) {

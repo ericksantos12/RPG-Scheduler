@@ -140,7 +140,7 @@
 
 ### T12 - Close and publish result
 
-- [ ] Task: Implementar claim, lease, fechamento, persistencia e publicacao idempotente.
+- [x] Task: Implementar claim, lease, fechamento, persistencia e publicacao idempotente.
 - Acceptance: um processo ganha `OPEN -> CLOSING`; antecipado exige confirmacao; decisao precede Discord; falha nao reabre nem recalcula resultado persistido.
 - Verify: `npx tsx --test src/functions/poll-closing.test.ts`.
 - Dependencies: T11.
@@ -149,7 +149,7 @@
 
 ### T13 - Add closing adapters and worker
 
-- [ ] Task: Entregar confirmacao, select administrativo e fechamento automatico recuperavel.
+- [x] Task: Entregar confirmacao, select administrativo e fechamento automatico recuperavel.
 - Acceptance: responders repetem `ManageGuild`; primeira escolha e final; worker roda no ready e a cada ate 60 s; ticks/falhas ficam isolados.
 - Verify: testes de closing/scheduler, check/build e fechamento manual/automatico.
 - Dependencies: T12.

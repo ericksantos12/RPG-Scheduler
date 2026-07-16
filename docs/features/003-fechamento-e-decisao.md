@@ -51,6 +51,7 @@ Nao incluido:
 - O worker inicia com o bot, executa imediatamente e verifica prazos pelo menos uma vez por minuto.
 - No prazo ou depois dele, o fechamento ocorre imediatamente.
 - Antes do prazo, o bot exige confirmacao em um painel efemero.
+- O fechamento antecipado nunca altera `cycleKey`, `candidateDates` ou os demais campos do snapshot. O registro do mesmo `[guildId, cycleKey]` continua existindo e bloqueia uma futura abertura automatica para esse ciclo.
 - O denominador de adesao e sempre a quantidade total de `PollParticipant`.
 - Participantes sem resposta contam como indisponiveis em todos os dias.
 - Exatamente um dia com 100% e escolhido automaticamente.
@@ -113,6 +114,8 @@ Quando `now < closesAt`, o comando responde com um painel efemero Components V2 
 Os botoes usam rotas `poll/close-confirm/:pollId` e `poll/close-cancel/:pollId` com `ResponderType.Button`.
 
 O responder de confirmacao verifica novamente guilda, `ManageGuild`, ID da sondagem e status `OPEN`. O cancelamento apenas atualiza o painel efemero e nao altera o banco.
+
+Confirmar o fechamento antecipado altera somente o estado e os campos de fechamento/decisao. Por exemplo, uma sondagem aberta manualmente na quarta para o ciclo configurado de sexta, com fechamento no domingo e candidatos de segunda a sexta, continua com a sexta como `cycleKey` e com os mesmos cinco candidatos depois de encerrada.
 
 ### Claim atomico do fechamento
 
@@ -423,6 +426,7 @@ Os testes focam nas transicoes e no resultado observavel, usando fakes para Pris
 - duas instancias concorrentes continuam produzindo um unico fechamento;
 - no prazo ou depois nao exige confirmacao;
 - antes do prazo exige confirmacao e cancelar nao altera dados;
+- fechamento antecipado preserva `cycleKey` e `candidateDates` e mantem `[guildId, cycleKey]` como guarda do ciclo;
 - apenas um fechamento concorrente muda `OPEN` para `CLOSING`;
 - processo interrompido em `CLOSING` so e retomado depois da expiracao da lease;
 - submits sao rejeitados a partir de `CLOSING`;

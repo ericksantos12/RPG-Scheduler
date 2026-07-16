@@ -11,6 +11,23 @@ const baseInput = {
 };
 
 describe("calculatePollCycle", () => {
+    it("preserves the configured Friday cycle when manually opened on Wednesday", () => {
+        const cycle = calculatePollCycle({
+            ...baseInput,
+            now: new Date("2026-07-15T15:00:00Z"), // Wednesday 12:00 in Sao Paulo
+        });
+
+        assert.equal(cycle.closesAt.toISOString(), "2026-07-19T23:00:00.000Z");
+        assert.deepEqual(cycle.candidateDates, [
+            "2026-07-20",
+            "2026-07-21",
+            "2026-07-22",
+            "2026-07-23",
+            "2026-07-24",
+        ]);
+        assert.equal(cycle.cycleKey, "2026-07-24");
+    });
+
     it("uses today's closing time when it is still in the future", () => {
         const cycle = calculatePollCycle({
             ...baseInput,

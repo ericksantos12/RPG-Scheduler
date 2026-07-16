@@ -56,6 +56,7 @@ Nao incluido:
 - As opcoes comecam no dia local seguinte ao fechamento e terminam na proxima data de abertura, inclusive.
 - A lista possui de 1 a 7 datas locais no formato `YYYY-MM-DD`.
 - O `cycleKey` e a proxima data local de abertura posterior ao fechamento, no formato `YYYY-MM-DD`.
+- A abertura manual preserva o ciclo configurado mesmo quando ocorre antes do dia de abertura. Por exemplo, abertura configurada na sexta e fechamento no domingo, executada manualmente na quarta, fecha no domingo, oferece segunda a sexta e usa essa sexta como `cycleKey`.
 - So pode existir uma sondagem ativa por guilda.
 - Uma tentativa concorrente ou repetida para o mesmo ciclo reutiliza o registro existente e nunca cria outra mensagem publica.
 - O roster e a configuracao sao copiados na abertura. Alteracoes em `/configurar` nao afetam a sondagem existente.
@@ -97,6 +98,8 @@ O calculo recebe `now`, timezone, dia de abertura, dia de fechamento e horario d
 5. Encontrar a primeira ocorrencia de `pollSendDay` estritamente posterior a data local de fechamento.
 6. Gerar todas as datas locais desde o dia seguinte ao fechamento ate essa proxima abertura, inclusive.
 7. Persistir a lista ordenada em `candidateDates` e usar sua ultima data como `cycleKey`.
+
+O instante da abertura manual nao redefine o inicio do ciclo. `closesAt`, `candidateDates` e `cycleKey` continuam derivados do fechamento futuro e da abertura configurada seguinte, e o indice unico `[guildId, cycleKey]` permanece a protecao contra outra abertura do mesmo ciclo.
 
 Conversoes devem ser implementadas em uma funcao de dominio isolada. Nao e permitido depender do timezone do sistema operacional. Casos em que o offset local muda durante o intervalo devem ser cobertos por testes com `Intl` e corrigidos iterativamente ate as partes locais resultarem na data e hora solicitadas.
 
