@@ -497,6 +497,7 @@ class PrismaPollOpeningRepository implements PollOpeningRepository {
                     guild: { connect: { id: snapshot.guildId } },
                     activeGuild: { connect: { id: snapshot.guildId } },
                     cycleKey: snapshot.cycleKey,
+                    scheduledOpenAt: snapshot.scheduledOpenAt,
                     closesAt: snapshot.closesAt,
                     candidateDates: snapshot.candidateDates,
                     pollChannelId: snapshot.pollChannelId,
@@ -674,6 +675,7 @@ function toOpeningRecord(poll: PollWithParticipants): PollOpeningRecord {
         allowedMentionUserIds: [...participantIds],
         messageId: poll.messageId,
         sentAt: poll.sentAt,
+        scheduledOpenAt: poll.scheduledOpenAt,
         updatedAt: poll.updatedAt,
     };
 }

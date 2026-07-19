@@ -13,13 +13,13 @@ export type PollCycle = {
     cycleKey: string;
 };
 
-type LocalDate = {
+export type LocalDate = {
     year: number;
     month: number;
     day: number;
 };
 
-type LocalDateTime = LocalDate & {
+export type LocalDateTime = LocalDate & {
     hour: number;
     minute: number;
     second: number;
@@ -54,7 +54,7 @@ export function calculatePollCycle(input: PollCycleInput): PollCycle {
     };
 }
 
-function getLocalDateTime(date: Date, timezone: string): LocalDateTime {
+export function getLocalDateTime(date: Date, timezone: string): LocalDateTime {
     const formatter = new Intl.DateTimeFormat("en-CA", {
         timeZone: timezone,
         year: "numeric",
@@ -81,7 +81,7 @@ function getLocalDateTime(date: Date, timezone: string): LocalDateTime {
     };
 }
 
-function localDateTimeToInstant(
+export function localDateTimeToInstant(
     local: LocalDate & { hour: number; minute: number },
     timezone: string,
 ) {
@@ -105,7 +105,7 @@ function localDateTimeToInstant(
     throw new RangeError("The configured closing time does not exist in the requested timezone");
 }
 
-function addLocalDays(date: LocalDate, days: number): LocalDate {
+export function addLocalDays(date: LocalDate, days: number): LocalDate {
     const result = new Date(Date.UTC(date.year, date.month - 1, date.day + days));
     return {
         year: result.getUTCFullYear(),
@@ -116,6 +116,10 @@ function addLocalDays(date: LocalDate, days: number): LocalDate {
 
 function localDateEpoch(date: LocalDate) {
     return new Date(Date.UTC(date.year, date.month - 1, date.day));
+}
+
+export function getLocalWeekday(date: LocalDate) {
+    return localDateEpoch(date).getUTCDay();
 }
 
 function formatLocalDate(date: LocalDate) {

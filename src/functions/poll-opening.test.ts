@@ -9,6 +9,7 @@ import {
     type PollOpeningRepository,
     type PollOpeningSetup,
 } from "./poll-opening.js";
+import type { ScheduledPollCycle } from "./poll-schedule.js";
 
 const now = new Date("2026-07-19T20:00:00Z");
 
@@ -60,6 +61,51 @@ describe("openPoll", () => {
         assert.equal(gateway.published[0]?.pollChannelId, "11111111111111111");
         assert.deepEqual(gateway.published[0]?.participantIds, ["member-1", "member-2"]);
         assert.deepEqual(gateway.published[0]?.allowedMentionUserIds, ["member-1", "member-2"]);
+        assert.equal(gateway.published[0]?.scheduledOpenAt, null);
+    });
+
+    it("uses the same snapshot for manual and automatic opening except for scheduledOpenAt", async () => {
+        const manualRepository = new FakePollRepository(completeSetup());
+        const automaticRepository = new FakePollRepository(completeSetup());
+        const automaticCycle: ScheduledPollCycle = {
+            scheduledOpenAt: new Date("2026-07-17T21:00:00.000Z"),
+            closesAt: new Date("2026-07-19T23:00:00.000Z"),
+            candidateDates: ["2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24"],
+            cycleKey: "2026-07-24",
+        };
+
+        await openPoll({ guildId: "guild", now }, dependencies(manualRepository));
+        await openPoll({ guildId: "guild", now, cycle: automaticCycle }, dependencies(automaticRepository));
+
+        const manual = manualRepository.createdSnapshot!;
+        const automatic = automaticRepository.createdSnapshot!;
+        assert.deepEqual(
+            { ...automatic, scheduledOpenAt: null },
+            manual,
+        );
+        assert.equal(automatic.scheduledOpenAt?.toISOString(), "2026-07-17T21:00:00.000Z");
+    });
+
+    it("publishes a persisted winner instead of replacing it with the explicit cycle", async () => {
+        const repository = new FakePollRepository(completeSetup());
+        repository.createWinner = pollRecord({
+            scheduledOpenAt: new Date("2026-07-10T21:00:00.000Z"),
+            closesAt: new Date("2026-07-12T23:00:00.000Z"),
+            candidateDates: ["2026-07-13"],
+            cycleKey: "2026-07-13",
+        });
+        const gateway = new FakePollGateway();
+        const explicitCycle: ScheduledPollCycle = {
+            scheduledOpenAt: new Date("2026-07-17T21:00:00.000Z"),
+            closesAt: new Date("2026-07-19T23:00:00.000Z"),
+            candidateDates: ["2026-07-20"],
+            cycleKey: "2026-07-20",
+        };
+
+        await openPoll({ guildId: "guild", now, cycle: explicitCycle }, dependencies(repository, gateway));
+
+        assert.equal(gateway.published[0]?.cycleKey, "2026-07-13");
+        assert.equal(gateway.published[0]?.scheduledOpenAt?.toISOString(), "2026-07-10T21:00:00.000Z");
     });
 
     it("returns an existing open poll without publishing", async () => {
@@ -208,6 +254,7 @@ function pollRecord(overrides: Partial<PollOpeningRecord> = {}): PollOpeningReco
         allowedMentionUserIds: ["member-1", "member-2"],
         messageId: null,
         sentAt: null,
+        scheduledOpenAt: null,
         updatedAt: new Date("2026-07-19T19:59:00Z"),
         ...overrides,
     };
@@ -219,6 +266,8 @@ function dependencies(repository: FakePollRepository, gateway = new FakePollGate
 
 class FakePollRepository implements PollOpeningRepository {
     active: PollOpeningRecord | null = null;
+    createWinner: PollOpeningRecord | null = null;
+    createdSnapshot: Parameters<PollOpeningRepository["createOrFind"]>[0] | null = null;
     createCalls = 0;
 
     constructor(private readonly setup: PollOpeningSetup) { }
@@ -232,6 +281,11 @@ class FakePollRepository implements PollOpeningRepository {
     }
 
     async createOrFind(snapshot: Omit<PollOpeningRecord, "id" | "status" | "messageId" | "sentAt" | "updatedAt">) {
+        this.createdSnapshot = structuredClone(snapshot);
+        if (this.createWinner) {
+            this.active = structuredClone(this.createWinner);
+            return { poll: structuredClone(this.active), created: false };
+        }
         if (this.active) return { poll: structuredClone(this.active), created: false };
         this.createCalls++;
         this.active = pollRecord({ ...structuredClone(snapshot), status: "PUBLISHING" });

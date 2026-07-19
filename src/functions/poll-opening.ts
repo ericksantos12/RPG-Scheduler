@@ -1,5 +1,6 @@
 import { getGuildConfigurationStatus } from "./guild-configuration.js";
 import { calculatePollCycle } from "./poll-cycle.js";
+import type { ScheduledPollCycle } from "./poll-schedule.js";
 
 export type PollOpeningStatus =
     | "PUBLISHING"
@@ -53,6 +54,7 @@ export type PollOpeningRecord = {
     allowedMentionUserIds: string[];
     messageId: string | null;
     sentAt: Date | null;
+    scheduledOpenAt: Date | null;
     updatedAt: Date;
 };
 
@@ -96,7 +98,7 @@ const publicationLocks = new Map<string, Promise<void>>();
 const stalePublicationMilliseconds = 30_000;
 
 export async function openPoll(
-    { guildId, now }: { guildId: string; now: Date },
+    { guildId, now, cycle: explicitCycle }: { guildId: string; now: Date; cycle?: ScheduledPollCycle },
     dependencies: PollOpeningDependencies,
 ) {
     const activePoll = await dependencies.repository.findActive(guildId);
@@ -112,14 +114,24 @@ export async function openPoll(
 
     const configuration = { ...setup.configuration };
     const participantIds = [...setup.roster];
-    const cycle = calculatePollCycle({
-        now,
-        timezone: configuration.timezone,
-        pollSendDay: configuration.pollSendDay,
-        pollCloseDay: configuration.pollCloseDay,
-        pollCloseHour: configuration.pollCloseHour,
-        pollCloseMinute: configuration.pollCloseMinute,
-    });
+    const cycle = explicitCycle
+        ? {
+            scheduledOpenAt: new Date(explicitCycle.scheduledOpenAt),
+            closesAt: new Date(explicitCycle.closesAt),
+            candidateDates: [...explicitCycle.candidateDates],
+            cycleKey: explicitCycle.cycleKey,
+        }
+        : {
+            scheduledOpenAt: null,
+            ...calculatePollCycle({
+                now,
+                timezone: configuration.timezone,
+                pollSendDay: configuration.pollSendDay,
+                pollCloseDay: configuration.pollCloseDay,
+                pollCloseHour: configuration.pollCloseHour,
+                pollCloseMinute: configuration.pollCloseMinute,
+            }),
+        };
     const snapshot: NewPollSnapshot = {
         guildId,
         ...cycle,

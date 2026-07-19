@@ -176,7 +176,7 @@
 
 ### T15 - Calculate schedule window
 
-- [ ] Task: Calcular `WAITING`/`DUE` e adaptar abertura para ciclo explicito.
+- [x] Task: Calcular `WAITING`/`DUE` e adaptar abertura para ciclo explicito.
 - Acceptance: abertura inclusiva e fechamento exclusivo; catch-up somente antes do prazo; manual/automatico compartilham snapshot; offset e testado.
 - Verify: `npx tsx --test src/functions/poll-schedule.test.ts src/functions/poll-opening.test.ts`.
 - Dependencies: T14.
