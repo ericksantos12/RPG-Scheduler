@@ -467,7 +467,7 @@ export function createEarlyCloseComponents(poll: PollClosingRecord) {
     )];
 }
 
-class PrismaPollOpeningRepository implements PollOpeningRepository {
+export class PrismaPollOpeningRepository implements PollOpeningRepository {
     async findActive(guildId: string) {
         const poll = await prisma.poll.findUnique({
             where: { activeGuildId: guildId },
@@ -562,9 +562,23 @@ class PrismaPollOpeningRepository implements PollOpeningRepository {
         });
         return result.count === 1;
     }
+
+    async markExpired(pollId: string, expiredAt: Date) {
+        await prisma.poll.updateMany({
+            where: {
+                id: pollId,
+                status: { in: ["PUBLISHING", "PUBLICATION_FAILED"] },
+                expiredAt: null,
+            },
+            data: { status: "EXPIRED", activeGuildId: null, expiredAt },
+        });
+        const poll = await this.findById(pollId);
+        if (!poll) throw new Error(`Poll ${pollId} disappeared while expiring`);
+        return poll;
+    }
 }
 
-class DiscordPollOpeningGateway implements PollOpeningGateway {
+export class DiscordPollOpeningGateway implements PollOpeningGateway {
     constructor(private readonly guild: Guild) { }
 
     async validate(guildId: string, setup: PollOpeningSetup) {
@@ -676,6 +690,8 @@ function toOpeningRecord(poll: PollWithParticipants): PollOpeningRecord {
         messageId: poll.messageId,
         sentAt: poll.sentAt,
         scheduledOpenAt: poll.scheduledOpenAt,
+        activeGuildId: poll.activeGuildId,
+        expiredAt: poll.expiredAt,
         updatedAt: poll.updatedAt,
     };
 }

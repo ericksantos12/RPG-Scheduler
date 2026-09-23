@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "RPG Scheduler — Arquitetura do MVP",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/ericksantos12/RPG-Scheduler",
+      "provider": "github",
+      "revision": "a3edb3fb7a2bba4e227bcaa14e564749dfbe79a9"
+    }
+  },
+  "components": [
+    {
+      "id": "guild-admins",
+      "type": "external",
+      "label": "Administradores",
+      "sublabel": "Gerenciam a mesa",
+      "pos": [40, 110],
+      "size": [170, 72]
+    },
+    {
+      "id": "rpg-players",
+      "type": "external",
+      "label": "Jogadores",
+      "sublabel": "Informam disponibilidade",
+      "pos": [40, 400],
+      "size": [170, 72]
+    },
+    {
+      "id": "discord",
+      "type": "cloud",
+      "label": "Discord",
+      "sublabel": "Guilda, canais e interações",
+      "pos": [280, 255],
+      "size": [190, 82],
+      "sources": [
+        { "path": "src/discord/commands/configurar.ts", "line": 14, "end_line": 29, "label": "comandos" },
+        { "path": "src/discord/responders/buttons/poll-response.ts", "line": 12, "end_line": 41, "label": "interações" }
+      ]
+    },
+    {
+      "id": "bot-runtime",
+      "type": "backend",
+      "label": "Runtime do bot",
+      "sublabel": "Constatic + bootstrap",
+      "pos": [530, 255],
+      "size": [190, 82],
+      "sources": [
+        { "path": "src/index.ts", "line": 1, "end_line": 4, "label": "bootstrap" },
+        { "path": "src/discord/index.ts", "line": 1, "end_line": 3, "label": "criadores" }
+      ]
+    },
+    {
+      "id": "interaction-adapters",
+      "type": "backend",
+      "label": "Comandos e responders",
+      "sublabel": "Configuração e ações do usuário",
+      "pos": [780, 110],
+      "size": [210, 82],
+      "sources": [
+        { "path": "src/discord/commands/configurar.ts", "line": 14, "end_line": 29, "label": "/configurar" },
+        { "path": "src/discord/commands/poll.ts", "line": 36, "end_line": 108, "label": "/sondagem" },
+        { "path": "src/discord/responders/modals/guild-configuration.ts", "line": 98, "end_line": 141, "label": "salvamento" }
+      ]
+    },
+    {
+      "id": "poll-engine",
+      "type": "backend",
+      "label": "Motor de sondagens",
+      "sublabel": "Abrir, responder, fechar e decidir",
+      "pos": [780, 285],
+      "size": [210, 82],
+      "sources": [
+        { "path": "src/functions/poll-opening.ts", "line": 106, "end_line": 160, "label": "abertura" },
+        { "path": "src/functions/poll-response.ts", "line": 49, "end_line": 65, "label": "respostas" },
+        { "path": "src/functions/poll-closing.ts", "line": 110, "end_line": 172, "label": "fechamento" }
+      ]
+    },
+    {
+      "id": "scheduler",
+      "type": "backend",
+      "label": "Scheduler",
+      "sublabel": "Ticks no clientReady",
+      "pos": [780, 460],
+      "size": [210, 82],
+      "sources": [
+        { "path": "src/discord/events/poll-scheduler.ts", "label": "pollScheduler" }
+      ]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Prisma: guilds, polls e respostas",
+      "pos": [1050, 285],
+      "size": [190, 82],
+      "sources": [
+        { "path": "prisma/models/guild.prisma", "line": 1, "end_line": 41, "label": "configuração" },
+        { "path": "prisma/models/poll.prisma", "line": 21, "end_line": 99, "label": "sondagens" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Aplicação RPG Scheduler",
+      "wraps": ["bot-runtime", "interaction-adapters", "poll-engine", "scheduler"]
+    }
+  ],
+  "connections": [
+    { "id": "admin-discord", "from": "guild-admins", "to": "discord", "label": "comandos administrativos", "variant": "emphasis" },
+    { "id": "players-discord", "from": "rpg-players", "to": "discord", "label": "respostas de disponibilidade" },
+    { "id": "discord-runtime", "from": "discord", "to": "bot-runtime", "label": "Gateway: eventos e interações", "labelDy": 65 },
+    { "id": "runtime-adapters", "from": "bot-runtime", "to": "interaction-adapters", "label": "auto-discovery" },
+    { "id": "runtime-scheduler", "from": "bot-runtime", "to": "scheduler", "label": "clientReady" },
+    { "id": "adapters-engine", "from": "interaction-adapters", "to": "poll-engine", "label": "configurar / sondagem", "labelDy": 24 },
+    { "id": "scheduler-engine", "from": "scheduler", "to": "poll-engine", "label": "abrir / fechar / recuperar" },
+    { "id": "engine-database", "from": "poll-engine", "to": "postgres", "label": "Prisma / transações", "labelAt": [1020, 281] },
+    { "id": "scheduler-database", "from": "scheduler", "to": "postgres", "label": "estados e agendas", "route": "orthogonal-v", "labelAt": [1020, 556] },
+    { "id": "engine-runtime", "from": "poll-engine", "to": "bot-runtime", "label": "gateway e publisher Discord", "variant": "dashed", "labelAt": [570, 251] }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Configuração",
+      "items": ["Canais, horários, timezone e roster", "GuildScheduleConfig + RosterMember"]
+    },
+    {
+      "dot": "emerald",
+      "title": "Ciclo da sondagem",
+      "items": ["Publica a coleta e recebe datas", "Atualiza o progresso público"]
+    },
+    {
+      "dot": "violet",
+      "title": "Fechamento",
+      "items": ["Consenso fecha automaticamente", "Empate ou ausência de consenso aguarda administrador"]
+    }
+  ]
+}

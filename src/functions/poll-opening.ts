@@ -55,10 +55,15 @@ export type PollOpeningRecord = {
     messageId: string | null;
     sentAt: Date | null;
     scheduledOpenAt: Date | null;
+    activeGuildId: string | null;
+    expiredAt: Date | null;
     updatedAt: Date;
 };
 
-type NewPollSnapshot = Omit<PollOpeningRecord, "id" | "status" | "messageId" | "sentAt" | "updatedAt">;
+type NewPollSnapshot = Omit<
+    PollOpeningRecord,
+    "id" | "status" | "messageId" | "sentAt" | "activeGuildId" | "expiredAt" | "updatedAt"
+>;
 
 export type PollOpeningRepository = {
     findActive(guildId: string): Promise<PollOpeningRecord | null>;
@@ -68,6 +73,7 @@ export type PollOpeningRepository = {
     markOpen(pollId: string, messageId: string, sentAt: Date): Promise<PollOpeningRecord>;
     markPublicationFailed(pollId: string): Promise<void>;
     claimPublication(pollId: string, expectedUpdatedAt: Date, claimedAt: Date): Promise<boolean>;
+    markExpired(pollId: string, expiredAt: Date): Promise<PollOpeningRecord>;
 };
 
 export type PollOpeningGateway = {
@@ -151,6 +157,23 @@ export async function openPoll(
     };
     const { poll, created } = await dependencies.repository.createOrFind(snapshot);
     return openOrReconcile(poll, now, dependencies, created);
+}
+
+export async function recoverExpiredPollPublication(
+    poll: PollOpeningRecord,
+    now: Date,
+    dependencies: PollOpeningDependencies,
+) {
+    if (poll.status === "EXPIRED") return poll;
+    if (poll.status !== "PUBLISHING" && poll.status !== "PUBLICATION_FAILED") return poll;
+
+    const current = await dependencies.repository.findById(poll.id) ?? poll;
+    if (current.status === "EXPIRED") return current;
+    if (current.status !== "PUBLISHING" && current.status !== "PUBLICATION_FAILED") return current;
+
+    const existingMessageId = await dependencies.gateway.findExistingMessage(current);
+    if (existingMessageId) return dependencies.repository.markOpen(current.id, existingMessageId, now);
+    return dependencies.repository.markExpired(current.id, now);
 }
 
 async function openOrReconcile(

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
     openPoll,
     PollOpeningError,
+    recoverExpiredPollPublication,
     type PollOpeningDependencies,
     type PollOpeningGateway,
     type PollOpeningRecord,
@@ -148,6 +149,28 @@ describe("openPoll", () => {
         assert.equal(gateway.published.length, 1);
     });
 
+    it("creates one poll and one message for concurrent automatic openings", async () => {
+        const repository = new FakePollRepository(completeSetup());
+        const gateway = new FakePollGateway();
+        gateway.publishDelay = 10;
+        const cycle: ScheduledPollCycle = {
+            scheduledOpenAt: new Date("2026-07-17T21:00:00Z"),
+            closesAt: new Date("2026-07-19T23:00:00Z"),
+            candidateDates: ["2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24"],
+            cycleKey: "2026-07-24",
+        };
+
+        const [first, second] = await Promise.all([
+            openPoll({ guildId: "guild", now, cycle }, dependencies(repository, gateway)),
+            openPoll({ guildId: "guild", now, cycle }, dependencies(repository, gateway)),
+        ]);
+
+        assert.equal(first.id, second.id);
+        assert.equal(repository.createCalls, 1);
+        assert.equal(gateway.published.length, 1);
+        assert.equal(first.scheduledOpenAt?.toISOString(), cycle.scheduledOpenAt.toISOString());
+    });
+
     it("marks a poll as publication failed when sending fails", async () => {
         const repository = new FakePollRepository(completeSetup());
         const gateway = new FakePollGateway();
@@ -210,6 +233,37 @@ describe("openPoll", () => {
     });
 });
 
+describe("recoverExpiredPollPublication", () => {
+    it("reconciles a recent Discord message and promotes the poll without republishing", async () => {
+        const repository = new FakePollRepository(completeSetup());
+        repository.active = pollRecord({ status: "PUBLICATION_FAILED" });
+        const gateway = new FakePollGateway();
+        gateway.existingMessageId = "recovered-message";
+
+        const result = await recoverExpiredPollPublication(repository.active, now, dependencies(repository, gateway));
+
+        assert.equal(result.status, "OPEN");
+        assert.equal(result.messageId, "recovered-message");
+        assert.equal(gateway.published.length, 0);
+    });
+
+    it("marks an unrecoverable publication expired exactly once and never publishes", async () => {
+        const repository = new FakePollRepository(completeSetup());
+        repository.active = pollRecord({ status: "PUBLISHING" });
+        const gateway = new FakePollGateway();
+
+        const first = await recoverExpiredPollPublication(repository.active, now, dependencies(repository, gateway));
+        const second = await recoverExpiredPollPublication(first, new Date(now.getTime() + 60_000), dependencies(repository, gateway));
+
+        assert.equal(first.status, "EXPIRED");
+        assert.equal(first.expiredAt?.toISOString(), now.toISOString());
+        assert.equal(second.expiredAt?.toISOString(), now.toISOString());
+        assert.equal(second.activeGuildId, null);
+        assert.equal(repository.expireCalls, 1);
+        assert.equal(gateway.published.length, 0);
+    });
+});
+
 function completeSetup(): PollOpeningSetup {
     return {
         configuration: {
@@ -255,6 +309,8 @@ function pollRecord(overrides: Partial<PollOpeningRecord> = {}): PollOpeningReco
         messageId: null,
         sentAt: null,
         scheduledOpenAt: null,
+        activeGuildId: "guild",
+        expiredAt: null,
         updatedAt: new Date("2026-07-19T19:59:00Z"),
         ...overrides,
     };
@@ -269,6 +325,7 @@ class FakePollRepository implements PollOpeningRepository {
     createWinner: PollOpeningRecord | null = null;
     createdSnapshot: Parameters<PollOpeningRepository["createOrFind"]>[0] | null = null;
     createCalls = 0;
+    expireCalls = 0;
 
     constructor(private readonly setup: PollOpeningSetup) { }
 
@@ -311,6 +368,14 @@ class FakePollRepository implements PollOpeningRepository {
         if (!this.active || this.active.updatedAt.getTime() !== expectedUpdatedAt.getTime()) return false;
         this.active = { ...this.active, status: "PUBLISHING", updatedAt: claimedAt };
         return true;
+    }
+
+    async markExpired(_pollId: string, expiredAt: Date) {
+        assert.ok(this.active);
+        if (this.active.status === "EXPIRED") return structuredClone(this.active);
+        this.expireCalls++;
+        this.active = { ...this.active, status: "EXPIRED", activeGuildId: null, expiredAt };
+        return structuredClone(this.active);
     }
 }
 

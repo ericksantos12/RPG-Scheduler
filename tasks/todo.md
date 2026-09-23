@@ -185,7 +185,7 @@
 
 ### T16 - Open automatically
 
-- [ ] Task: Ampliar worker para abertura, reconciliacao e aviso de decisao pendente.
+- [x] Task: Ampliar worker para abertura, reconciliacao e aviso de decisao pendente.
 - Acceptance: relê configuracao; nao abre ciclo expirado; aviso ocorre uma vez por cycleKey; multiplas instancias criam uma sondagem.
 - Verify: `npx tsx --test src/functions/poll-scheduler.test.ts` e catch-up manual.
 - Dependencies: T15.
