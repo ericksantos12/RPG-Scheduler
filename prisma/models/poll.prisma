@@ -18,6 +18,17 @@ enum PollDecisionReason {
     @@map("poll_decision_reason")
 }
 
+enum PollEventStatus {
+    PENDING
+    SCHEDULED
+    ACTIVE
+    COMPLETED
+    CANCELED
+    FAILED
+
+    @@map("poll_event_status")
+}
+
 model Poll {
     id            String     @id @default(cuid())
     guildId       String

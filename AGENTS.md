@@ -64,18 +64,38 @@ src/
   discord/
     index.ts        # Exports createCommand/createEvent/createResponder creators.
     commands/       # Slash/context-menu commands.
-      public/       # Public/global guild commands.
+      configurar.ts # /configurar - painel de configuração da mesa (3 páginas)
+      poll.ts       # /sondagem abrir|fechar - gerencia sondagens de disponibilidade
     events/         # discord.js event listeners.
+      poll-scheduler.ts # inicia o scheduler de sondagens no clientReady
     responders/     # Interaction responders (buttons, selects, modals).
       buttons/      # Button responders.
+        guild-configuration.ts # configuration/page/:page, configuration/edit/:field/:page
+        poll-closing.ts        # poll/close-confirm/:pollId, poll/close-cancel/:pollId
+        poll-response.ts       # poll/respond/:pollId
+      modals/       # Modal responders.
+        guild-configuration.ts # configuration/submit/:field/:page
+        poll-response.ts       # poll/submit/:pollId
+      selects/      # Select menu responders.
+        poll-decision.ts       # poll/decision/:pollId
   database/
     index.ts        # Exports the Prisma client instance.
     prisma/         # Generated Prisma client output (do not edit).
   functions/        # Shared business-logic helpers.
+    guild-configuration.ts  # CRUD de configuração da mesa
+    roster.ts               # gestão de membros da mesa
+    poll-cycle.ts           # cálculo de ciclos de sondagem
+    poll-schedule.ts        # cálculo de janelas de agendamento
+    poll-opening.ts         # abertura de sondagens
+    poll-response.ts        # persistência de respostas
+    poll-closing.ts         # fechamento e publicação de resultados
+    poll-decision.ts        # motor de decisão (unanimidade/maioria)
+    poll-scheduler.ts       # worker de sondagens agendadas (tick ≤60s)
+    prisma-poll-response.ts # adapter Prisma para respostas
 
 prisma/
   schema.prisma     # Prisma entry schema.
-  models/           # Per-model schema files (guild.prisma, member.prisma, ...).
+  models/           # Per-model schema files (guild.prisma, poll.prisma, roster-member.prisma).
 
 constants.json      # Bot-wide constants, injected as a global.
 ```
@@ -132,7 +152,7 @@ createResponder({
 ```
 
 - `types` is an array of `ResponderType` values (Button, StringSelect, Modal, etc.).
-- `parse` can be a plain function or a Zod schema’s `.parse` method (see `src/discord/responders/buttons/remind.ts`).
+- `parse` can be a plain function or a Zod schema’s `.parse` method.
 - `cache` controls the Discord.js cache type (e.g., `"cached"`).
 
 ### Components V2 and Modals
@@ -176,20 +196,47 @@ For modal-based availability flows, the expected pattern is:
 3. The modal contains a labeled multi-select for weekdays.
 4. Modal submit responder persists the selected days.
 
-### Events
+### Commands
+
+### `/configurar`
+Painel de configuração da mesa com 3 páginas navegáveis. Requer permissão `ManageGuild`. Mostra:
+- Dias úteis disponíveis para sondagens
+- Canal de sondagens e canal de resultados
+- Timezone e horário do evento
+
+Responders relacionados:
+- `configuration/page/:page` - navegação entre páginas
+- `configuration/edit/:field/:page` - abre modal de edição
+- `configuration/submit/:field/:page` - salva mudança
+
+### `/sondagem`
+Comando com subcomandos `abrir` e `fechar`. Requer permissão `ManageGuild`.
+
+- `abrir` - abre uma nova sondagem de disponibilidade
+- `fechar` - fecha a sondagem ativa
+
+Responders relacionados:
+- `poll/respond/:pollId` - botão para responder
+- `poll/submit/:pollId` - modal de submissão de disponibilidade
+- `poll/close-confirm/:pollId` - confirma fechamento antecipado
+- `poll/close-cancel/:pollId` - cancela fechamento
+- `poll/decision/:pollId` - select para decisão administrativa
+
+## Events
 
 ```ts
 import { createEvent } from "#base";
 
 createEvent({
-    name: "messageCreate",
-    async run(message) {
-        // ...
+    name: "clientReady",
+    async run(client) {
+        // inicia o scheduler de sondagens
+        startPollScheduler({ /* dependencies */ });
     },
 });
 ```
 
-The framework ensures `clientReady` events run once.
+The framework ensures `clientReady` events run once. The bot uses this to start the poll scheduler worker.
 
 ## Database / Prisma
 
@@ -251,7 +298,23 @@ Current constants are mostly color hex codes used across the bot.
 
 ## Testing
 
-There are currently no tests in this repository. The only verification command is `npm run check` (TypeScript type checking).
+The project uses Node.js test runner (`node --test`). Test files follow the `*.test.ts` convention alongside their implementation files in `src/functions/`.
+
+Run tests with:
+```bash
+npm test
+```
+
+Current test coverage:
+- `guild-configuration.test.ts` - validação de configuração
+- `roster.test.ts` - gestão de membros
+- `poll-cycle.test.ts` - cálculo de ciclos
+- `poll-schedule.test.ts` - janelas de agendamento
+- `poll-opening.test.ts` - abertura de sondagens
+- `poll-response.test.ts` - persistência de respostas
+- `poll-closing.test.ts` - fechamento e resultados
+- `poll-decision.test.ts` - motor de decisão
+- `poll-scheduler.test.ts` - worker de sondagens
 
 ## Important Gotchas
 
